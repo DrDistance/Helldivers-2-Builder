@@ -1,0 +1,174 @@
+import {
+  armorById,
+  boosterById,
+  getItemName,
+  passiveById,
+  stratagemById,
+  weaponById,
+} from '../data/catalog';
+import { UI_TEXT, type Lang } from '../i18n/ui';
+import type { Loadout, SlotKey } from '../types/loadout';
+import { ItemIcon } from './ItemIcon';
+import { StratagemArrows } from './StratagemArrows';
+
+interface LoadoutCardCompactProps {
+  loadout: Loadout;
+  lang: Lang;
+  unownedSlots?: SlotKey[];
+  onReplaceUnowned?: (slot: SlotKey) => void;
+}
+
+export function LoadoutCardCompact({
+  loadout,
+  lang,
+  unownedSlots = [],
+  onReplaceUnowned,
+}: LoadoutCardCompactProps) {
+  const t = UI_TEXT[lang];
+  const unownedSet = new Set(unownedSlots);
+
+  const primary = loadout.primaryId ? weaponById.get(loadout.primaryId) : undefined;
+  const secondary = loadout.secondaryId ? weaponById.get(loadout.secondaryId) : undefined;
+  const throwable = loadout.throwableId ? weaponById.get(loadout.throwableId) : undefined;
+  const armor = loadout.armorId ? armorById.get(loadout.armorId) : undefined;
+  const passive = armor?.passiveId ? passiveById.get(armor.passiveId) : undefined;
+  const booster = loadout.boosterId ? boosterById.get(loadout.boosterId) : undefined;
+
+  const gearSlots: Array<{
+    slot: SlotKey;
+    label: string;
+    name: string;
+    localIcon?: string;
+    remoteIcon?: string;
+    sub?: string;
+  }> = [
+    {
+      slot: 'primary',
+      label: t.slots.primary,
+      name: primary ? getItemName('weapons', primary, lang) : t.common.none,
+      localIcon: primary?.localIcon,
+      remoteIcon: primary?.remoteIcon,
+    },
+    {
+      slot: 'secondary',
+      label: t.slots.secondary,
+      name: secondary ? getItemName('weapons', secondary, lang) : t.common.none,
+      localIcon: secondary?.localIcon,
+      remoteIcon: secondary?.remoteIcon,
+    },
+    {
+      slot: 'throwable',
+      label: t.slots.throwable,
+      name: throwable ? getItemName('weapons', throwable, lang) : t.common.none,
+      localIcon: throwable?.localIcon,
+      remoteIcon: throwable?.remoteIcon,
+    },
+    {
+      slot: 'armor',
+      label: t.slots.armor,
+      name: armor ? getItemName('armors', armor, lang) : t.common.none,
+      localIcon: armor?.localIcon,
+      remoteIcon: armor?.remoteIcon,
+      sub: passive ? getItemName('passives', passive, lang) : undefined,
+    },
+    {
+      slot: 'booster',
+      label: t.slots.booster,
+      name: booster ? getItemName('boosters', booster, lang) : t.common.none,
+      localIcon: booster?.localIcon,
+      remoteIcon: booster?.remoteIcon,
+    },
+  ];
+
+  return (
+    <div className="space-y-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        {gearSlots.map((g) => {
+          const isUnowned = unownedSet.has(g.slot);
+          return (
+            <div
+              key={g.slot}
+              className={`rounded border p-2 flex flex-col items-center text-center gap-1 ${
+                isUnowned
+                  ? 'border-amber-500/70 bg-amber-950/20'
+                  : 'border-[#2A3442] bg-[#0B0E11]/70'
+              }`}
+            >
+              <span className="text-[10px] uppercase tracking-wider text-gray-400">
+                {g.label}
+              </span>
+              <ItemIcon
+                localIcon={g.localIcon}
+                remoteIcon={g.remoteIcon}
+                alt={g.name}
+                className="w-14 h-10"
+              />
+              <span className="text-xs font-medium text-gray-100 line-clamp-1">
+                {g.name}
+              </span>
+              {g.sub && (
+                <span className="text-[10px] text-[#FFE800] line-clamp-1">{g.sub}</span>
+              )}
+              {isUnowned && (
+                <button
+                  type="button"
+                  onClick={() => onReplaceUnowned?.(g.slot)}
+                  className="mt-0.5 px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 text-[10px] cursor-pointer"
+                >
+                  🔒 {onReplaceUnowned ? t.poison.replaceUnowned : t.common.unowned}
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {loadout.stratagemIds.map((id, idx) => {
+          const st = id ? stratagemById.get(id) : undefined;
+          const slot = `stratagem${idx}` as SlotKey;
+          const isUnowned = unownedSet.has(slot);
+          const borderAccent =
+            st?.permitType === 'offensive'
+              ? 'border-[#E84A3C]/50'
+              : st?.permitType === 'defensive'
+                ? 'border-[#3FB950]/50'
+                : 'border-[#38BDF8]/50';
+
+          return (
+            <div
+              key={slot}
+              className={`rounded border p-2 flex items-center gap-2 ${
+                isUnowned
+                  ? 'border-amber-500/70 bg-amber-950/20'
+                  : `${st ? borderAccent : 'border-[#2A3442]'} bg-[#0B0E11]/80`
+              }`}
+            >
+              <ItemIcon
+                localIcon={st?.localIcon}
+                remoteIcon={st?.remoteIcon}
+                alt={st ? getItemName('stratagems', st, lang) : t.common.none}
+                className="w-10 h-10 shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <div className="text-xs font-medium text-gray-100 truncate">
+                  {st ? getItemName('stratagems', st, lang) : t.common.none}
+                </div>
+                {st?.code && <StratagemArrows code={st.code} size={11} />}
+                {isUnowned && (
+                  <button
+                    type="button"
+                    onClick={() => onReplaceUnowned?.(slot)}
+                    className="mt-1 px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 text-[10px] cursor-pointer block"
+                  >
+                    🔒 {onReplaceUnowned ? t.poison.replaceUnowned : t.common.unowned}
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
