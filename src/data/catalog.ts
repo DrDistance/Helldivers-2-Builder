@@ -204,8 +204,20 @@ export function getItemEffect(
     if (zhEffect) return zhEffect;
   }
   if ('effect' in item && item.effect) return item.effect;
-  if ('effects' in item && item.effects?.length) return item.effects.join(' ');
+  if ('effects' in item && item.effects?.length) return item.effects.join('\n');
   return item.description || '';
+}
+
+export function matchesArmorQuery(armor: ArmorItem, query: string): boolean {
+  if (matchesQuery('armors', armor, query)) return true;
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  const passive = passiveById.get(armor.passiveId);
+  if (!passive) return false;
+  if (matchesQuery('passives', passive, query)) return true;
+  const zhEffect = zhMap.passives?.[passive.id]?.effect || '';
+  const enEffect = passive.effects?.join(' ') || passive.description || '';
+  return zhEffect.toLowerCase().includes(q) || enEffect.toLowerCase().includes(q);
 }
 
 export function matchesQuery(

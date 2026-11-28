@@ -180,6 +180,7 @@ def download_icon(task: tuple[str, str, Path, bool]) -> tuple[str, bool, str | N
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true", help="Re-download existing icons")
+    parser.add_argument("--skip-zh", action="store_true", help="Skip syncing zh-CN.json from helldivers.wiki.gg/zh")
     parser.add_argument("--fill-missing-zh", action="store_true", help="Append English fallback entries to zh-CN.json for new IDs")
     args = parser.parse_args()
 
@@ -195,20 +196,21 @@ def main() -> int:
 
     download_tasks: list[tuple[str, str, Path, bool]] = []
 
-    def register_icon(collection: str, item: dict) -> tuple[str, str]:
+    def register_icon(collection: str, item: dict) -> tuple[str, str, str]:
         img = item.get("image") or {}
         rel_url = img.get("url") or ""
         remote_url = f"{BASE_URL}{rel_url}" if rel_url.startswith("/") else rel_url
+        wiki_file = img.get("wikiFile") or ""
         local_rel = f"icons/{collection}/{item['id']}.webp"
         if remote_url:
             download_tasks.append((f"{collection}/{item['id']}", remote_url, ROOT / "public" / local_rel, args.force))
-        return local_rel, remote_url
+        return local_rel, remote_url, wiki_file
 
     warbonds = []
     for w in raw_warbonds:
         if w.get("upcoming"):
             continue
-        local_icon, remote_icon = register_icon("warbonds", w)
+        local_icon, remote_icon, wiki_file = register_icon("warbonds", w)
         warbonds.append({
             "id": w["id"],
             "name": w["name"],
@@ -216,6 +218,7 @@ def main() -> int:
             "releaseDate": w.get("releaseDate"),
             "localIcon": local_icon,
             "remoteIcon": remote_icon,
+            "wikiFile": wiki_file,
             "wikiUrl": (w.get("wiki") or {}).get("url") or "",
         })
 
@@ -223,7 +226,7 @@ def main() -> int:
     for p in raw_passives:
         if p.get("upcoming"):
             continue
-        local_icon, remote_icon = register_icon("passives", p)
+        local_icon, remote_icon, wiki_file = register_icon("passives", p)
         passives.append({
             "id": p["id"],
             "name": p["name"],
@@ -231,6 +234,7 @@ def main() -> int:
             "effects": p.get("effects") or [],
             "localIcon": local_icon,
             "remoteIcon": remote_icon,
+            "wikiFile": wiki_file,
             "wikiUrl": (p.get("wiki") or {}).get("url") or "",
         })
 
@@ -238,7 +242,7 @@ def main() -> int:
     for b in raw_boosters:
         if b.get("upcoming"):
             continue
-        local_icon, remote_icon = register_icon("boosters", b)
+        local_icon, remote_icon, wiki_file = register_icon("boosters", b)
         boosters.append({
             "id": b["id"],
             "name": b["name"],
@@ -247,6 +251,7 @@ def main() -> int:
             "source": normalize_source(b.get("source")),
             "localIcon": local_icon,
             "remoteIcon": remote_icon,
+            "wikiFile": wiki_file,
             "wikiUrl": (b.get("wiki") or {}).get("url") or "",
         })
 
@@ -254,7 +259,7 @@ def main() -> int:
     for a in raw_armors:
         if a.get("upcoming"):
             continue
-        local_icon, remote_icon = register_icon("armors", a)
+        local_icon, remote_icon, wiki_file = register_icon("armors", a)
         armors.append({
             "id": a["id"],
             "name": a["name"],
@@ -267,6 +272,7 @@ def main() -> int:
             "source": normalize_source(a.get("source")),
             "localIcon": local_icon,
             "remoteIcon": remote_icon,
+            "wikiFile": wiki_file,
             "wikiUrl": (a.get("wiki") or {}).get("url") or "",
         })
 
@@ -276,7 +282,7 @@ def main() -> int:
             continue
         if w.get("category") not in ("primary", "secondary", "throwable"):
             continue
-        local_icon, remote_icon = register_icon("weapons", w)
+        local_icon, remote_icon, wiki_file = register_icon("weapons", w)
         weapons.append({
             "id": w["id"],
             "name": w["name"],
@@ -288,6 +294,7 @@ def main() -> int:
             "source": normalize_source(w.get("source")),
             "localIcon": local_icon,
             "remoteIcon": remote_icon,
+            "wikiFile": wiki_file,
             "wikiUrl": (w.get("wiki") or {}).get("url") or "",
             "capabilities": compute_weapon_capabilities(w),
         })
@@ -298,7 +305,7 @@ def main() -> int:
             continue
         if s.get("availability") != "loadout":
             continue
-        local_icon, remote_icon = register_icon("stratagems", s)
+        local_icon, remote_icon, wiki_file = register_icon("stratagems", s)
         stratagems.append({
             "id": s["id"],
             "name": s["name"],
@@ -313,6 +320,7 @@ def main() -> int:
             "source": normalize_source(s.get("source")),
             "localIcon": local_icon,
             "remoteIcon": remote_icon,
+            "wikiFile": wiki_file,
             "wikiUrl": (s.get("wiki") or {}).get("url") or "",
             "capabilities": compute_stratagem_capabilities(s),
         })
@@ -361,6 +369,13 @@ def main() -> int:
         for item_id, err in failures[:10]:
             print(f"  FAILED: {item_id} -> {err}")
         return 1
+
+    if not args.skip_zh:
+        import subprocess
+        zh_script = ROOT / "scripts" / "sync-zh-wiki.py"
+        if zh_script.exists():
+            print("Syncing official Simplified Chinese translations from helldivers.wiki.gg/zh...")
+            subprocess.run([sys.executable, str(zh_script)], check=False)
 
     if ZH_PATH.exists():
         zh = json.loads(ZH_PATH.read_text(encoding="utf-8"))

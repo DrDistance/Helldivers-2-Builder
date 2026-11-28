@@ -1,16 +1,16 @@
 {
   "warbonds": {
     "borderline-justice": {
-      "name": "边境正义"
+      "name": "临界正义"
     },
     "castellans-creed": {
-      "name": "堡主信条"
+      "name": "卡斯特兰信条"
     },
     "chemical-agents": {
-      "name": "化学特工"
+      "name": "化学专家"
     },
     "control-group": {
-      "name": "控制组"
+      "name": "变量控制"
     },
     "cutting-edge": {
       "name": "遥遥领先"
@@ -19,276 +19,276 @@
       "name": "民主爆破"
     },
     "dust-devils": {
-      "name": "尘魔"
+      "name": "尘卷风"
     },
     "entrenched-division": {
-      "name": "战壕师"
+      "name": "堑壕之师"
     },
     "exo-experts": {
-      "name": "外骨骼专家"
+      "name": "外骨骼装甲专家"
     },
     "force-of-law": {
-      "name": "执法力量"
+      "name": "法律铁腕"
     },
     "freedoms-flame": {
       "name": "自由烈焰"
     },
     "helldivers-mobilize": {
-      "name": "绝地潜兵动员！"
+      "name": "绝地潜兵总动员！"
     },
     "ironclad-democracy": {
       "name": "铁甲民主"
     },
     "masters-of-ceremony": {
-      "name": "仪仗大师"
+      "name": "典礼官"
     },
     "obedient-democracy-support-troopers": {
-      "name": "顺从民主支援部队 (ODST)"
+      "name": "民主光环驰援部队"
     },
     "polar-patriots": {
       "name": "极地爱国者"
     },
     "python-commandos": {
-      "name": "蟒蛇突击队"
+      "name": "蟒蛇突击兵"
     },
     "redacted-regiment": {
-      "name": "机密军团"
+      "name": "绝密军团"
     },
     "righteous-revenants": {
-      "name": "正义亡魂"
+      "name": "正义复仇者"
     },
     "scope-of-authority": {
-      "name": "权威视界"
+      "name": "权威之镜"
     },
     "servants-of-freedom": {
-      "name": "自由仆从"
+      "name": "自由公仆"
     },
     "siege-breakers": {
-      "name": "破城者"
+      "name": "破围先锋"
     },
     "steeled-veterans": {
-      "name": "钢铁老兵"
+      "name": "铁血老兵"
     },
     "truth-enforcers": {
       "name": "真理执行者"
     },
     "urban-legends": {
-      "name": "都市传说"
+      "name": "都市传奇"
     },
     "viper-commandos": {
-      "name": "毒蛇突击队"
+      "name": "毒蛇突击兵"
     }
   },
   "passives": {
     "acclimated": {
-      "name": "环境适应",
-      "effect": "提供 50% 火焰、毒气、酸液与电击伤害抗性。"
+      "name": "应变自如",
+      "effect": "获得50%抵御火焰、毒气、酸液以及电击伤害的能力。"
     },
     "adreno-defibrillator": {
-      "name": "肾上腺除颤器",
-      "effect": "濒死时触发除颤短暂续命并恢复部分生命。"
+      "name": "肾上腺素除颤器",
+      "effect": "在绝地潜兵躯体完好的情况下，死亡后可获得一次短暂的复活机会。\n治疗剂效果持续时间延长2.0秒。\n提供50%的电弧伤害抗性。"
     },
     "advanced-filtration": {
-      "name": "高级过滤",
-      "effect": "提供 80% 毒气伤害抗性。"
+      "name": "高级过滤能力",
+      "effect": "对毒气伤害和效果的抗性增加80%。"
     },
     "ballistic-padding": {
-      "name": "防弹衬垫",
-      "effect": "减少 25% 胸部伤害与爆炸伤害，并降低流血概率。"
+      "name": "防弹内衬",
+      "effect": "提供25%的胸部伤害抗性。\n提供25%的爆炸伤害抗性。\n如果胸腔出血，则避免其他所有来自出血的伤害。"
     },
     "blunt-force-mitigation": {
-      "name": "钝击缓冲",
-      "effect": "大幅减少近战与冲击击退伤害。"
+      "name": "钝击创伤缓和",
+      "effect": "配备此盔甲可降低被击倒的概率。\n将撞击和碰撞造成的伤害降低30%。\n提供较高的盔甲等级。"
     },
     "concussive-padding-grenadier": {
-      "name": "震荡缓冲·掷弹兵",
-      "effect": "提供爆炸抗性并增加手雷携带上限。"
+      "name": "防震内衬（掷弹兵型）",
+      "effect": "提供50%的爆炸伤害抗性。\n投掷武器的初始库存和持有上限增加2。"
     },
     "concussive-padding-hazmat": {
-      "name": "震荡缓冲·防化",
-      "effect": "提供爆炸与毒气抗性。"
+      "name": "防震内衬（防化型）",
+      "effect": "提供50%的爆炸伤害抗性。\n对毒气伤害和效果的抗性增加25%\n副武器后坐力降低30%。"
     },
     "concussive-padding-reinforced": {
-      "name": "震荡缓冲·加固",
-      "effect": "提供更高的爆炸与冲击抗性。"
+      "name": "防震内衬（强化型）",
+      "effect": "提供50%的爆炸伤害抗性。\n提供较高的盔甲等级."
     },
     "democracy-protects": {
       "name": "民主护佑",
-      "effect": "50% 概率免疫致命伤害，且胸部出血不会致死。"
+      "effect": "受到致命伤害时，不会阵亡的概率额外提高50%。\n如果胸腔出血，则避免其他所有来自出血的伤害。"
     },
     "desert-stormer": {
-      "name": "沙漠风暴",
-      "effect": "提升耐力恢复并减少恶劣地形与沙尘减速。"
+      "name": "沙漠突击者",
+      "effect": "获得40%抵御火焰、毒气、酸液以及电击伤害的能力。\n投掷距离延长20%。"
     },
     "electrical-conduit": {
-      "name": "导电体",
-      "effect": "提供 95% 电弧伤害抗性。"
+      "name": "电路导管",
+      "effect": "提供95%的电弧伤害抗性。"
     },
     "engineering-kit": {
-      "name": "工程特训",
-      "effect": "蹲/趴时后坐力 -30%，并额外携带 2 颗手雷。"
+      "name": "工程包",
+      "effect": "蹲伏或匍匐姿态下，后坐力进一步降低30%。\n投掷武器的初始库存和持有上限增加2。"
     },
     "extra-padding": {
-      "name": "额外衬垫",
-      "effect": "提供更高护甲值（+50 护甲等级）。"
+      "name": "额外垫料",
+      "effect": "提供较高的盔甲等级。"
     },
     "feet-first": {
-      "name": "双脚先行",
-      "effect": "减少坠落伤害并提升落地后机动性。"
+      "name": "护腿为上",
+      "effect": "穿戴者移动时产生的噪音减少50%。\n探索点识别范围扩大30%。\n免疫腿伤。"
     },
     "fortified": {
-      "name": "强化防御",
-      "effect": "蹲/趴时后坐力 -30%，爆炸伤害 -50%。"
+      "name": "强化",
+      "effect": "蹲伏或匍匐姿态下，后坐力进一步降低30%。\n提供50%的爆炸伤害。"
     },
     "gunslinger": {
       "name": "神枪手",
-      "effect": "大幅提升副武器切枪速度、装填速度与稳定性。"
+      "effect": "副武器重装速度提高40%。\n副武器拔枪/收枪速度提高50%。\n副武器后坐力降低70%。"
     },
     "inflammable": {
-      "name": "防火阻燃",
-      "effect": "提供 75% 火焰伤害抗性。"
+      "name": "易燃易爆",
+      "effect": "提供75%的火焰伤害抗性，穿戴者无需再担心自身的易燃问题。"
     },
     "integrated-explosives": {
       "name": "集成炸药",
-      "effect": "阵亡时自动引爆身上炸药，消灭周围敌人。"
+      "effect": "盔甲会在穿戴者死后1.5秒引爆。\n投掷武器的初始库存和持有上限增加+2。"
     },
     "kinetic-displacement-mitigation": {
-      "name": "动能位移缓冲",
-      "effect": "减少高速冲击与爆炸击飞伤害。"
+      "name": "动能位移减缓",
+      "effect": "提供50%的火焰伤害抗性，穿戴者无需再担心自身的易燃问题。\n佩戴者有50%的几率避免四肢重伤。\n将撞击和碰撞造成的伤害降低30%。"
     },
     "med-kit": {
-      "name": "医疗包",
-      "effect": "额外携带 2 支治疗针，且治疗持续时间 +2 秒。"
+      "name": "急救包",
+      "effect": "治疗剂的初始库存和持有上限增加2。\n治疗剂效果持续时间延长2.0秒。"
     },
     "oxygenator": {
-      "name": "供氧装置",
-      "effect": "提升耐力上限与耐力恢复速度。"
+      "name": "供氧器",
+      "effect": "可提升穿着者的步行与奔跑速度。\n可提升滑铲的速度与持续时间。"
     },
     "peak-physique": {
-      "name": "巅峰体魄",
-      "effect": "近战伤害 +100%，并大幅改善重武器操控手感。"
+      "name": "健壮体格",
+      "effect": "近战伤害提高40%。\n通过提升武器的人体工学性能，降低携带武器移动的阻力。"
     },
     "reduced-signature": {
-      "name": "低特征信号",
-      "effect": "降低敌人侦测距离，提升潜行隐蔽性。"
+      "name": "隐迹潜踪",
+      "effect": "穿戴者移动时产生的噪音减少50%。\n敌人探测佩戴者的范围缩小40%。"
     },
     "reinforced-epaulettes": {
-      "name": "加固肩章",
-      "effect": "提升肢体抗伤能力与装填稳定性。"
+      "name": "强化肩章",
+      "effect": "主要武器的装弹速度提高30%。\n佩戴者有50%的几率避免四肢重伤。\n近战伤害提高20%。"
     },
     "rock-solid": {
-      "name": "稳如磐石",
-      "effect": "大幅减少被击中时的硬直与击倒概率。"
+      "name": "坚如磐石",
+      "effect": "近战伤害提高40%。\n配备此盔甲可降低被击倒的概率。"
     },
     "scout": {
-      "name": "侦察兵",
-      "effect": "地图标记处可扫描敌人，且敌人侦测距离 -30%。"
+      "name": "侦察",
+      "effect": "地图上的标记每隔2.0秒进行一次雷达扫描。\n敌人探测佩戴者的范围缩小30%。"
     },
     "servo-assisted": {
       "name": "伺服辅助",
-      "effect": "投掷距离 +30%，肢体生命值 +50%。"
+      "effect": "投掷距离延长30%。\n提供+50%的四肢生命值。"
     },
     "siege-ready": {
-      "name": "围城准备",
-      "effect": "主武器装填速度 +30%，并增加备弹量。"
+      "name": "蓄势出击",
+      "effect": "主要武器的装弹速度提高30%。\n所有武器的弹药容量增加20%。武器背包除外。"
     },
     "stationary-shroud": {
-      "name": "静止隐蔽",
-      "effect": "静止或蹲伏时大幅降低被敌人发现的概率。"
+      "name": "静止隐匿",
+      "effect": "瞄准时武器晃动减少35%。\n穿戴者移动时产生的噪音减少15%。\n提供近似植被的隐蔽效果。穿戴者保持静止并处于蹲姿或卧姿时，可缩小敌方侦测范围。"
     },
     "supplementary-adrenaline": {
-      "name": "补充肾上腺素",
-      "effect": "受到伤害时触发肾上腺素恢复耐力。"
+      "name": "肾上腺素补充剂",
+      "effect": "穿戴者受到伤害时恢复部分体力。\n提供较高的盔甲等级。"
     },
     "true-grit": {
-      "name": "硬汉本色",
-      "effect": "低血量时提升抗伤与装填稳定性。"
+      "name": "坚韧不拔",
+      "effect": "支援武器的换弹速度提高30%。\n通过小幅提升武器的人体工学性能，降低携带武器移动的阻力。"
     },
     "unflinching": {
-      "name": "毫不动摇",
-      "effect": "受击时几乎不会产生瞄准晃动（防打断）。"
+      "name": "毫不畏缩",
+      "effect": "有助于防止绝地潜兵遭受攻击后产生畏缩反应。\n提供较高的盔甲等级。\n地图上的标记每隔2.0秒进行一次雷达扫描。"
     }
   },
   "boosters": {
     "armed-resupply-pods": {
       "name": "武装补给舱",
-      "effect": "所有补给舱顶部加装自动机枪塔。"
+      "effect": "为所有补给舱加装自动机枪塔，可兼作自动炮台。"
     },
     "concealed-insertion": {
       "name": "隐蔽空降",
-      "effect": "空降舱落地时释放烟雾掩护小队。"
+      "effect": "绝地喷射舱落地时释放烟雾掩护绝地潜兵部署。"
     },
     "dead-sprint": {
-      "name": "拼命冲刺",
-      "effect": "耐力耗尽后可消耗生命值继续冲刺。"
+      "name": "死亡冲刺",
+      "effect": "通过消耗生命值，让绝地潜兵在耐力耗尽时仍能继续冲刺。"
     },
     "experimental-infusion": {
-      "name": "实验性注射剂",
-      "effect": "使用治疗针时额外获得移速与减伤加成。"
+      "name": "试验性注射剂",
+      "effect": "治疗剂除恢复生命值以外，还可以暂时提升移动速度和伤害减免。"
     },
     "expert-extraction-pilot": {
-      "name": "王牌撤离飞行员",
-      "effect": "缩短鹈鹕号撤离抵达时间。"
+      "name": "专业撤离飞行员",
+      "effect": "缩短撤离运输船抵达撤离信标所需的时间。"
     },
     "firebomb-hellpods": {
       "name": "燃烧地狱舱",
-      "effect": "所有空降舱落地时产生火焰爆炸。"
+      "effect": "所有绝地喷射舱加装易燃炸药，落地时引爆产生火焰。"
     },
     "flexible-reinforcement-budget": {
       "name": "灵活增援预算",
-      "effect": "增援耗尽后的自动补充冷却缩短。"
+      "effect": "缩短增援耗尽后获得新增援的时间。"
     },
     "hellpod-space-optimization": {
-      "name": "空降舱空间优化",
-      "effect": "出舱时主副武器弹药、手雷与治疗针全满。"
+      "name": "绝地喷射仓空间优化",
+      "effect": "绝地潜兵携带充足的弹药、榴弹和治疗剂补给走出绝地喷射舱。"
     },
     "increased-reinforcement-budget": {
-      "name": "增加增援预算",
-      "effect": "提高全队初始可用增援次数。"
+      "name": "提高增援预算",
+      "effect": "增加可用增援次数。"
     },
     "integrated-extinguishers": {
       "name": "集成灭火器",
-      "effect": "缩短着火持续时间并减少燃烧伤害。"
+      "effect": "为绝地潜兵制服装备了贴身的自动快速反应灭火系统。显著缩短火焰自然熄灭的时间，无需再通过在地面上打滚来灭火。"
     },
     "localization-confusion": {
       "name": "定位干扰",
-      "effect": "延长敌人增援（虫洞/空投船）的间隔时间。"
+      "effect": "延长敌方增援呼叫的间隔时间。"
     },
     "motivational-shocks": {
       "name": "激励电击",
-      "effect": "缩短被酸液或冰冻减速后的恢复时间。"
+      "effect": "绝地潜兵被敌人攻击减速后可更快恢复。"
     },
     "muscle-enhancement": {
       "name": "肌肉强化",
-      "effect": "大幅减少雪地、泥泞、沙暴等地形减速。"
+      "effect": "使绝地潜兵能够轻松穿越艰难地形。"
     },
     "sample-extricator": {
       "name": "样本提取器",
-      "effect": "击杀大型敌人有概率直接掉落样本。"
+      "effect": "击杀大型敌人时有概率掉落样本。"
     },
     "sample-scanner": {
       "name": "样本扫描仪",
-      "effect": "拾取样本时有概率额外获得 1 份样本。"
+      "effect": "拾取样本时有 15% 概率获得双倍样本。"
     },
     "stamina-enhancement": {
       "name": "耐力强化",
-      "effect": "大幅提升全队耐力上限与恢复速度。"
+      "effect": "所有绝地潜兵的最大耐力和耐力恢复速度都会提高，从而延长冲刺时间"
     },
     "stun-pods": {
       "name": "震爆地狱舱",
-      "effect": "空降舱落地时释放电磁震爆晕眩周围敌人。"
+      "effect": "绝地喷射舱落地时释放电弧震晕周围单位。"
     },
     "surplus-eat-allocation": {
-      "name": "额外消耗型反坦克配额",
-      "effect": "降低 EAT 类消耗型反坦克战备冷却。"
+      "name": "盈余EAT补给",
+      "effect": "在每次任务中都可以免费使用两次消耗性反坦克武器（EAT）战略配备，足够让一支整编小队的每位成员都获得一个一次性火箭发射器，前提是小队成员遵守规范的装备分配协议。"
     },
     "uav-recon-booster": {
-      "name": "无人机侦察强化",
-      "effect": "扩大全队小地图雷达侦测范围。"
+      "name": "UAV侦察强化资源",
+      "effect": "扩大所有绝地潜兵的雷达有效范围。"
     },
     "vitality-enhancement": {
-      "name": "活力强化",
-      "effect": "提升全队生命值上限并降低肢体受伤概率。"
+      "name": "生命强化",
+      "effect": "为全体绝地潜兵提供轻微的减伤效果（伤害来源不限）。"
     }
   },
   "traits": {
@@ -299,40 +299,40 @@
       "name": "电弧"
     },
     "backpack": {
-      "name": "占用背包"
+      "name": "背包"
     },
     "beam": {
       "name": "激光束"
     },
     "caustic": {
-      "name": "腐蚀/毒气"
+      "name": "腐蚀气体"
     },
     "chargeup": {
-      "name": "蓄力"
+      "name": "充能"
     },
     "eagle": {
       "name": "飞鹰"
     },
     "expendable": {
-      "name": "消耗型"
+      "name": "消耗品"
     },
     "explosive": {
-      "name": "爆炸"
+      "name": "爆炸品"
     },
     "guided": {
       "name": "制导"
     },
     "heat": {
-      "name": "过热散热"
+      "name": "高温"
     },
     "heavy-armor-penetrating": {
       "name": "重甲穿透"
     },
     "hellpod": {
-      "name": "空降舱"
+      "name": "绝地喷射舱"
     },
     "incendiary": {
-      "name": "燃烧"
+      "name": "燃烧弹"
     },
     "light-armor-penetrating": {
       "name": "轻甲穿透"
@@ -344,19 +344,19 @@
       "name": "近战"
     },
     "one-handed": {
-      "name": "单手"
+      "name": "单手操作"
     },
     "orbital": {
-      "name": "轨道"
+      "name": "轨道武器"
     },
     "rounds-reload": {
-      "name": "单发装填"
+      "name": "逐发装弹"
     },
     "sentry": {
       "name": "哨戒炮"
     },
     "stationary-reload": {
-      "name": "原地装填"
+      "name": "固定填弹"
     },
     "sticky": {
       "name": "粘性"
@@ -365,7 +365,7 @@
       "name": "治疗"
     },
     "stun": {
-      "name": "震爆/晕眩"
+      "name": "眩晕"
     },
     "support-weapon": {
       "name": "支援武器"
@@ -380,15 +380,11 @@
   "weapons": {
     "ar-11-arbitrator": {
       "name": "AR-11 仲裁者",
-      "aliases": [
-        "仲裁者"
-      ]
+      "aliases": []
     },
     "ar-2-coyote": {
-      "name": "AR-2 郊狼",
-      "aliases": [
-        "郊狼"
-      ]
+      "name": "AR-2 野狼",
+      "aliases": []
     },
     "ar-23-liberator": {
       "name": "AR-23 解放者",
@@ -397,70 +393,58 @@
       ]
     },
     "ar-23a-liberator-carbine": {
-      "name": "AR-23A 解放者卡宾",
+      "name": "AR-23A “解放者”卡宾枪",
       "aliases": [
         "解放者卡宾"
       ]
     },
     "ar-23c-liberator-concussive": {
-      "name": "AR-23C 震荡解放者",
-      "aliases": [
-        "震荡解放者"
-      ]
+      "name": "AR-23C 震荡“解放者”",
+      "aliases": []
     },
     "ar-23l-liberator-legacy": {
-      "name": "AR-23L 传承解放者",
-      "aliases": [
-        "传承解放者"
-      ]
+      "name": "AR-23L “解放者”传承",
+      "aliases": []
     },
     "ar-23p-liberator-penetrator": {
-      "name": "AR-23P 穿甲解放者",
+      "name": "AR-23P 穿甲“解放者”",
       "aliases": [
         "穿甲解放者",
         "中穿解放者"
       ]
     },
     "ar-32-pacifier": {
-      "name": "AR-32 绥靖者",
-      "aliases": [
-        "绥靖者"
-      ]
+      "name": "AR-32 安抚者",
+      "aliases": []
     },
     "ar-59-suppressor": {
-      "name": "AR-59 消音步枪",
-      "aliases": [
-        "消音步枪"
-      ]
+      "name": "AR-59 消音器",
+      "aliases": []
     },
     "ar-61-tenderizer": {
-      "name": "AR-61 柔嫩者",
+      "name": "AR-61 肉锤",
       "aliases": [
-        "柔嫩者",
+        "肉锤",
         "嫩肉"
       ]
     },
     "ar-gl-21-one-two": {
-      "name": "AR/GL-21 二合一",
-      "aliases": [
-        "二合一"
-      ]
+      "name": "AR/GL-21 幺二",
+      "aliases": []
     },
     "arc-12-blitzer": {
-      "name": "ARC-12 闪电",
+      "name": "ARC-12 雷霆",
       "aliases": [
         "闪电",
         "电喷"
       ]
     },
     "br-14-adjudicator": {
-      "name": "BR-14 裁决者",
-      "aliases": [
-        "裁决者"
-      ]
+      "name": "BR-14 审判者",
+      "aliases": []
     },
     "cb-9-exploding-crossbow": {
-      "name": "CB-9 爆裂弩",
+      "name": "CB-9 爆燃弩",
       "aliases": [
         "爆裂弩",
         "十字弩",
@@ -468,7 +452,7 @@
       ]
     },
     "cqc-19-stun-lance": {
-      "name": "CQC-19 震爆长矛",
+      "name": "CQC-19 眩晕长矛",
       "aliases": [
         "电矛",
         "震爆长矛"
@@ -476,12 +460,10 @@
     },
     "cqc-2-saber": {
       "name": "CQC-2 军刀",
-      "aliases": [
-        "军刀"
-      ]
+      "aliases": []
     },
     "cqc-30-stun-baton": {
-      "name": "CQC-30 震爆警棍",
+      "name": "CQC-30 眩晕短棍",
       "aliases": [
         "电棍",
         "警棍"
@@ -489,34 +471,24 @@
     },
     "cqc-42-machete": {
       "name": "CQC-42 砍刀",
-      "aliases": [
-        "砍刀"
-      ]
+      "aliases": []
     },
     "cqc-5-combat-hatchet": {
-      "name": "CQC-5 战斗手斧",
-      "aliases": [
-        "手斧"
-      ]
+      "name": "CQC-5 战斗短柄斧",
+      "aliases": []
     },
     "cqc-73-entrenchment-tool": {
-      "name": "CQC-73 工兵铲",
-      "aliases": [
-        "工兵铲",
-        "铲子"
-      ]
+      "name": "CQC-73 堑壕工具",
+      "aliases": []
     },
     "dbs-2-double-freedom": {
-      "name": "DBS-2 双管自由",
-      "aliases": [
-        "双管霰弹"
-      ]
+      "name": "DBS-2 双重自由",
+      "aliases": []
     },
     "flam-66-torcher": {
-      "name": "FLAM-66 炙烤者",
+      "name": "FLAM-66 火炬手",
       "aliases": [
-        "主手喷火器",
-        "炙烤者"
+        "主手喷火器"
       ]
     },
     "g-10-incendiary": {
@@ -527,25 +499,19 @@
       ]
     },
     "g-109-urchin": {
-      "name": "G-109 海胆雷",
-      "aliases": [
-        "海胆"
-      ]
+      "name": "G-109 海胆",
+      "aliases": []
     },
     "g-11-caltrops": {
       "name": "G-11 铁蒺藜",
-      "aliases": [
-        "铁蒺藜"
-      ]
+      "aliases": []
     },
     "g-12-high-explosive": {
-      "name": "G-12 高爆手雷",
-      "aliases": [
-        "高爆雷"
-      ]
+      "name": "G-12 高爆弹",
+      "aliases": []
     },
     "g-123-thermite": {
-      "name": "G-123 铝热剂",
+      "name": "G-123 铝热弹",
       "aliases": [
         "铝热剂",
         "火棒",
@@ -553,111 +519,84 @@
       ]
     },
     "g-13-incendiary-impact": {
-      "name": "G-13 冲击燃烧弹",
+      "name": "G-13 燃烧冲击弹",
       "aliases": [
         "冲击火雷",
         "瞬爆火雷"
       ]
     },
     "g-142-pyrotech": {
-      "name": "G-142 烟火雷",
-      "aliases": [
-        "烟火雷"
-      ]
+      "name": "G-142 烟花术",
+      "aliases": []
     },
     "g-16-impact": {
-      "name": "G-16 冲击手雷",
+      "name": "G-16 冲击弹",
       "aliases": [
         "冲击雷",
         "瞬爆雷"
       ]
     },
     "g-23-stun": {
-      "name": "G-23 震爆手雷",
+      "name": "G-23 眩晕弹",
       "aliases": [
         "震爆雷",
         "闪光雷"
       ]
     },
     "g-3-smoke": {
-      "name": "G-3 烟雾手雷",
-      "aliases": [
-        "烟雾雷"
-      ]
+      "name": "G-3 烟雾弹",
+      "aliases": []
     },
     "g-31-arc": {
-      "name": "G-31 电弧手雷",
-      "aliases": [
-        "电弧雷"
-      ]
+      "name": "G-31 电弧",
+      "aliases": []
     },
     "g-4-gas": {
-      "name": "G-4 毒气手雷",
+      "name": "G-4 毒气榴弹",
       "aliases": [
         "毒气雷",
         "毒雷"
       ]
     },
     "g-40-k-melta-mine": {
-      "name": "G/40-K 热熔雷",
-      "aliases": [
-        "热熔雷"
-      ]
+      "name": "G/40-K 热熔地雷",
+      "aliases": []
     },
     "g-48-giga-grenade": {
-      "name": "G-48 巨型手雷",
-      "aliases": [
-        "巨雷"
-      ]
+      "name": "G-48 千兆级榴弹",
+      "aliases": []
     },
     "g-50-seeker": {
-      "name": "G-50 追踪雷",
-      "aliases": [
-        "追踪雷",
-        "无人机雷"
-      ]
+      "name": "G-50 寻踪者",
+      "aliases": []
     },
     "g-6-frag": {
-      "name": "G-6 破片手雷",
-      "aliases": [
-        "破片雷"
-      ]
+      "name": "G-6 破片弹",
+      "aliases": []
     },
     "g-60-anti-tank-seeker": {
-      "name": "G-60 反坦克追踪雷",
-      "aliases": [
-        "反甲追踪雷"
-      ]
+      "name": "G-60 反坦克追踪者",
+      "aliases": []
     },
     "g-7-pineapple": {
-      "name": "G-7 菠萝手雷",
-      "aliases": [
-        "菠萝雷"
-      ]
+      "name": "G-7 菠萝",
+      "aliases": []
     },
     "g-8-immolation": {
-      "name": "G-8 献祭雷",
-      "aliases": [
-        "献祭雷"
-      ]
+      "name": "G-8 焚身",
+      "aliases": []
     },
     "g-89-smokescreen": {
-      "name": "G-89 烟幕弹",
-      "aliases": [
-        "烟幕弹"
-      ]
+      "name": "G-89 烟幕",
+      "aliases": []
     },
     "g-sh-39-shield": {
-      "name": "G/SH-39 护盾雷",
-      "aliases": [
-        "护盾雷"
-      ]
+      "name": "G/SH-39 盾雷",
+      "aliases": []
     },
     "gl-15-evictor": {
       "name": "GL-15 驱逐者",
-      "aliases": [
-        "驱逐者"
-      ]
+      "aliases": []
     },
     "gp-20-ultimatum": {
       "name": "GP-20 最后通牒",
@@ -688,16 +627,12 @@
       ]
     },
     "las-12-sai": {
-      "name": "LAS-12 激光叉",
-      "aliases": [
-        "激光叉"
-      ]
+      "name": "LAS-12 钗",
+      "aliases": []
     },
     "las-13-trident": {
       "name": "LAS-13 三叉戟",
-      "aliases": [
-        "三叉戟"
-      ]
+      "aliases": []
     },
     "las-16-sickle": {
       "name": "LAS-16 镰刀",
@@ -713,14 +648,11 @@
       ]
     },
     "las-5-scythe": {
-      "name": "LAS-5 长镰",
-      "aliases": [
-        "长镰",
-        "激光步枪"
-      ]
+      "name": "LAS-5 长柄镰",
+      "aliases": []
     },
     "las-58-talon": {
-      "name": "LAS-58 利爪",
+      "name": "LAS-58 猛爪",
       "aliases": [
         "利爪",
         "激光左轮"
@@ -728,87 +660,60 @@
     },
     "las-7-dagger": {
       "name": "LAS-7 匕首",
-      "aliases": [
-        "匕首",
-        "激光手枪"
-      ]
+      "aliases": []
     },
     "m6c-socom-pistol": {
-      "name": "M6C/SOCOM 消音手枪",
-      "aliases": [
-        "ODST手枪",
-        "消音手枪"
-      ]
+      "name": "M6C/特种作战 手枪",
+      "aliases": []
     },
     "m7s-smg": {
-      "name": "M7S 消音冲锋枪",
-      "aliases": [
-        "ODST冲锋枪"
-      ]
+      "name": "M7S 冲锋枪",
+      "aliases": []
     },
     "m90a-shotgun": {
       "name": "M90A 霰弹枪",
-      "aliases": [
-        "ODST霰弹"
-      ]
+      "aliases": []
     },
     "ma5c-assault-rifle": {
       "name": "MA5C 突击步枪",
-      "aliases": [
-        "光环步枪",
-        "ODST步枪"
-      ]
+      "aliases": []
     },
     "mp-98-knight": {
       "name": "MP-98 骑士",
-      "aliases": [
-        "骑士冲锋枪"
-      ]
+      "aliases": []
     },
     "p-11-stim-pistol": {
-      "name": "P-11 治疗手枪",
+      "name": "P-11 治疗剂手枪",
       "aliases": [
         "奶枪",
         "治疗手枪"
       ]
     },
     "p-113-verdict": {
-      "name": "P-113 裁定",
+      "name": "P-113 裁决",
       "aliases": [
-        "裁定",
         "沙鹰"
       ]
     },
     "p-19-redeemer": {
       "name": "P-19 救世主",
-      "aliases": [
-        "救世主",
-        "连发手枪"
-      ]
+      "aliases": []
     },
     "p-2-peacemaker": {
       "name": "P-2 和平制造者",
-      "aliases": [
-        "初始手枪"
-      ]
+      "aliases": []
     },
     "p-33-missile-pistol": {
-      "name": "P-33 导弹手枪",
-      "aliases": [
-        "导弹手枪"
-      ]
+      "name": "P-33 制导手枪",
+      "aliases": []
     },
     "p-34-breacher": {
-      "name": "P-34 破门手枪",
-      "aliases": [
-        "破门手枪"
-      ]
+      "name": "P-34 爆破者",
+      "aliases": []
     },
     "p-35-re-educator": {
-      "name": "P-35 再教育者",
-      "aliases": [
-        "再教育者"
-      ]
+      "name": "P-35 思想改造",
+      "aliases": []
     },
     "p-4-senator": {
       "name": "P-4 参议员",
@@ -819,35 +724,27 @@
       ]
     },
     "p-40-k-bolt-pistol": {
-      "name": "P/40-K 爆矢手枪",
-      "aliases": [
-        "爆矢手枪"
-      ]
+      "name": "P/40-K 爆弹手枪",
+      "aliases": []
     },
     "p-44-mist": {
       "name": "P-44 迷雾",
-      "aliases": [
-        "迷雾"
-      ]
+      "aliases": []
     },
     "p-69-veto": {
-      "name": "P-69 否决",
-      "aliases": [
-        "否决"
-      ]
+      "name": "P-69 否决者",
+      "aliases": []
     },
     "p-72-crisper": {
-      "name": "P-72 脆化者",
+      "name": "P-72 迅击",
       "aliases": [
         "副手喷火器",
         "小火喷"
       ]
     },
     "p-92-warrant": {
-      "name": "P-92 逮捕令",
-      "aliases": [
-        "逮捕令"
-      ]
+      "name": "P-92 法令",
+      "aliases": []
     },
     "plas-1-scorcher": {
       "name": "PLAS-1 焦土",
@@ -864,71 +761,53 @@
     },
     "plas-15-loyalist": {
       "name": "PLAS-15 忠诚者",
-      "aliases": [
-        "忠诚者",
-        "电浆手枪"
-      ]
+      "aliases": []
     },
     "plas-39-accelerator-rifle": {
       "name": "PLAS-39 加速步枪",
-      "aliases": [
-        "加速步枪"
-      ]
+      "aliases": []
     },
     "r-2-amendment": {
-      "name": "R-2 修正案",
-      "aliases": [
-        "修正案"
-      ]
+      "name": "R-2 修正",
+      "aliases": []
     },
     "r-2124-constitution": {
       "name": "R-2124 宪法",
       "aliases": [
         "宪法",
-        "刺刀步枪",
-        "老式步枪"
+        "刺刀步枪"
       ]
     },
     "r-36-eruptor": {
-      "name": "R-36 爆裂步枪",
+      "name": "R-36 爆裂铳",
       "aliases": [
         "喷发者",
-        "爆裂步枪"
+        "爆裂步枪",
+        "爆裂铳"
       ]
     },
     "r-4-hyena": {
       "name": "R-4 鬣狗",
-      "aliases": [
-        "鬣狗"
-      ]
+      "aliases": []
     },
     "r-40-k-hot-shot-marksman-rifle": {
-      "name": "R/40-K 热熔射手步枪",
-      "aliases": [
-        "热熔射手"
-      ]
+      "name": "R/40-K 高能精确射手步枪",
+      "aliases": []
     },
     "r-40-sightliner": {
-      "name": "R-40 瞄准线",
-      "aliases": [
-        "瞄准线"
-      ]
+      "name": "R-40 视界者",
+      "aliases": []
     },
     "r-6-deadeye": {
-      "name": "R-6 死眼",
-      "aliases": [
-        "死眼",
-        "杠杆步枪"
-      ]
+      "name": "R-6 鹰眼",
+      "aliases": []
     },
     "r-63-diligence": {
       "name": "R-63 勤勉",
-      "aliases": [
-        "勤勉"
-      ]
+      "aliases": []
     },
     "r-63cs-diligence-counter-sniper": {
-      "name": "R-63CS 反狙击勤勉",
+      "name": "R-63CS 反狙击“勤勉”",
       "aliases": [
         "反狙勤勉",
         "CS"
@@ -936,164 +815,119 @@
     },
     "r-72-censor": {
       "name": "R-72 审查官",
-      "aliases": [
-        "审查官"
-      ]
+      "aliases": []
     },
     "sg-20-halt": {
-      "name": "SG-20 制止",
-      "aliases": [
-        "制止",
-        "双弹仓霰弹"
-      ]
+      "name": "SG-20 止息",
+      "aliases": []
     },
     "sg-22-bushwhacker": {
-      "name": "SG-22 伏击者",
-      "aliases": [
-        "伏击者",
-        "三管手枪"
-      ]
+      "name": "SG-22 游击兵",
+      "aliases": []
     },
     "sg-225-breaker": {
       "name": "SG-225 破裂者",
-      "aliases": [
-        "破裂者"
-      ]
+      "aliases": []
     },
     "sg-225ie-breaker-incendiary": {
-      "name": "SG-225IE 燃烧破裂者",
+      "name": "SG-225IE 高燃“破裂者”",
       "aliases": [
         "火喷",
         "火破裂"
       ]
     },
     "sg-225sp-breaker-spray-pray": {
-      "name": "SG-225SP 扫射破裂者",
-      "aliases": [
-        "扫射破裂"
-      ]
+      "name": "SG-225SP 千发百中“破裂者”",
+      "aliases": []
     },
     "sg-451-cookout": {
-      "name": "SG-451 烧烤",
+      "name": "SG-451 野炊",
       "aliases": [
-        "烧烤",
+        "野炊",
         "火泵"
       ]
     },
     "sg-8-punisher": {
-      "name": "SG-8 惩罚者",
-      "aliases": [
-        "惩罚者"
-      ]
+      "name": "SG-8 制裁者",
+      "aliases": []
     },
     "sg-8p-punisher-plasma": {
-      "name": "SG-8P 电浆惩罚者",
+      "name": "SG-8P 等离子“制裁者”",
       "aliases": [
         "电浆喷"
       ]
     },
     "sg-8s-slugger": {
-      "name": "SG-8S 独头弹惩罚者",
-      "aliases": [
-        "独头喷"
-      ]
+      "name": "SG-8S 重炮手",
+      "aliases": []
     },
     "sg-97-sweeper": {
-      "name": "SG-97 清扫者",
-      "aliases": [
-        "清扫者"
-      ]
+      "name": "SG-97 扫荡者",
+      "aliases": []
     },
     "smg-203-gallant": {
-      "name": "SMG-203 勇猛",
-      "aliases": [
-        "勇猛"
-      ]
+      "name": "SMG-203 英勇无畏",
+      "aliases": []
     },
     "smg-32-reprimand": {
-      "name": "SMG-32 训诫",
-      "aliases": [
-        "训诫",
-        "中穿冲锋枪"
-      ]
+      "name": "SMG-32 训斥",
+      "aliases": []
     },
     "smg-37-defender": {
-      "name": "SMG-37 捍卫者",
-      "aliases": [
-        "捍卫者"
-      ]
+      "name": "SMG-37 防卫者",
+      "aliases": []
     },
     "smg-72-pummeler": {
-      "name": "SMG-72 猛击者",
-      "aliases": [
-        "猛击者",
-        "震荡冲锋枪"
-      ]
+      "name": "SMG-72 暴击斗士",
+      "aliases": []
     },
     "smg-flam-34-stoker": {
-      "name": "SMG/FLAM-34 司炉",
-      "aliases": [
-        "司炉"
-      ]
+      "name": "SMG/FLAM-34 司炉者",
+      "aliases": []
     },
     "sta-11-smg": {
       "name": "StA-11 冲锋枪",
-      "aliases": [
-        "杀戮地带冲锋枪"
-      ]
+      "aliases": []
     },
     "sta-52-assault-rifle": {
       "name": "StA-52 突击步枪",
-      "aliases": [
-        "杀戮地带步枪"
-      ]
+      "aliases": []
     },
     "ted-63-dynamite": {
       "name": "TED-63 炸药",
-      "aliases": [
-        "炸药",
-        "定时炸弹"
-      ]
+      "aliases": []
     },
     "tm-1-lure-mine": {
       "name": "TM-1 诱饵地雷",
-      "aliases": [
-        "诱饵雷"
-      ]
+      "aliases": []
     },
     "vg-70-variable": {
       "name": "VG-70 变数",
-      "aliases": [
-        "变数"
-      ]
+      "aliases": []
     }
   },
   "stratagems": {
     "40-k-meltagun": {
       "name": "40-K 热熔枪",
-      "aliases": [
-        "热熔枪"
-      ]
+      "aliases": []
     },
     "a-ac-8-autocannon-sentry": {
-      "name": "A/AC-8 自动机炮哨戒炮",
+      "name": "A/AC-8 自动哨戒炮",
       "aliases": [
         "机炮塔",
         "机炮哨戒"
       ]
     },
     "a-arc-3-tesla-tower": {
-      "name": "A/ARC-3 特斯拉电塔",
+      "name": "A/ARC-3 特斯拉塔",
       "aliases": [
         "电塔",
         "特斯拉"
       ]
     },
     "a-flam-40-flame-sentry": {
-      "name": "A/FLAM-40 火焰哨戒炮",
-      "aliases": [
-        "火焰塔"
-      ]
+      "name": "A/FLAM-40 火焰喷射哨戒炮",
+      "aliases": []
     },
     "a-g-16-gatling-sentry": {
       "name": "A/G-16 加特林哨戒炮",
@@ -1103,16 +937,12 @@
       ]
     },
     "a-gm-17-gas-mortar-sentry": {
-      "name": "A/GM-17 毒气迫击哨戒炮",
-      "aliases": [
-        "毒气迫击炮"
-      ]
+      "name": "A/GM-17 瓦斯迫击哨戒炮",
+      "aliases": []
     },
     "a-las-98-laser-sentry": {
       "name": "A/LAS-98 激光哨戒炮",
-      "aliases": [
-        "激光塔"
-      ]
+      "aliases": []
     },
     "a-m-12-mortar-sentry": {
       "name": "A/M-12 迫击哨戒炮",
@@ -1122,14 +952,14 @@
       ]
     },
     "a-m-23-ems-mortar-sentry": {
-      "name": "A/M-23 电磁迫击哨戒炮",
+      "name": "A/M-23 电磁冲击波迫击哨戒炮",
       "aliases": [
         "电磁迫击炮",
         "白迫"
       ]
     },
     "a-mg-43-machine-gun-sentry": {
-      "name": "A/MG-43 机枪哨戒炮",
+      "name": "A/MG-43 哨戒机枪",
       "aliases": [
         "机枪塔"
       ]
@@ -1142,17 +972,15 @@
       ]
     },
     "ac-8-autocannon": {
-      "name": "AC-8 自动机炮",
+      "name": "AC-8 机炮",
       "aliases": [
         "机炮",
         "AC"
       ]
     },
     "amw-20-apex": {
-      "name": "AMW-20 顶点",
-      "aliases": [
-        "顶点"
-      ]
+      "name": "AMW-20 尖峰",
+      "aliases": []
     },
     "apw-1-anti-materiel-rifle": {
       "name": "APW-1 反器材步枪",
@@ -1169,35 +997,35 @@
       ]
     },
     "ax-ar-23-guard-dog": {
-      "name": "AX/AR-23 护卫犬 (实弹狗)",
+      "name": "AX/AR-23 “护卫犬”",
       "aliases": [
         "实弹狗",
         "步枪狗"
       ]
     },
     "ax-arc-3-k-9": {
-      "name": "AX/ARC-3 K-9 (电狗)",
+      "name": "AX/ARC-3 K-9",
       "aliases": [
         "电狗",
         "K9"
       ]
     },
     "ax-flam-75-hot-dog": {
-      "name": "AX/FLAM-75 热狗 (火狗)",
+      "name": "AX/FLAM-75 热狗",
       "aliases": [
         "火狗",
         "热狗"
       ]
     },
     "ax-las-5-rover": {
-      "name": "AX/LAS-5 漫游者 (激光狗)",
+      "name": "AX/LAS-5 漫游车",
       "aliases": [
         "激光狗",
         "黄狗"
       ]
     },
     "ax-tx-13-dog-breath": {
-      "name": "AX/TX-13 毒息 (毒狗)",
+      "name": "AX/TX-13 腐息",
       "aliases": [
         "毒狗",
         "毒气狗"
@@ -1220,66 +1048,52 @@
       ]
     },
     "b-flam-80-cremator": {
-      "name": "B/FLAM-80 焚化背包",
-      "aliases": [
-        "焚化包"
-      ]
+      "name": "B/FLAM-80 焚燃者",
+      "aliases": []
     },
     "b-md-c4-pack": {
-      "name": "B/MD C4 炸药包",
-      "aliases": [
-        "C4包"
-      ]
+      "name": "B/MD C4背包",
+      "aliases": []
     },
     "cqc-1-one-true-flag": {
       "name": "CQC-1 唯一真旗",
-      "aliases": [
-        "真旗",
-        "旗子"
-      ]
+      "aliases": []
     },
     "cqc-20-breaching-hammer": {
       "name": "CQC-20 破门锤",
-      "aliases": [
-        "大锤"
-      ]
+      "aliases": []
     },
     "cqc-9-defoliation-tool": {
       "name": "CQC-9 除叶工具",
-      "aliases": [
-        "除叶刀",
-        "链锯"
-      ]
+      "aliases": []
     },
     "e-at-12-anti-tank-emplacement": {
-      "name": "E/AT-12 反坦克阵地",
+      "name": "E/AT-12 反坦克炮台",
       "aliases": [
         "反坦克炮台",
         "AT炮台"
       ]
     },
     "e-gl-21-grenadier-battlement": {
-      "name": "E/GL-21 掷弹兵掩体",
-      "aliases": [
-        "榴弹掩体"
-      ]
+      "name": "E/GL-21 掷弹兵防卫墙",
+      "aliases": []
     },
     "e-mg-101-hmg-emplacement": {
-      "name": "E/MG-101 重机枪阵地",
+      "name": "E/MG-101 重机枪部署支架",
       "aliases": [
         "重机枪炮台",
         "固定重机枪"
       ]
     },
     "eagle-110mm-rocket-pods": {
-      "name": "飞鹰 110mm 火箭巢",
+      "name": "“飞鹰”110MM火箭巢",
       "aliases": [
         "110",
         "火箭巢"
       ]
     },
     "eagle-500kg-bomb": {
-      "name": "飞鹰 500kg 炸弹",
+      "name": "“飞鹰”500KG炸弹",
       "aliases": [
         "500",
         "500kg",
@@ -1287,53 +1101,47 @@
       ]
     },
     "eagle-airstrike": {
-      "name": "飞鹰空袭",
+      "name": "“飞鹰”空袭",
       "aliases": [
         "空袭",
         "飞鹰空袭"
       ]
     },
     "eagle-cluster-bomb": {
-      "name": "飞鹰集束炸弹",
+      "name": "“飞鹰”集束炸弹",
       "aliases": [
         "集束",
         "集束炸弹"
       ]
     },
     "eagle-fly-by": {
-      "name": "飞鹰低空掠过",
-      "aliases": [
-        "低空掠过"
-      ]
+      "name": "“飞鹰”掠过",
+      "aliases": []
     },
     "eagle-gas-airstrike": {
-      "name": "飞鹰毒气空袭",
-      "aliases": [
-        "毒气空袭"
-      ]
+      "name": "“飞鹰”毒气空袭",
+      "aliases": []
     },
     "eagle-napalm-airstrike": {
-      "name": "飞鹰凝固汽油弹空袭",
+      "name": "“飞鹰”凝固汽油弹空袭",
       "aliases": [
         "火墙",
         "烧夷弹"
       ]
     },
     "eagle-smoke-strike": {
-      "name": "飞鹰烟雾打击",
-      "aliases": [
-        "飞鹰烟雾"
-      ]
+      "name": "“飞鹰”烟雾攻击",
+      "aliases": []
     },
     "eagle-strafing-run": {
-      "name": "飞鹰机枪扫射",
+      "name": "“飞鹰”机枪扫射",
       "aliases": [
         "扫射",
         "机枪扫射"
       ]
     },
     "eat-17-expendable-anti-tank": {
-      "name": "EAT-17 消耗型反坦克武器",
+      "name": "EAT-17 消耗性反坦克武器",
       "aliases": [
         "EAT",
         "筒子",
@@ -1341,19 +1149,15 @@
       ]
     },
     "eat-411-leveller": {
-      "name": "EAT-411 夷平者",
-      "aliases": [
-        "夷平者"
-      ]
+      "name": "EAT-411 荡平者",
+      "aliases": []
     },
     "eat-700-expendable-napalm": {
-      "name": "EAT-700 消耗型凝固汽油弹",
-      "aliases": [
-        "火筒"
-      ]
+      "name": "EAT-700 消耗性凝固汽油弹",
+      "aliases": []
     },
     "exo-45-patriot-exosuit": {
-      "name": "EXO-45 爱国者外骨骼机甲",
+      "name": "EXO-45 “爱国者”外骨骼装甲",
       "aliases": [
         "爱国者",
         "机甲",
@@ -1361,26 +1165,22 @@
       ]
     },
     "exo-49-emancipator-exosuit": {
-      "name": "EXO-49 解放者外骨骼机甲",
+      "name": "EXO-49 “解放者”外骨骼装甲",
       "aliases": [
         "解放者机甲",
         "双机炮机甲"
       ]
     },
     "exo-51-lumberer-exosuit": {
-      "name": "EXO-51 伐木工外骨骼机甲",
-      "aliases": [
-        "伐木工机甲"
-      ]
+      "name": "EXO-51 “伐木者”外骨骼装甲",
+      "aliases": []
     },
     "exo-55-breakthrough-exosuit": {
-      "name": "EXO-55 突破者外骨骼机甲",
-      "aliases": [
-        "突破者机甲"
-      ]
+      "name": "EXO-55 “突破”外骨骼装甲",
+      "aliases": []
     },
     "faf-14-spear": {
-      "name": "FAF-14 长矛",
+      "name": "FAF-14 飞矛",
       "aliases": [
         "长矛",
         "标枪"
@@ -1394,7 +1194,7 @@
       ]
     },
     "fx-12-shield-generator-relay": {
-      "name": "FX-12 护盾生成中继器",
+      "name": "FX-12 防护罩生成中继器",
       "aliases": [
         "大盾",
         "护盾塔",
@@ -1410,16 +1210,11 @@
     },
     "gl-28-belt-fed-grenade-launcher": {
       "name": "GL-28 弹链式榴弹发射器",
-      "aliases": [
-        "弹链榴弹"
-      ]
+      "aliases": []
     },
     "gl-52-de-escalator": {
-      "name": "GL-52 缓和者",
-      "aliases": [
-        "电弧榴弹",
-        "缓和者"
-      ]
+      "name": "GL-52 缓和使者",
+      "aliases": []
     },
     "gr-8-recoilless-rifle": {
       "name": "GR-8 无后坐力炮",
@@ -1431,9 +1226,7 @@
     },
     "las-44-nova": {
       "name": "LAS-44 新星",
-      "aliases": [
-        "新星"
-      ]
+      "aliases": []
     },
     "las-98-laser-cannon": {
       "name": "LAS-98 激光大炮",
@@ -1450,14 +1243,14 @@
       ]
     },
     "lift-182-warp-pack": {
-      "name": "LIFT-182 跃迁背包",
+      "name": "LIFT-182 传送背包",
       "aliases": [
         "跃迁包",
         "瞬移包"
       ]
     },
     "lift-850-jump-pack": {
-      "name": "LIFT-850 喷气背包",
+      "name": "LIFT-850 喷射背包",
       "aliases": [
         "喷气包",
         "跳包"
@@ -1471,14 +1264,11 @@
       ]
     },
     "m-1000-maxigun": {
-      "name": "M-1000 马克西姆机枪",
-      "aliases": [
-        "加特林机枪",
-        "背负加特林"
-      ]
+      "name": "M-1000 重装机枪",
+      "aliases": []
     },
     "m-102-gunner-frv": {
-      "name": "M-102 武装侦察车",
+      "name": "M-102 炮手快速侦察载具",
       "aliases": [
         "侦察车",
         "吉普车",
@@ -1486,19 +1276,15 @@
       ]
     },
     "m-103-supply-frv": {
-      "name": "M-103 补给侦察车",
-      "aliases": [
-        "补给车"
-      ]
+      "name": "M-103 补给型快速侦察载具",
+      "aliases": []
     },
     "m-104-incinerator-frv": {
-      "name": "M-104 焚化侦察车",
-      "aliases": [
-        "喷火吉普"
-      ]
+      "name": "M-104 炽灼型快速侦察载具",
+      "aliases": []
     },
     "m-105-stalwart": {
-      "name": "M-105 盟友机枪",
+      "name": "M-105 盟友",
       "aliases": [
         "盟友",
         "轻机枪"
@@ -1506,29 +1292,19 @@
     },
     "md-17-anti-tank-mines": {
       "name": "MD-17 反坦克地雷",
-      "aliases": [
-        "反坦克雷"
-      ]
+      "aliases": []
     },
     "md-6-anti-personnel-minefield": {
       "name": "MD-6 反步兵雷区",
-      "aliases": [
-        "反步兵雷",
-        "红雷"
-      ]
+      "aliases": []
     },
     "md-8-gas-mines": {
       "name": "MD-8 毒气地雷",
-      "aliases": [
-        "毒气雷"
-      ]
+      "aliases": []
     },
     "md-i4-incendiary-mines": {
       "name": "MD-I4 燃烧地雷",
-      "aliases": [
-        "火雷",
-        "燃烧雷"
-      ]
+      "aliases": []
     },
     "mg-206-heavy-machine-gun": {
       "name": "MG-206 重机枪",
@@ -1545,10 +1321,8 @@
       ]
     },
     "mgx-42-bullet-storm": {
-      "name": "MGX-42 弹雨风暴",
-      "aliases": [
-        "弹雨风暴"
-      ]
+      "name": "MGX-42 子弹风暴",
+      "aliases": []
     },
     "mls-4x-commando": {
       "name": "MLS-4X 突击兵",
@@ -1558,105 +1332,91 @@
       ]
     },
     "ms-11-solo-silo": {
-      "name": "MS-11 单兵发射井",
-      "aliases": [
-        "单兵导弹",
-        "发射井"
-      ]
+      "name": "MS-11 单兵导弹发射井",
+      "aliases": []
     },
     "orbital-120mm-he-barrage": {
-      "name": "轨道 120mm 高爆弹幕",
+      "name": "轨道120MM高爆弹火力网",
       "aliases": [
         "120"
       ]
     },
     "orbital-380mm-he-barrage": {
-      "name": "轨道 380mm 高爆弹幕",
+      "name": "轨道380MM高爆弹火力网",
       "aliases": [
         "380"
       ]
     },
     "orbital-airburst-strike": {
-      "name": "轨道空爆打击",
+      "name": "轨道空爆攻击",
       "aliases": [
         "空爆"
       ]
     },
     "orbital-confetti": {
-      "name": "轨道彩带打击",
-      "aliases": [
-        "彩带"
-      ]
+      "name": "轨道彩纸秀",
+      "aliases": []
     },
     "orbital-ems-strike": {
-      "name": "轨道电磁打击",
+      "name": "轨道电磁冲击波攻击",
       "aliases": [
         "轨道电磁",
         "EMS"
       ]
     },
     "orbital-gas-strike": {
-      "name": "轨道毒气打击",
+      "name": "轨道毒气攻击",
       "aliases": [
         "轨道毒气",
         "毒气"
       ]
     },
     "orbital-gatling-barrage": {
-      "name": "轨道加特林弹幕",
-      "aliases": [
-        "轨道加特林"
-      ]
+      "name": "轨道加特林火力网",
+      "aliases": []
     },
     "orbital-laser": {
-      "name": "轨道激光",
+      "name": "轨道激光炮",
       "aliases": [
         "轨激",
         "轨道激光"
       ]
     },
     "orbital-napalm-barrage": {
-      "name": "轨道凝固汽油弹幕",
+      "name": "轨道凝固汽油弹火力网",
       "aliases": [
         "轨道火弹幕",
         "轨火"
       ]
     },
     "orbital-precision-strike": {
-      "name": "轨道精确打击",
+      "name": "轨道精准攻击",
       "aliases": [
         "轨精",
         "精确打击"
       ]
     },
     "orbital-railcannon-strike": {
-      "name": "轨道电磁炮打击",
+      "name": "轨道炮攻击",
       "aliases": [
         "轨炮",
         "轨道炮"
       ]
     },
     "orbital-smoke-strike": {
-      "name": "轨道烟雾打击",
-      "aliases": [
-        "轨道烟雾"
-      ]
+      "name": "轨道烟雾攻击",
+      "aliases": []
     },
     "orbital-walking-barrage": {
-      "name": "轨道行进弹幕",
-      "aliases": [
-        "行进弹幕"
-      ]
+      "name": "轨道游走火力网",
+      "aliases": []
     },
     "plas-45-epoch": {
       "name": "PLAS-45 纪元",
-      "aliases": [
-        "纪元",
-        "电浆炮"
-      ]
+      "aliases": []
     },
     "rl-77-airburst-rocket-launcher": {
-      "name": "RL-77 空爆火箭筒",
+      "name": "RL-77 空爆火箭弹发射器",
       "aliases": [
         "空爆筒",
         "团队杀手"
@@ -1670,10 +1430,8 @@
       ]
     },
     "s-11-speargun": {
-      "name": "S-11 鱼叉枪",
-      "aliases": [
-        "鱼叉枪"
-      ]
+      "name": "S-11 矛枪",
+      "aliases": []
     },
     "sh-20-ballistic-shield-backpack": {
       "name": "SH-20 防弹护盾背包",
@@ -1683,7 +1441,7 @@
       ]
     },
     "sh-32-shield-generator-pack": {
-      "name": "SH-32 护盾生成包",
+      "name": "SH-32 防护罩生成包",
       "aliases": [
         "盾包",
         "能量盾",
@@ -1692,26 +1450,18 @@
     },
     "sh-51-directional-shield": {
       "name": "SH-51 定向护盾",
-      "aliases": [
-        "定向盾",
-        "单手盾"
-      ]
+      "aliases": []
     },
     "sta-x3-wasp-launcher": {
-      "name": "StA-X3 黄蜂发射器",
-      "aliases": [
-        "黄蜂",
-        "WASP"
-      ]
+      "name": "StA-X3 W.A.S.P.发射器",
+      "aliases": []
     },
     "td-110-maelstrom": {
-      "name": "TD-110 漩涡",
-      "aliases": [
-        "漩涡"
-      ]
+      "name": "TD-110 风暴漩涡",
+      "aliases": []
     },
     "td-220-bastion-mk-xvi": {
-      "name": "TD-220 堡垒 MK XVI 坦克",
+      "name": "TD-220 堡垒MK XVI",
       "aliases": [
         "堡垒坦克",
         "坦克"
@@ -1719,351 +1469,348 @@
     },
     "tx-41-sterilizer": {
       "name": "TX-41 灭菌器",
-      "aliases": [
-        "毒气喷射器",
-        "灭菌器"
-      ]
+      "aliases": []
     }
   },
   "armors": {
     "a-35-recon": {
-      "name": "A-35 侦察"
+      "name": "A-35 “侦察者”"
     },
     "a-9-helljumper": {
-      "name": "A-9 地狱伞兵"
+      "name": "A-9 “地狱伞兵”"
     },
     "ac-1-dutiful": {
-      "name": "AC-1 尽职"
+      "name": "AC-1 “恪尽职守”"
     },
     "ac-2-obedient": {
-      "name": "AC-2 顺从"
+      "name": "AC-2“服从指挥”"
     },
     "ad-11-livewire": {
-      "name": "AD-11 带电"
+      "name": "AD-11 “生龙活虎”"
     },
     "ad-26-bleeding-edge": {
-      "name": "AD-26 前沿"
+      "name": "AD-26 “血刃科技”"
     },
     "ad-49-apollonian": {
-      "name": "AD-49 阿波罗"
+      "name": "AD-49 “阿波罗神”"
     },
     "af-02-haz-master": {
-      "name": "AF-02 防化大师"
+      "name": "AF-02 “危害大师”"
     },
     "af-50-noxious-ranger": {
-      "name": "AF-50 毒雾游侠"
+      "name": "AF-50“毒瘴游骑兵”"
     },
     "af-52-lockdown": {
-      "name": "AF-52 封锁"
+      "name": "AF-52 “禁锢”"
     },
     "af-91-field-chemist": {
-      "name": "AF-91 战地化学家"
+      "name": "AF-91 “实地化学家”"
     },
     "b-01-tactical": {
-      "name": "B-01 战术"
+      "name": "B-01 “战术”"
     },
     "b-08-light-gunner": {
-      "name": "B-08 轻装炮手"
+      "name": "B-08“轻装枪手”"
     },
     "b-22-model-citizen": {
-      "name": "B-22 模范公民"
+      "name": "B-22 “模范公民”"
     },
     "b-24-enforcer": {
-      "name": "B-24 执行者"
+      "name": "B-24 “执行者”"
     },
     "b-27-fortified-commando": {
-      "name": "B-27 强化突击兵"
+      "name": "B-27 “强化突击兵”"
     },
     "bfm-16-tanker": {
-      "name": "BFM-16 坦克手"
+      "name": "BFM-16 “坦克手”"
     },
     "bfm-220-ironclad": {
-      "name": "BFM-220 铁甲"
+      "name": "BFM-220 “铁甲”"
     },
     "bfm-77-reformer": {
-      "name": "BFM-77 改革者"
+      "name": "BFM-77 “改革者”"
     },
     "bp-20-correct-officer": {
-      "name": "BP-20 纠察官"
+      "name": "BP-20 “思想矫正官”"
     },
     "bp-32-jackboot": {
-      "name": "BP-32 铁靴"
+      "name": "BP-32 “杰克军靴”"
     },
     "bp-77-grand-juror": {
-      "name": "BP-77 大陪审员"
+      "name": "BP-77 “大陪审员”"
     },
     "ce-07-demolition-specialist": {
-      "name": "CE-07 爆破专家"
+      "name": "CE-07“拆除专家”"
     },
     "ce-101-guerilla-gorilla": {
-      "name": "CE-101 游击猩猩"
+      "name": "CE-101 “游击猩猩”"
     },
     "ce-27-ground-breaker": {
-      "name": "CE-27 破土者"
+      "name": "CE-27 “裂地者”"
     },
     "ce-35-trench-engineer": {
-      "name": "CE-35 战壕工程师"
+      "name": "CE-35 “战壕工程师”"
     },
     "ce-64-grenadier": {
-      "name": "CE-64 掷弹兵"
+      "name": "CE-64 “掷弹兵”"
     },
     "ce-67-titan": {
-      "name": "CE-67 泰坦"
+      "name": "CE-67“泰坦”"
     },
     "ce-74-breaker": {
-      "name": "CE-74 破裂者"
+      "name": "CE-74 “破裂者”"
     },
     "ce-81-juggernaut": {
-      "name": "CE-81 主宰者"
+      "name": "CE-81 “巨人”"
     },
     "cm-09-bonesnapper": {
-      "name": "CM-09 接骨师"
+      "name": "CM-09 “碎骨杀手”"
     },
     "cm-10-clinician": {
-      "name": "CM-10 临床医师"
+      "name": "CM-10 “临床医师”"
     },
     "cm-14-physician": {
-      "name": "CM-14 医师"
+      "name": "CM-14 “医师”"
     },
     "cm-17-butcher": {
-      "name": "CM-17 屠夫"
+      "name": "CM-17 “屠夫”"
     },
     "cm-21-trench-paramedic": {
-      "name": "CM-21 战壕医护兵"
+      "name": "CM-21“战壕护理员”"
     },
     "cpg-48-sapper": {
-      "name": "CPG-48 工兵"
+      "name": "CPG-48 “工兵”"
     },
     "cph-26-commandant": {
-      "name": "CPH-26 司令官"
+      "name": "CPH-26 “司令官”"
     },
     "cpr-80-bulwark": {
-      "name": "CPR-80 壁垒"
+      "name": "CPR-80 “壁垒”"
     },
     "cw-22-kodiak": {
-      "name": "CW-22 科迪亚克"
+      "name": "CW-22 “科迪亚克”"
     },
     "cw-36-winter-warrior": {
-      "name": "CW-36 凛冬战士"
+      "name": "CW-36 “冬日战兵”"
     },
     "cw-4-arctic-ranger": {
-      "name": "CW-4 极地游侠"
+      "name": "CW-4“极地游骑兵”"
     },
     "cw-9-white-wolf": {
-      "name": "CW-9 白狼"
+      "name": "CW-9 “白狼”"
     },
     "dp-00-tactical": {
-      "name": "DP-00 战术"
+      "name": "DP-00 “战术”"
     },
     "dp-11-champion-of-the-people": {
-      "name": "DP-11 人民冠军"
+      "name": "DP-11 “人民捍卫者”"
     },
     "dp-40-hero-of-the-federation": {
-      "name": "DP-40 联邦英雄"
+      "name": "DP-40 “联邦英雄”"
     },
     "dp-53-savior-of-the-free": {
-      "name": "DP-53 自由救世主"
+      "name": "DP-53 “自由救星”"
     },
     "dp-8-mountain-scaled": {
-      "name": "DP-8 山岳鳞甲"
+      "name": "DP-8 “山峦鳞甲”"
     },
     "ds-10-big-game-hunter": {
-      "name": "DS-10 大型猎物猎手"
+      "name": "DS-10 “巨兽猎手”"
     },
     "ds-191-scorpion": {
-      "name": "DS-191 蝎子"
+      "name": "DS-191 “天蝎”"
     },
     "ds-42-federations-blade": {
-      "name": "DS-42 联邦之刃"
+      "name": "DS-42 “联邦之刃”"
     },
     "ex-00-prototype-x": {
-      "name": "EX-00 原型 X"
+      "name": "EX-00“原型X”"
     },
     "ex-03-prototype-3": {
-      "name": "EX-03 原型 3"
+      "name": "EX-03 “原型 3”"
     },
     "ex-16-prototype-16": {
-      "name": "EX-16 原型 16"
+      "name": "EX-16 “原型 16”"
     },
     "fs-05-marksman": {
-      "name": "FS-05 神射手"
+      "name": "FS-05 “神射手”"
     },
     "fs-11-executioner": {
-      "name": "FS-11 处决者"
+      "name": "FS-11 “行刑者”"
     },
     "fs-23-battle-master": {
-      "name": "FS-23 战斗大师"
+      "name": "FS-23 “战斗大师”"
     },
     "fs-34-exterminator": {
-      "name": "FS-34 灭绝者"
+      "name": "FS-34 “灭绝者”"
     },
     "fs-37-ravager": {
-      "name": "FS-37 劫掠者"
+      "name": "FS-37“破坏者”"
     },
     "fs-38-eradicator": {
-      "name": "FS-38 根除者"
+      "name": "FS-38“根除者”"
     },
     "fs-55-devastator": {
-      "name": "FS-55 毁灭者"
+      "name": "FS-55 “蹂躏者”"
     },
     "fs-61-dreadnought": {
-      "name": "FS-61 无畏舰"
+      "name": "FS-61 “无畏”"
     },
     "gs-11-democracys-deputy": {
-      "name": "GS-11 民主副警长"
+      "name": "GS-11 “民主代理人”"
     },
     "gs-17-frontier-marshal": {
-      "name": "GS-17 边境治安官"
+      "name": "GS-17 “边境元帅”"
     },
     "gs-66-lawmaker": {
-      "name": "GS-66 立法者"
+      "name": "GS-66 “立法者”"
     },
     "i-09-heatseeker": {
-      "name": "I-09 寻热者"
+      "name": "I-09“热力追踪”"
     },
     "i-102-draconaught": {
-      "name": "I-102 龙骑士"
+      "name": "I-102 “龙行者”"
     },
     "i-44-salamander": {
-      "name": "I-44 火蜥蜴"
+      "name": "I-44 “火蜥”"
     },
     "i-92-fire-fighter": {
-      "name": "I-92 消防员"
+      "name": "I-92 “消防队”"
     },
     "ie-12-righteous": {
-      "name": "IE-12 正义"
+      "name": "IE-12 “义士”"
     },
     "ie-3-martyr": {
-      "name": "IE-3 殉道者"
+      "name": "IE-3 “烈士”"
     },
     "ie-57-hell-bent": {
-      "name": "IE-57 亡命徒"
+      "name": "IE-57 “奋不顾身”"
     },
     "kdm-500-outrider": {
-      "name": "KDM-500 先驱骑手"
+      "name": "KDM-500 “先驱骑兵”"
     },
     "o-2-heavy-operator": {
-      "name": "O-2 重装操作员"
+      "name": "O-2 “重装操作者”"
     },
     "o-3-free-spirit": {
-      "name": "O-3 自由之魂"
+      "name": "O-3 “自由之魂”"
     },
     "o-44-bonded-pilot": {
-      "name": "O-44 羁绊驾驶员"
+      "name": "O-44 “契约驾驶员”"
     },
     "ph-202-twigsnapper": {
-      "name": "PH-202 折枝者"
+      "name": "PH-202 “折枝”"
     },
     "ph-56-jaguar": {
-      "name": "PH-56 美洲豹"
+      "name": "PH-56 “捷豹”"
     },
     "ph-9-predator": {
-      "name": "PH-9 掠食者"
+      "name": "PH-9“掠食者”"
     },
     "re-1861-parade-commander": {
-      "name": "RE-1861 阅兵指挥官"
+      "name": "RE-1861 “阅兵指挥官”"
     },
     "re-2310-honorary-guard": {
-      "name": "RE-2310 仪仗卫士"
+      "name": "RE-2310 “荣誉卫队”"
     },
     "re-824-bearer-of-the-standard": {
-      "name": "RE-824 掌旗手"
+      "name": "RE-824 “执旗手”"
     },
     "rs-100-sanctioner": {
-      "name": "RS-100 制裁者"
+      "name": "RS-100 “制裁者”"
     },
     "rs-20-constrictor": {
-      "name": "RS-20 蟒蛇"
+      "name": "RS-20 “绞杀者”"
     },
     "rs-40-beast-of-prey": {
-      "name": "RS-40 猛兽"
+      "name": "RS-40 “掠食凶兽”"
     },
     "rs-6-fiend-destroyer": {
-      "name": "RS-6 恶魔终结者"
+      "name": "RS-6 “歼魔者”"
     },
     "rs-67-null-cipher": {
-      "name": "RS-67 零号密文"
+      "name": "RS-67 “空密码”"
     },
     "rs-89-shadow-paragon": {
-      "name": "RS-89 暗影典范"
+      "name": "RS-89 “暗影典范”"
     },
     "sa-04-combat-technician": {
-      "name": "SA-04 战斗技师"
+      "name": "SA-04 “技术兵”"
     },
     "sa-12-servo-assisted": {
-      "name": "SA-12 伺服辅助"
+      "name": "SA-12 “伺服辅助”"
     },
     "sa-25-steel-trooper": {
-      "name": "SA-25 钢铁步兵"
+      "name": "SA-25 “钢铁士兵”"
     },
     "sa-32-dynamo": {
-      "name": "SA-32 发电机"
+      "name": "SA-32 “精力充沛”"
     },
     "sa-7-headfirst": {
-      "name": "SA-7 一马当先"
+      "name": "SA-7 “冲锋者”"
     },
     "sa-8-ram": {
-      "name": "SA-8 冲撞者"
+      "name": "SA-8 “蛮悍”"
     },
     "sc-15-drone-master": {
-      "name": "SC-15 无人机大师"
+      "name": "SC-15 “无人机大师”"
     },
     "sc-30-trailblazer-scout": {
-      "name": "SC-30 开拓者侦察兵"
+      "name": "SC-30“开路侦察兵”"
     },
     "sc-34-infiltrator": {
-      "name": "SC-34 渗透者"
+      "name": "SC-34“深入敌阵”"
     },
     "sc-37-legionnaire": {
-      "name": "SC-37 军团兵"
+      "name": "SC-37 “军团士兵”"
     },
     "sr-18-roadblock": {
-      "name": "SR-18 路障"
+      "name": "SR-18 “路障”"
     },
     "sr-24-street-scout": {
-      "name": "SR-24 巷战侦察兵"
+      "name": "SR-24“街头侦察兵”"
     },
     "sr-64-cinderblock": {
-      "name": "SR-64 煤渣砖"
+      "name": "SR-64 “煤渣砖”"
     },
     "ss-15-focal-point": {
-      "name": "SS-15 焦点"
+      "name": "SS-15 “焦点”"
     },
     "ss-33-mimetic-marshal": {
-      "name": "SS-33 拟态治安官"
+      "name": "SS-33 “拟态元帅”"
     },
     "ss-500-pale-prosecutor": {
-      "name": "SS-500 苍白检察官"
+      "name": "SS-500 “苍白检察官”"
     },
     "tg-122-demo-trooper": {
-      "name": "TG-122 爆破步兵"
+      "name": "TG-122 “爆破兵”"
     },
     "tg-8-sharpshooter": {
-      "name": "TG-8 精确射手"
+      "name": "TG-8 “神枪手”"
     },
     "tr-117-alpha-commander": {
-      "name": "TR-117 阿尔法指挥官"
+      "name": "TR-117 “阿尔法指挥官”"
     },
     "tr-40-gold-eagle": {
-      "name": "TR-40 金鹰"
+      "name": "TR-40 “金鹰”"
     },
     "tr-62-knight": {
-      "name": "TR-62 骑士"
+      "name": "TR-62 “骑士”"
     },
     "tr-7-ambassador-of-the-brand": {
-      "name": "TR-7 品牌大使"
+      "name": "TR-7 “形象大使”"
     },
     "tr-9-cavalier-of-democracy": {
-      "name": "TR-9 民主骑兵"
+      "name": "TR-9 “民主骑兵”"
     },
     "uf-16-inspector": {
-      "name": "UF-16 督察官"
+      "name": "UF-16 “督察员”"
     },
     "uf-50-bloodhound": {
-      "name": "UF-50 猎犬"
+      "name": "UF-50 “猎犬”"
     },
     "uf-84-doubt-killer": {
-      "name": "UF-84 疑虑终结者"
+      "name": "UF-84 “疑虑克星”"
     }
   }
 }

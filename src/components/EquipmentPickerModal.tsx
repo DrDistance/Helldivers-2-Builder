@@ -5,6 +5,7 @@ import {
   getItemEffect,
   getItemName,
   getItemSubName,
+  matchesArmorQuery,
   matchesQuery,
   passiveById,
   primaryWeapons,
@@ -56,6 +57,7 @@ export function EquipmentPickerModal({
   const [armorTab, setArmorTab] = useState<'browse' | 'passive'>('browse');
   const [weightFilter, setWeightFilter] = useState<string>('all');
   const [passiveFilter, setPassiveFilter] = useState<string>('all');
+  const [hoveredPassiveId, setHoveredPassiveId] = useState<string | null>(null);
 
   const slotTitle =
     target.type === 'stratagem'
@@ -117,9 +119,24 @@ export function EquipmentPickerModal({
       if (ownedOnly && !isItemUnlocked(a.source, profile)) return false;
       if (weightFilter !== 'all' && a.weight !== weightFilter) return false;
       if (passiveFilter !== 'all' && a.passiveId !== passiveFilter) return false;
-      return matchesQuery('armors', a, query);
+      return matchesArmorQuery(a, query);
     });
   }, [target.type, ownedOnly, profile, weightFilter, passiveFilter, query]);
+
+  const armorCountByPassive = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const a of catalog.armors) {
+      if (ownedOnly && !isItemUnlocked(a.source, profile)) continue;
+      if (weightFilter !== 'all' && a.weight !== weightFilter) continue;
+      counts.set(a.passiveId, (counts.get(a.passiveId) || 0) + 1);
+    }
+    return counts;
+  }, [ownedOnly, profile, weightFilter]);
+
+  const inspectedPassive = useMemo(() => {
+    const id = hoveredPassiveId ?? (passiveFilter !== 'all' ? passiveFilter : null);
+    return id ? passiveById.get(id) : undefined;
+  }, [hoveredPassiveId, passiveFilter]);
 
   const filteredBoosters: BoosterItem[] = useMemo(() => {
     if (target.type !== 'booster') return [];
@@ -269,38 +286,93 @@ export function EquipmentPickerModal({
               </div>
 
               {armorTab === 'passive' && (
-                <div className="max-h-32 overflow-y-auto grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 bg-[#0B0E11] rounded border border-[#2A3442]">
-                  <button
-                    type="button"
-                    onClick={() => setPassiveFilter('all')}
-                    className={`px-2 py-1.5 rounded text-xs text-left cursor-pointer border ${
-                      passiveFilter === 'all'
-                        ? 'border-[#FFE800] bg-[#FFE800]/15 text-[#FFE800]'
-                        : 'border-transparent text-gray-300 hover:bg-[#1B222C]'
-                    }`}
-                  >
-                    {t.picker.allPassives}
-                  </button>
-                  {catalog.passives.map((p) => (
+                <div className="space-y-2">
+                  <div className="max-h-48 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 p-1.5 bg-[#0B0E11] rounded border border-[#2A3442]">
                     <button
-                      key={p.id}
                       type="button"
-                      onClick={() => setPassiveFilter(p.id)}
-                      className={`px-2 py-1.5 rounded text-xs text-left flex items-center gap-1.5 cursor-pointer border ${
-                        passiveFilter === p.id
-                          ? 'border-[#FFE800] bg-[#FFE800]/15 text-[#FFE800]'
+                      onClick={() => setPassiveFilter('all')}
+                      onMouseEnter={() => setHoveredPassiveId(null)}
+                      className={`px-2.5 py-2 rounded text-xs text-left flex items-center justify-between cursor-pointer border ${
+                        passiveFilter === 'all'
+                          ? 'border-[#FFE800] bg-[#FFE800]/15 text-[#FFE800] font-semibold'
                           : 'border-transparent text-gray-300 hover:bg-[#1B222C]'
                       }`}
                     >
-                      <ItemIcon
-                        localIcon={p.localIcon}
-                        remoteIcon={p.remoteIcon}
-                        alt={p.name}
-                        className="w-4 h-4 shrink-0"
-                      />
-                      <span className="truncate">{getItemName('passives', p, lang)}</span>
+                      <span>{t.picker.allPassives}</span>
                     </button>
-                  ))}
+                    {catalog.passives.map((p) => {
+                      const count = armorCountByPassive.get(p.id) || 0;
+                      const isSelected = passiveFilter === p.id;
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => setPassiveFilter(isSelected ? 'all' : p.id)}
+                          onMouseEnter={() => setHoveredPassiveId(p.id)}
+                          onMouseLeave={() => setHoveredPassiveId(null)}
+                          className={`px-2 py-1.5 rounded text-xs text-left flex items-center gap-2 cursor-pointer border transition-colors ${
+                            isSelected
+                              ? 'border-[#FFE800] bg-[#FFE800]/15 text-[#FFE800] font-semibold'
+                              : 'border-transparent text-gray-300 hover:bg-[#1B222C] hover:border-[#2A3442]'
+                          }`}
+                        >
+                          <ItemIcon
+                            localIcon={p.localIcon}
+                            remoteIcon={p.remoteIcon}
+                            alt={p.name}
+                            className="w-7 h-7 shrink-0"
+                          />
+                          <span className="truncate flex-1">{getItemName('passives', p, lang)}</span>
+                          <span className="text-[10px] font-mono-tech text-gray-400 shrink-0">
+                            {count}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {inspectedPassive ? (
+                    <div className="rounded border border-[#FFE800]/40 bg-[#0B0E11] p-2.5 flex items-start gap-3">
+                      <div className="p-1.5 rounded bg-[#FFE800]/10 border border-[#FFE800]/30 shrink-0">
+                        <ItemIcon
+                          localIcon={inspectedPassive.localIcon}
+                          remoteIcon={inspectedPassive.remoteIcon}
+                          alt={inspectedPassive.name}
+                          className="w-9 h-9"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-sm font-semibold text-[#FFE800]">
+                              {getItemName('passives', inspectedPassive, lang)}
+                            </span>
+                            {lang === 'zh' && (
+                              <span className="text-[11px] text-gray-400">
+                                {inspectedPassive.name}
+                              </span>
+                            )}
+                          </div>
+                          {passiveFilter !== 'all' && (
+                            <button
+                              type="button"
+                              onClick={() => setPassiveFilter('all')}
+                              className="text-[11px] text-gray-400 hover:text-[#FFE800] cursor-pointer shrink-0"
+                            >
+                              ✕ {t.picker.clearPassiveFilter}
+                            </button>
+                          )}
+                        </div>
+                        <p className="text-xs text-gray-200 whitespace-pre-line mt-1 leading-relaxed">
+                          {getItemEffect('passives', inspectedPassive, lang)}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-[11px] text-gray-400 px-1">
+                      {t.picker.passivePreviewHint}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -410,10 +482,12 @@ export function EquipmentPickerModal({
             filteredArmors.map((a) => {
               const unlocked = isItemUnlocked(a.source, profile);
               const passive = passiveById.get(a.passiveId);
+              const passiveEffect = passive ? getItemEffect('passives', passive, lang) : '';
               return (
                 <button
                   key={a.id}
                   type="button"
+                  title={passiveEffect || undefined}
                   onClick={() => {
                     onSelect(a.id);
                     onClose();
@@ -424,7 +498,7 @@ export function EquipmentPickerModal({
                     localIcon={a.localIcon}
                     remoteIcon={a.remoteIcon}
                     alt={a.name}
-                    className="w-12 h-12 shrink-0"
+                    className="w-14 h-14 shrink-0"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
@@ -434,11 +508,19 @@ export function EquipmentPickerModal({
                       {!unlocked && <Lock className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
                     </div>
                     {passive && (
-                      <div className="text-[11px] text-[#FFE800] truncate">
-                        {getItemName('passives', passive, lang)}
+                      <div className="mt-1 inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded bg-[#FFE800]/10 border border-[#FFE800]/30 max-w-full">
+                        <ItemIcon
+                          localIcon={passive.localIcon}
+                          remoteIcon={passive.remoteIcon}
+                          alt={passive.name}
+                          className="w-4 h-4 shrink-0"
+                        />
+                        <span className="text-[11px] font-medium text-[#FFE800] truncate">
+                          {getItemName('passives', passive, lang)}
+                        </span>
                       </div>
                     )}
-                    <div className="text-[11px] text-gray-400 font-mono-tech mt-0.5">
+                    <div className="text-[11px] text-gray-400 font-mono-tech mt-1">
                       {a.weight.toUpperCase()} · AR {a.armorRating} · SPD {a.speed}
                     </div>
                   </div>

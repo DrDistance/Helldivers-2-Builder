@@ -15,6 +15,7 @@ import {
 import {
   armorById,
   boosterById,
+  getItemEffect,
   getItemName,
   passiveById,
   stratagemById,
@@ -142,6 +143,9 @@ export function BuilderView({
     label: string;
     name: string;
     sub?: string;
+    subIcon?: string;
+    subRemoteIcon?: string;
+    subTitle?: string;
     localIcon?: string;
     remoteIcon?: string;
   }> = [
@@ -175,6 +179,9 @@ export function BuilderView({
       label: t.slots.armor,
       name: armor ? getItemName('armors', armor, lang) : t.common.none,
       sub: passive ? getItemName('passives', passive, lang) : undefined,
+      subIcon: passive?.localIcon,
+      subRemoteIcon: passive?.remoteIcon,
+      subTitle: passive ? getItemEffect('passives', passive, lang) : undefined,
       localIcon: armor?.localIcon,
       remoteIcon: armor?.remoteIcon,
     },
@@ -318,7 +325,22 @@ export function BuilderView({
                   className="w-24 h-16"
                 />
                 <div className="text-sm font-medium text-white line-clamp-1">{g.name}</div>
-                {g.sub && <div className="text-[11px] text-[#FFE800] line-clamp-1">{g.sub}</div>}
+                {g.sub && (
+                  <div
+                    title={g.subTitle}
+                    className="inline-flex items-center justify-center gap-1 text-[11px] text-[#FFE800] max-w-full"
+                  >
+                    {g.subIcon && (
+                      <ItemIcon
+                        localIcon={g.subIcon}
+                        remoteIcon={g.subRemoteIcon}
+                        alt={g.sub}
+                        className="w-4 h-4 shrink-0"
+                      />
+                    )}
+                    <span className="truncate">{g.sub}</span>
+                  </div>
+                )}
               </button>
             </div>
           );

@@ -141,6 +141,7 @@ export async function exportLoadoutCardPng(
   });
 
   const eqImgs = await Promise.all(slots.map((sl) => (sl.icon ? loadImage(sl.icon) : Promise.resolve(null))));
+  const passiveImg = passive ? await loadImage(getIconUrl(passive.localIcon)) : null;
 
   slots.forEach((sl, idx) => {
     const x = 44 + idx * 224;
@@ -158,6 +159,10 @@ export async function exportLoadoutCardPng(
     ctx.fillStyle = '#9CA3AF';
     ctx.font = '13px "Noto Sans SC", sans-serif';
     ctx.fillText(sl.label.slice(0, 22), x + 12, y + 24);
+
+    if (idx === 3 && passiveImg) {
+      ctx.drawImage(passiveImg, x + w - 38, y + 10, 28, 28);
+    }
 
     const img = eqImgs[idx];
     if (img) {

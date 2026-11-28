@@ -87,7 +87,9 @@ export const UI_TEXT = {
     picker: {
       titlePrefix: '选择',
       byArmorTab: '按护甲浏览',
-      byPassiveTab: '按轻中重 + 被动速选',
+      byPassiveTab: '按护甲技能筛选',
+      clearPassiveFilter: '清除技能筛选',
+      passivePreviewHint: '点击或悬停下方技能图标可查看详细效果并筛选护甲',
       weightAll: '全部护甲',
       weightLight: '轻甲',
       weightMedium: '中甲',
@@ -301,7 +303,9 @@ export const UI_TEXT = {
     picker: {
       titlePrefix: 'Select',
       byArmorTab: 'Browse Armors',
-      byPassiveTab: 'By Weight + Passive',
+      byPassiveTab: 'Filter by Passive',
+      clearPassiveFilter: 'Clear Passive',
+      passivePreviewHint: 'Click or hover any passive icon to view its effect and filter armors',
       weightAll: 'All Weights',
       weightLight: 'Light',
       weightMedium: 'Medium',

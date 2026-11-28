@@ -1,6 +1,7 @@
 import {
   armorById,
   boosterById,
+  getItemEffect,
   getItemName,
   passiveById,
   stratagemById,
@@ -41,6 +42,9 @@ export function LoadoutCardCompact({
     localIcon?: string;
     remoteIcon?: string;
     sub?: string;
+    subIcon?: string;
+    subRemoteIcon?: string;
+    subTitle?: string;
   }> = [
     {
       slot: 'primary',
@@ -70,6 +74,9 @@ export function LoadoutCardCompact({
       localIcon: armor?.localIcon,
       remoteIcon: armor?.remoteIcon,
       sub: passive ? getItemName('passives', passive, lang) : undefined,
+      subIcon: passive?.localIcon,
+      subRemoteIcon: passive?.remoteIcon,
+      subTitle: passive ? getItemEffect('passives', passive, lang) : undefined,
     },
     {
       slot: 'booster',
@@ -107,7 +114,20 @@ export function LoadoutCardCompact({
                 {g.name}
               </span>
               {g.sub && (
-                <span className="text-[10px] text-[#FFE800] line-clamp-1">{g.sub}</span>
+                <span
+                  title={g.subTitle}
+                  className="inline-flex items-center gap-1 text-[10px] text-[#FFE800] max-w-full"
+                >
+                  {g.subIcon && (
+                    <ItemIcon
+                      localIcon={g.subIcon}
+                      remoteIcon={g.subRemoteIcon}
+                      alt={g.sub}
+                      className="w-3.5 h-3.5 shrink-0"
+                    />
+                  )}
+                  <span className="truncate">{g.sub}</span>
+                </span>
               )}
               {isUnowned && (
                 <button

@@ -1,7 +1,7 @@
 {
   "name": "helldivers-2-builder",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "sync-data": "python scripts/sync-data.py",
+    "sync-zh": "python scripts/sync-zh-wiki.py",
     "release": "python scripts/package-release.py"
   },
   "dependencies": {

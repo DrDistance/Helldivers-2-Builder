@@ -12,6 +12,7 @@
       "releaseDate": "2025-03-20",
       "localIcon": "icons/warbonds/borderline-justice.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/borderline-justice.1c583d3f.webp",
+      "wikiFile": "Borderline_Justice_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Borderline_Justice_Premium_Warbond"
     },
     {
@@ -21,6 +22,7 @@
       "releaseDate": "2026-08-12",
       "localIcon": "icons/warbonds/castellans-creed.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/castellans-creed.c8e0c046.webp",
+      "wikiFile": "Castellan's_Creed_Legendary_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Castellan's_Creed_Legendary_Warbond"
     },
     {
@@ -30,6 +32,7 @@
       "releaseDate": "2024-09-19",
       "localIcon": "icons/warbonds/chemical-agents.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/chemical-agents.caca3bec.webp",
+      "wikiFile": "Chemical_Agents_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Chemical_Agents_Premium_Warbond"
     },
     {
@@ -39,6 +42,7 @@
       "releaseDate": "2025-07-17",
       "localIcon": "icons/warbonds/control-group.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/control-group.a68608e1.webp",
+      "wikiFile": "Control_Group_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Control_Group_Premium_Warbond"
     },
     {
@@ -48,6 +52,7 @@
       "releaseDate": "2024-03-14",
       "localIcon": "icons/warbonds/cutting-edge.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/cutting-edge.c7d35f36.webp",
+      "wikiFile": "Cutting_Edge_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Cutting_Edge_Premium_Warbond"
     },
     {
@@ -57,6 +62,7 @@
       "releaseDate": "2024-04-11",
       "localIcon": "icons/warbonds/democratic-detonation.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/democratic-detonation.ef8dbc3a.webp",
+      "wikiFile": "Democratic_Detonation_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Democratic_Detonation_Premium_Warbond"
     },
     {
@@ -66,6 +72,7 @@
       "releaseDate": "2025-09-04",
       "localIcon": "icons/warbonds/dust-devils.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/dust-devils.438c20c8.webp",
+      "wikiFile": "Dust_Devils_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Dust_Devils_Premium_Warbond"
     },
     {
@@ -75,6 +82,7 @@
       "releaseDate": "2026-03-17",
       "localIcon": "icons/warbonds/entrenched-division.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/entrenched-division.4a2c4a84.webp",
+      "wikiFile": "Entrenched_Division_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Entrenched_Division_Premium_Warbond"
     },
     {
@@ -84,6 +92,7 @@
       "releaseDate": "2026-04-28",
       "localIcon": "icons/warbonds/exo-experts.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/exo-experts.f72c123b.webp",
+      "wikiFile": "Exo_Experts_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Exo_Experts_Premium_Warbond"
     },
     {
@@ -93,6 +102,7 @@
       "releaseDate": "2025-06-12",
       "localIcon": "icons/warbonds/force-of-law.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/force-of-law.0bd0ce31.webp",
+      "wikiFile": "Force_of_Law_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Force_of_Law_Premium_Warbond"
     },
     {
@@ -102,6 +112,7 @@
       "releaseDate": "2024-08-08",
       "localIcon": "icons/warbonds/freedoms-flame.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/freedoms-flame.ff873dd9.webp",
+      "wikiFile": "Freedom's_Flame_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Freedom's_Flame_Premium_Warbond"
     },
     {
@@ -111,6 +122,7 @@
       "releaseDate": "2024-02-08",
       "localIcon": "icons/warbonds/helldivers-mobilize.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/helldivers-mobilize.db8de605.webp",
+      "wikiFile": "Helldivers_Mobilize_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Helldivers_Mobilize_Warbond"
     },
     {
@@ -120,6 +132,7 @@
       "releaseDate": "2026-09-22",
       "localIcon": "icons/warbonds/ironclad-democracy.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/ironclad-democracy.f6ff792b.webp",
+      "wikiFile": "Ironclad_Democracy_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Ironclad_Democracy_Premium_Warbond"
     },
     {
@@ -129,6 +142,7 @@
       "releaseDate": "2025-05-15",
       "localIcon": "icons/warbonds/masters-of-ceremony.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/masters-of-ceremony.47d1c3f5.webp",
+      "wikiFile": "Masters_of_Ceremony_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Masters_of_Ceremony_Premium_Warbond"
     },
     {
@@ -138,6 +152,7 @@
       "releaseDate": "2025-08-26",
       "localIcon": "icons/warbonds/obedient-democracy-support-troopers.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/obedient-democracy-support-troopers.d9b05843.webp",
+      "wikiFile": "Halo_ODST_Legendary_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Obedient_Democracy_Support_Troopers_Legendary_Warbond"
     },
     {
@@ -147,6 +162,7 @@
       "releaseDate": "2024-05-09",
       "localIcon": "icons/warbonds/polar-patriots.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/polar-patriots.9de30dc5.webp",
+      "wikiFile": "Polar_Patriots_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Polar_Patriots_Premium_Warbond"
     },
     {
@@ -156,6 +172,7 @@
       "releaseDate": "2025-12-02",
       "localIcon": "icons/warbonds/python-commandos.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/python-commandos.83425b3a.webp",
+      "wikiFile": "Python_Commandos_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Python_Commandos_Premium_Warbond"
     },
     {
@@ -165,6 +182,7 @@
       "releaseDate": "2026-01-22",
       "localIcon": "icons/warbonds/redacted-regiment.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/redacted-regiment.dda74f94.webp",
+      "wikiFile": "Redacted_Regiment_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Redacted_Regiment_Premium_Warbond"
     },
     {
@@ -174,6 +192,7 @@
       "releaseDate": "2025-12-18",
       "localIcon": "icons/warbonds/righteous-revenants.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/righteous-revenants.9e20bd05.webp",
+      "wikiFile": "Righteous_Revenants_Legendary_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Righteous_Revenants_Legendary_Warbond"
     },
     {
@@ -183,6 +202,7 @@
       "releaseDate": "2026-10-20",
       "localIcon": "icons/warbonds/scope-of-authority.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/scope-of-authority.aafba35b.webp",
+      "wikiFile": "Scope_of_Authority_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Scope_of_Authority_Premium_Warbond"
     },
     {
@@ -192,6 +212,7 @@
       "releaseDate": "2025-02-06",
       "localIcon": "icons/warbonds/servants-of-freedom.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/servants-of-freedom.e6bfbd64.webp",
+      "wikiFile": "Servants_of_Freedom_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Servants_of_Freedom_Premium_Warbond"
     },
     {
@@ -201,6 +222,7 @@
       "releaseDate": "2026-02-03",
       "localIcon": "icons/warbonds/siege-breakers.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/siege-breakers.010a6f4c.webp",
+      "wikiFile": "Siege_Breakers_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Siege_Breakers_Premium_Warbond"
     },
     {
@@ -210,6 +232,7 @@
       "releaseDate": "2024-02-08",
       "localIcon": "icons/warbonds/steeled-veterans.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/steeled-veterans.9c9acc8f.webp",
+      "wikiFile": "Steeled_Veterans_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Steeled_Veterans_Premium_Warbond"
     },
     {
@@ -219,6 +242,7 @@
       "releaseDate": "2024-10-31",
       "localIcon": "icons/warbonds/truth-enforcers.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/truth-enforcers.33b15619.webp",
+      "wikiFile": "Truth_Enforcers_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Truth_Enforcers_Premium_Warbond"
     },
     {
@@ -228,6 +252,7 @@
       "releaseDate": "2024-12-13",
       "localIcon": "icons/warbonds/urban-legends.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/urban-legends.3e361a07.webp",
+      "wikiFile": "Urban_Legends_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Urban_Legends_Premium_Warbond"
     },
     {
@@ -237,6 +262,7 @@
       "releaseDate": "2024-06-13",
       "localIcon": "icons/warbonds/viper-commandos.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/viper-commandos.885203c8.webp",
+      "wikiFile": "Viper_Commandos_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Viper_Commandos_Premium_Warbond"
     }
   ],
@@ -250,6 +276,7 @@
       ],
       "localIcon": "icons/passives/acclimated.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/acclimated.ad543173.webp",
+      "wikiFile": "Acclimated_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Acclimated"
     },
     {
@@ -263,6 +290,7 @@
       ],
       "localIcon": "icons/passives/adreno-defibrillator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/adreno-defibrillator.3c16011c.webp",
+      "wikiFile": "Adreno-Defibrillator_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Adreno-Defibrillator"
     },
     {
@@ -274,6 +302,7 @@
       ],
       "localIcon": "icons/passives/advanced-filtration.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/advanced-filtration.9e284d92.webp",
+      "wikiFile": "Advanced_Filtration_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Advanced_Filtration"
     },
     {
@@ -287,6 +316,7 @@
       ],
       "localIcon": "icons/passives/ballistic-padding.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/ballistic-padding.5d141fd3.webp",
+      "wikiFile": "Ballistic_Padding_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Ballistic_Padding"
     },
     {
@@ -300,6 +330,7 @@
       ],
       "localIcon": "icons/passives/blunt-force-mitigation.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/blunt-force-mitigation.ad98e519.webp",
+      "wikiFile": "Blunt-Force_Mitigation_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Blunt-Force_Mitigation"
     },
     {
@@ -312,6 +343,7 @@
       ],
       "localIcon": "icons/passives/concussive-padding-grenadier.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/concussive-padding-grenadier.adf18057.webp",
+      "wikiFile": "Concussive_Padding_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Concussive_Padding,_Grenadier"
     },
     {
@@ -325,6 +357,7 @@
       ],
       "localIcon": "icons/passives/concussive-padding-hazmat.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/concussive-padding-hazmat.adf18057.webp",
+      "wikiFile": "Concussive_Padding_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Concussive_Padding,_Hazmat"
     },
     {
@@ -337,6 +370,7 @@
       ],
       "localIcon": "icons/passives/concussive-padding-reinforced.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/concussive-padding-reinforced.adf18057.webp",
+      "wikiFile": "Concussive_Padding_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Concussive_Padding,_Reinforced"
     },
     {
@@ -349,6 +383,7 @@
       ],
       "localIcon": "icons/passives/democracy-protects.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/democracy-protects.a9fba683.webp",
+      "wikiFile": "Democracy_Protects_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Democracy_Protects"
     },
     {
@@ -361,6 +396,7 @@
       ],
       "localIcon": "icons/passives/desert-stormer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/desert-stormer.d31f12d0.webp",
+      "wikiFile": "Desert_Stormer_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Desert_Stormer"
     },
     {
@@ -372,6 +408,7 @@
       ],
       "localIcon": "icons/passives/electrical-conduit.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/electrical-conduit.3fd9eb89.webp",
+      "wikiFile": "Electrical_Conduit_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Electrical_Conduit"
     },
     {
@@ -384,6 +421,7 @@
       ],
       "localIcon": "icons/passives/engineering-kit.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/engineering-kit.b0b59afd.webp",
+      "wikiFile": "Engineering_Kit_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Engineering_Kit"
     },
     {
@@ -395,6 +433,7 @@
       ],
       "localIcon": "icons/passives/extra-padding.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/extra-padding.f64bfec2.webp",
+      "wikiFile": "Extra_Padding_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Extra_Padding"
     },
     {
@@ -408,6 +447,7 @@
       ],
       "localIcon": "icons/passives/feet-first.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/feet-first.264cec4b.webp",
+      "wikiFile": "Feet_First_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Feet_First"
     },
     {
@@ -420,6 +460,7 @@
       ],
       "localIcon": "icons/passives/fortified.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/fortified.a3f1a277.webp",
+      "wikiFile": "Fortified_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Fortified"
     },
     {
@@ -433,6 +474,7 @@
       ],
       "localIcon": "icons/passives/gunslinger.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/gunslinger.36b48da1.webp",
+      "wikiFile": "Gunslinger_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Gunslinger"
     },
     {
@@ -444,6 +486,7 @@
       ],
       "localIcon": "icons/passives/inflammable.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/inflammable.ad543173.webp",
+      "wikiFile": "Inflammable_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Inflammable"
     },
     {
@@ -456,6 +499,7 @@
       ],
       "localIcon": "icons/passives/integrated-explosives.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/integrated-explosives.e9d7251d.webp",
+      "wikiFile": "Integrated_Explosives_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Integrated_Explosives"
     },
     {
@@ -469,6 +513,7 @@
       ],
       "localIcon": "icons/passives/kinetic-displacement-mitigation.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/kinetic-displacement-mitigation.d955ac47.webp",
+      "wikiFile": "Kinetic_Displacement_Mitigation_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Kinetic_Displacement_Mitigation"
     },
     {
@@ -481,6 +526,7 @@
       ],
       "localIcon": "icons/passives/med-kit.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/med-kit.901875f1.webp",
+      "wikiFile": "Med-Kit_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Med-Kit"
     },
     {
@@ -493,6 +539,7 @@
       ],
       "localIcon": "icons/passives/oxygenator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/oxygenator.9112a33e.webp",
+      "wikiFile": "Oxygenator_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Oxygenator"
     },
     {
@@ -505,6 +552,7 @@
       ],
       "localIcon": "icons/passives/peak-physique.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/peak-physique.330c4438.webp",
+      "wikiFile": "Peak_Physique_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Peak_Physique"
     },
     {
@@ -517,6 +565,7 @@
       ],
       "localIcon": "icons/passives/reduced-signature.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/reduced-signature.9659dc48.webp",
+      "wikiFile": "Reduced_Signature_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Reduced_Signature"
     },
     {
@@ -530,6 +579,7 @@
       ],
       "localIcon": "icons/passives/reinforced-epaulettes.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/reinforced-epaulettes.e2425d5e.webp",
+      "wikiFile": "Reinforced_Epaulettes_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Reinforced_Epaulettes"
     },
     {
@@ -542,6 +592,7 @@
       ],
       "localIcon": "icons/passives/rock-solid.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/rock-solid.b8230c41.webp",
+      "wikiFile": "Rock_Solid_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Rock_Solid"
     },
     {
@@ -554,6 +605,7 @@
       ],
       "localIcon": "icons/passives/scout.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/scout.27cf782a.webp",
+      "wikiFile": "Scout_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Scout"
     },
     {
@@ -566,6 +618,7 @@
       ],
       "localIcon": "icons/passives/servo-assisted.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/servo-assisted.3e3f64ed.webp",
+      "wikiFile": "Servo-Assisted_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Servo-Assisted"
     },
     {
@@ -578,6 +631,7 @@
       ],
       "localIcon": "icons/passives/siege-ready.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/siege-ready.61704814.webp",
+      "wikiFile": "Siege-Ready_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Siege-Ready"
     },
     {
@@ -591,6 +645,7 @@
       ],
       "localIcon": "icons/passives/stationary-shroud.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/stationary-shroud.e3b111da.webp",
+      "wikiFile": "Stationary_Shroud_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Stationary_Shroud"
     },
     {
@@ -603,6 +658,7 @@
       ],
       "localIcon": "icons/passives/supplementary-adrenaline.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/supplementary-adrenaline.e296d3db.webp",
+      "wikiFile": "Supplemental_Adrenaline_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Supplemental_Adrenaline"
     },
     {
@@ -615,6 +671,7 @@
       ],
       "localIcon": "icons/passives/true-grit.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/true-grit.4d6be790.webp",
+      "wikiFile": "True_Grit_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/True_Grit"
     },
     {
@@ -628,6 +685,7 @@
       ],
       "localIcon": "icons/passives/unflinching.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/unflinching.cf4bd078.webp",
+      "wikiFile": "Unflinching_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Unflinching"
     }
   ],
@@ -644,6 +702,7 @@
       },
       "localIcon": "icons/boosters/armed-resupply-pods.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/armed-resupply-pods.47ad2ad2.webp",
+      "wikiFile": "Armed_Resupply_Pods_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Armed_Resupply_Pods"
     },
     {
@@ -658,6 +717,7 @@
       },
       "localIcon": "icons/boosters/concealed-insertion.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/concealed-insertion.800cdf73.webp",
+      "wikiFile": "Concealed_Insertion_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Concealed_Insertion"
     },
     {
@@ -672,6 +732,7 @@
       },
       "localIcon": "icons/boosters/dead-sprint.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/dead-sprint.ba45fb2b.webp",
+      "wikiFile": "Dead_Sprint_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Dead_Sprint"
     },
     {
@@ -686,6 +747,7 @@
       },
       "localIcon": "icons/boosters/experimental-infusion.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/experimental-infusion.8152748f.webp",
+      "wikiFile": "Experimental_Infusion_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Experimental_Infusion"
     },
     {
@@ -700,6 +762,7 @@
       },
       "localIcon": "icons/boosters/expert-extraction-pilot.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/expert-extraction-pilot.153968b4.webp",
+      "wikiFile": "Expert_Extraction_Pilot_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Expert_Extraction_Pilot"
     },
     {
@@ -714,6 +777,7 @@
       },
       "localIcon": "icons/boosters/firebomb-hellpods.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/firebomb-hellpods.bc755f0d.webp",
+      "wikiFile": "Firebomb_Hellpods_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Firebomb_Hellpods"
     },
     {
@@ -728,6 +792,7 @@
       },
       "localIcon": "icons/boosters/flexible-reinforcement-budget.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/flexible-reinforcement-budget.dbb6e172.webp",
+      "wikiFile": "Flexible_Reinforcement_Budget_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Flexible_Reinforcement_Budget"
     },
     {
@@ -742,6 +807,7 @@
       },
       "localIcon": "icons/boosters/hellpod-space-optimization.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/hellpod-space-optimization.2e64b927.webp",
+      "wikiFile": "Hellpod_Space_Optimization_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Hellpod_Space_Optimization"
     },
     {
@@ -756,6 +822,7 @@
       },
       "localIcon": "icons/boosters/increased-reinforcement-budget.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/increased-reinforcement-budget.0cca01af.webp",
+      "wikiFile": "Increased_Reinforcement_Budget_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Increased_Reinforcement_Budget"
     },
     {
@@ -770,6 +837,7 @@
       },
       "localIcon": "icons/boosters/integrated-extinguishers.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/integrated-extinguishers.f93310fd.webp",
+      "wikiFile": "Integrated_Extinguishers_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Integrated_Extinguishers"
     },
     {
@@ -784,6 +852,7 @@
       },
       "localIcon": "icons/boosters/localization-confusion.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/localization-confusion.157911cf.webp",
+      "wikiFile": "Localization_Confusion_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Localization_Confusion"
     },
     {
@@ -798,6 +867,7 @@
       },
       "localIcon": "icons/boosters/motivational-shocks.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/motivational-shocks.a67a7572.webp",
+      "wikiFile": "Motivational_Shocks_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Motivational_Shocks"
     },
     {
@@ -812,6 +882,7 @@
       },
       "localIcon": "icons/boosters/muscle-enhancement.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/muscle-enhancement.d985b39c.webp",
+      "wikiFile": "Muscle_Enhancement_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Muscle_Enhancement"
     },
     {
@@ -826,6 +897,7 @@
       },
       "localIcon": "icons/boosters/sample-extricator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/sample-extricator.fb9140d6.webp",
+      "wikiFile": "Sample_Extricator_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Sample_Extricator"
     },
     {
@@ -840,6 +912,7 @@
       },
       "localIcon": "icons/boosters/sample-scanner.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/sample-scanner.352ed2a7.webp",
+      "wikiFile": "Sample_Scanner_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Sample_Scanner"
     },
     {
@@ -854,6 +927,7 @@
       },
       "localIcon": "icons/boosters/stamina-enhancement.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/stamina-enhancement.602a5f6a.webp",
+      "wikiFile": "Stamina_Enhancement_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Stamina_Enhancement"
     },
     {
@@ -868,6 +942,7 @@
       },
       "localIcon": "icons/boosters/stun-pods.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/stun-pods.7cea7d91.webp",
+      "wikiFile": "Stun_Pods_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Stun_Pods"
     },
     {
@@ -882,6 +957,7 @@
       },
       "localIcon": "icons/boosters/surplus-eat-allocation.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/surplus-eat-allocation.42ee8f6e.webp",
+      "wikiFile": "Surplus_EAT_Allocation_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Surplus_EAT_Allocation"
     },
     {
@@ -896,6 +972,7 @@
       },
       "localIcon": "icons/boosters/uav-recon-booster.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/uav-recon-booster.aafba873.webp",
+      "wikiFile": "UAV_Recon_Booster_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/UAV_Recon_Booster"
     },
     {
@@ -910,6 +987,7 @@
       },
       "localIcon": "icons/boosters/vitality-enhancement.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/vitality-enhancement.f088ddcd.webp",
+      "wikiFile": "Vitality_Enhancement_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Vitality_Enhancement"
     }
   ],
@@ -930,6 +1008,7 @@
       },
       "localIcon": "icons/armors/a-35-recon.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/a-35-recon.f5723ec7.webp",
+      "wikiFile": "A-35_Recon_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A-35_Recon"
     },
     {
@@ -948,6 +1027,7 @@
       },
       "localIcon": "icons/armors/a-9-helljumper.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/a-9-helljumper.6c03bb22.webp",
+      "wikiFile": "A-9_Helljumper_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A-9_Helljumper"
     },
     {
@@ -966,6 +1046,7 @@
       },
       "localIcon": "icons/armors/ac-1-dutiful.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ac-1-dutiful.4948e74e.webp",
+      "wikiFile": "AC-1_Dutiful_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AC-1_Dutiful"
     },
     {
@@ -984,6 +1065,7 @@
       },
       "localIcon": "icons/armors/ac-2-obedient.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ac-2-obedient.7cfae7c9.webp",
+      "wikiFile": "AC-2_Obedient_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AC-2_Obedient"
     },
     {
@@ -1002,6 +1084,7 @@
       },
       "localIcon": "icons/armors/ad-11-livewire.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ad-11-livewire.0f23e7de.webp",
+      "wikiFile": "AD-11_Livewire_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AD-11_Livewire"
     },
     {
@@ -1020,6 +1103,7 @@
       },
       "localIcon": "icons/armors/ad-26-bleeding-edge.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ad-26-bleeding-edge.76ab4899.webp",
+      "wikiFile": "AD-26_Bleeding_Edge_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AD-26_Bleeding_Edge"
     },
     {
@@ -1038,6 +1122,7 @@
       },
       "localIcon": "icons/armors/ad-49-apollonian.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ad-49-apollonian.81d2b3de.webp",
+      "wikiFile": "AD-49_Apollonian_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AD-49_Apollonian"
     },
     {
@@ -1056,6 +1141,7 @@
       },
       "localIcon": "icons/armors/af-02-haz-master.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/af-02-haz-master.61faad7b.webp",
+      "wikiFile": "AF-02_Haz-Master_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AF-02_Haz-Master"
     },
     {
@@ -1074,6 +1160,7 @@
       },
       "localIcon": "icons/armors/af-50-noxious-ranger.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/af-50-noxious-ranger.f86ccd9b.webp",
+      "wikiFile": "AF-50_Noxious_Ranger_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AF-50_Noxious_Ranger"
     },
     {
@@ -1092,6 +1179,7 @@
       },
       "localIcon": "icons/armors/af-52-lockdown.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/af-52-lockdown.18e50f27.webp",
+      "wikiFile": "AF-52_Lockdown_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AF-52_Lockdown"
     },
     {
@@ -1110,6 +1198,7 @@
       },
       "localIcon": "icons/armors/af-91-field-chemist.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/af-91-field-chemist.2e69d26e.webp",
+      "wikiFile": "AF-91_Field_Chemist_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AF-91_Field_Chemist"
     },
     {
@@ -1128,6 +1217,7 @@
       },
       "localIcon": "icons/armors/b-01-tactical.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/b-01-tactical.3fc8df72.webp",
+      "wikiFile": "B-01_Tactical_v1_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/B-01_Tactical"
     },
     {
@@ -1146,6 +1236,7 @@
       },
       "localIcon": "icons/armors/b-08-light-gunner.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/b-08-light-gunner.96f02321.webp",
+      "wikiFile": "B-08_Light_Gunner_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/B-08_Light_Gunner"
     },
     {
@@ -1164,6 +1255,7 @@
       },
       "localIcon": "icons/armors/b-22-model-citizen.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/b-22-model-citizen.c770f6fd.webp",
+      "wikiFile": "B-22_Model_Citizen_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/B-22_Model_Citizen"
     },
     {
@@ -1182,6 +1274,7 @@
       },
       "localIcon": "icons/armors/b-24-enforcer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/b-24-enforcer.b641d047.webp",
+      "wikiFile": "B-24_Enforcer_Body_Icon.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/B-24_Enforcer"
     },
     {
@@ -1200,6 +1293,7 @@
       },
       "localIcon": "icons/armors/b-27-fortified-commando.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/b-27-fortified-commando.abc758be.webp",
+      "wikiFile": "B-27_Fortified_Commando_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/B-27_Fortified_Commando"
     },
     {
@@ -1218,6 +1312,7 @@
       },
       "localIcon": "icons/armors/bfm-16-tanker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/bfm-16-tanker.c7384093.webp",
+      "wikiFile": "BFM-16_Tanker_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/BFM-16_Tanker"
     },
     {
@@ -1236,6 +1331,7 @@
       },
       "localIcon": "icons/armors/bfm-220-ironclad.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/bfm-220-ironclad.be6426db.webp",
+      "wikiFile": "BFM-220_Ironclad_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/BFM-220_Ironclad"
     },
     {
@@ -1254,6 +1350,7 @@
       },
       "localIcon": "icons/armors/bfm-77-reformer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/bfm-77-reformer.034f3153.webp",
+      "wikiFile": "BFM-77_Reformer_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/BFM-77_Reformer"
     },
     {
@@ -1272,6 +1369,7 @@
       },
       "localIcon": "icons/armors/bp-20-correct-officer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/bp-20-correct-officer.661747a7.webp",
+      "wikiFile": "BP-20_Correct_Officer_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/BP-20_Correct_Officer"
     },
     {
@@ -1290,6 +1388,7 @@
       },
       "localIcon": "icons/armors/bp-32-jackboot.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/bp-32-jackboot.c81abc11.webp",
+      "wikiFile": "BP-32_Jackboot_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/BP-32_Jackboot"
     },
     {
@@ -1308,6 +1407,7 @@
       },
       "localIcon": "icons/armors/bp-77-grand-juror.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/bp-77-grand-juror.debd8016.webp",
+      "wikiFile": "BP-77_Grand_Juror_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/BP-77_Grand_Juror"
     },
     {
@@ -1326,6 +1426,7 @@
       },
       "localIcon": "icons/armors/ce-07-demolition-specialist.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ce-07-demolition-specialist.1890efb4.webp",
+      "wikiFile": "CE-07_Demolition_Specialist_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CE-07_Demolition_Specialist"
     },
     {
@@ -1344,6 +1445,7 @@
       },
       "localIcon": "icons/armors/ce-101-guerilla-gorilla.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ce-101-guerilla-gorilla.91cbad05.webp",
+      "wikiFile": "CE-101_Guerilla_Gorilla_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CE-101_Guerilla_Gorilla"
     },
     {
@@ -1362,6 +1464,7 @@
       },
       "localIcon": "icons/armors/ce-27-ground-breaker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ce-27-ground-breaker.433eb407.webp",
+      "wikiFile": "CE-27_Ground_Breaker_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CE-27_Ground_Breaker"
     },
     {
@@ -1380,6 +1483,7 @@
       },
       "localIcon": "icons/armors/ce-35-trench-engineer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ce-35-trench-engineer.1c097b18.webp",
+      "wikiFile": "CE-35_Trench_Engineer_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CE-35_Trench_Engineer"
     },
     {
@@ -1398,6 +1502,7 @@
       },
       "localIcon": "icons/armors/ce-64-grenadier.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ce-64-grenadier.ffe6da0e.webp",
+      "wikiFile": "CE-64_Grenadier_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CE-64_Grenadier"
     },
     {
@@ -1416,6 +1521,7 @@
       },
       "localIcon": "icons/armors/ce-67-titan.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ce-67-titan.53d15a26.webp",
+      "wikiFile": "CE-67_Titan_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CE-67_Titan"
     },
     {
@@ -1434,6 +1540,7 @@
       },
       "localIcon": "icons/armors/ce-74-breaker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ce-74-breaker.d951de4c.webp",
+      "wikiFile": "CE-74_Breaker_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CE-74_Breaker"
     },
     {
@@ -1452,6 +1559,7 @@
       },
       "localIcon": "icons/armors/ce-81-juggernaut.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ce-81-juggernaut.4860c575.webp",
+      "wikiFile": "CE-81_Juggernaut_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CE-81_Juggernaut"
     },
     {
@@ -1470,6 +1578,7 @@
       },
       "localIcon": "icons/armors/cm-09-bonesnapper.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cm-09-bonesnapper.b660170f.webp",
+      "wikiFile": "CM-09_Bonesnapper_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CM-09_Bonesnapper"
     },
     {
@@ -1488,6 +1597,7 @@
       },
       "localIcon": "icons/armors/cm-10-clinician.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cm-10-clinician.936ffe55.webp",
+      "wikiFile": "CM-10_Clinician_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CM-10_Clinician"
     },
     {
@@ -1506,6 +1616,7 @@
       },
       "localIcon": "icons/armors/cm-14-physician.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cm-14-physician.bc734a0c.webp",
+      "wikiFile": "CM-14_Physician_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CM-14_Physician"
     },
     {
@@ -1524,6 +1635,7 @@
       },
       "localIcon": "icons/armors/cm-17-butcher.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cm-17-butcher.5a85a46f.webp",
+      "wikiFile": "CM-17_Butcher_Body_Icon.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CM-17_Butcher"
     },
     {
@@ -1542,6 +1654,7 @@
       },
       "localIcon": "icons/armors/cm-21-trench-paramedic.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cm-21-trench-paramedic.8eb91e2f.webp",
+      "wikiFile": "CM-21_Trench_Paramedic_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CM-21_Trench_Paramedic"
     },
     {
@@ -1560,6 +1673,7 @@
       },
       "localIcon": "icons/armors/cpg-48-sapper.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cpg-48-sapper.9d0aae7f.webp",
+      "wikiFile": "CPG-48_Sapper_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CPG-48_Sapper"
     },
     {
@@ -1578,6 +1692,7 @@
       },
       "localIcon": "icons/armors/cph-26-commandant.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cph-26-commandant.f93f8d9e.webp",
+      "wikiFile": "CPH-26_Commandant_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CPH-26_Commandant"
     },
     {
@@ -1596,6 +1711,7 @@
       },
       "localIcon": "icons/armors/cpr-80-bulwark.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cpr-80-bulwark.c69dd6b0.webp",
+      "wikiFile": "CPR-80_Bulwark_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CPR-80_Bulwark"
     },
     {
@@ -1614,6 +1730,7 @@
       },
       "localIcon": "icons/armors/cw-22-kodiak.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cw-22-kodiak.9e5f2f0f.webp",
+      "wikiFile": "CW-22_Kodiak_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CW-22_Kodiak"
     },
     {
@@ -1632,6 +1749,7 @@
       },
       "localIcon": "icons/armors/cw-36-winter-warrior.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cw-36-winter-warrior.e8cb1aef.webp",
+      "wikiFile": "CW-36_Winter_Warrior_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CW-36_Winter_Warrior"
     },
     {
@@ -1650,6 +1768,7 @@
       },
       "localIcon": "icons/armors/cw-4-arctic-ranger.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cw-4-arctic-ranger.b79921f4.webp",
+      "wikiFile": "CW-4_Arctic_Ranger_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CW-4_Arctic_Ranger"
     },
     {
@@ -1668,6 +1787,7 @@
       },
       "localIcon": "icons/armors/cw-9-white-wolf.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/cw-9-white-wolf.28e11dd2.webp",
+      "wikiFile": "CW-9_White_Wolf_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CW-9_White_Wolf"
     },
     {
@@ -1686,6 +1806,7 @@
       },
       "localIcon": "icons/armors/dp-00-tactical.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/dp-00-tactical.64017469.webp",
+      "wikiFile": "DP-00_Tactical_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/DP-00_Tactical"
     },
     {
@@ -1704,6 +1825,7 @@
       },
       "localIcon": "icons/armors/dp-11-champion-of-the-people.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/dp-11-champion-of-the-people.c10217fa.webp",
+      "wikiFile": "DP-11_Champion_of_the_People_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/DP-11_Champion_of_the_People"
     },
     {
@@ -1722,6 +1844,7 @@
       },
       "localIcon": "icons/armors/dp-40-hero-of-the-federation.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/dp-40-hero-of-the-federation.acf525ad.webp",
+      "wikiFile": "DP-40_Hero_of_the_Federation_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/DP-40_Hero_of_the_Federation"
     },
     {
@@ -1740,6 +1863,7 @@
       },
       "localIcon": "icons/armors/dp-53-savior-of-the-free.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/dp-53-savior-of-the-free.0ddc05c3.webp",
+      "wikiFile": "DP-53_Savior_of_the_Free_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/DP-53_Savior_of_the_Free"
     },
     {
@@ -1758,6 +1882,7 @@
       },
       "localIcon": "icons/armors/dp-8-mountain-scaled.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/dp-8-mountain-scaled.140a7f1d.webp",
+      "wikiFile": "DP-8_Mountain-Scaled_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/DP-8_Mountain-Scaled"
     },
     {
@@ -1776,6 +1901,7 @@
       },
       "localIcon": "icons/armors/ds-10-big-game-hunter.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ds-10-big-game-hunter.99655985.webp",
+      "wikiFile": "DS-10_Big_Game_Hunter_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/DS-10_Big_Game_Hunter"
     },
     {
@@ -1794,6 +1920,7 @@
       },
       "localIcon": "icons/armors/ds-191-scorpion.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ds-191-scorpion.1d6e847c.webp",
+      "wikiFile": "DS-191_Scorpion_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/DS-191_Scorpion"
     },
     {
@@ -1812,6 +1939,7 @@
       },
       "localIcon": "icons/armors/ds-42-federations-blade.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ds-42-federations-blade.3feab10a.webp",
+      "wikiFile": "DS-42_Federation's_Blade_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/DS-42_Federation's_Blade"
     },
     {
@@ -1830,6 +1958,7 @@
       },
       "localIcon": "icons/armors/ex-00-prototype-x.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ex-00-prototype-x.2300fcdc.webp",
+      "wikiFile": "EX-00_Prototype_X_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/EX-00_Prototype_X"
     },
     {
@@ -1848,6 +1977,7 @@
       },
       "localIcon": "icons/armors/ex-03-prototype-3.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ex-03-prototype-3.f586fafa.webp",
+      "wikiFile": "EX-03_Prototype_3_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/EX-03_Prototype_3"
     },
     {
@@ -1866,6 +1996,7 @@
       },
       "localIcon": "icons/armors/ex-16-prototype-16.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ex-16-prototype-16.eb414d14.webp",
+      "wikiFile": "EX-16_Prototype_16_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/EX-16_Prototype_16"
     },
     {
@@ -1884,6 +2015,7 @@
       },
       "localIcon": "icons/armors/fs-05-marksman.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/fs-05-marksman.847dc190.webp",
+      "wikiFile": "FS-05_Marksman_Body_Icon.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FS-05_Marksman"
     },
     {
@@ -1902,6 +2034,7 @@
       },
       "localIcon": "icons/armors/fs-11-executioner.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/fs-11-executioner.50970c78.webp",
+      "wikiFile": "FS-11_Executioner_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FS-11_Executioner"
     },
     {
@@ -1920,6 +2053,7 @@
       },
       "localIcon": "icons/armors/fs-23-battle-master.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/fs-23-battle-master.27991dda.webp",
+      "wikiFile": "FS-23_Battle_Master_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FS-23_Battle_Master"
     },
     {
@@ -1938,6 +2072,7 @@
       },
       "localIcon": "icons/armors/fs-34-exterminator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/fs-34-exterminator.c90483a4.webp",
+      "wikiFile": "FS-34_Exterminator_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FS-34_Exterminator"
     },
     {
@@ -1956,6 +2091,7 @@
       },
       "localIcon": "icons/armors/fs-37-ravager.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/fs-37-ravager.7eaf5f4e.webp",
+      "wikiFile": "FS-37_Ravager_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FS-37_Ravager"
     },
     {
@@ -1974,6 +2110,7 @@
       },
       "localIcon": "icons/armors/fs-38-eradicator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/fs-38-eradicator.3ee78b69.webp",
+      "wikiFile": "FS-38_Eradicator_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FS-38_Eradicator"
     },
     {
@@ -1992,6 +2129,7 @@
       },
       "localIcon": "icons/armors/fs-55-devastator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/fs-55-devastator.f4e8d363.webp",
+      "wikiFile": "FS-55_Devastator_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FS-55_Devastator"
     },
     {
@@ -2010,6 +2148,7 @@
       },
       "localIcon": "icons/armors/fs-61-dreadnought.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/fs-61-dreadnought.f37ded3a.webp",
+      "wikiFile": "FS-61_Dreadnought_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FS-61_Dreadnought"
     },
     {
@@ -2028,6 +2167,7 @@
       },
       "localIcon": "icons/armors/gs-11-democracys-deputy.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/gs-11-democracys-deputy.e6ba1a50.webp",
+      "wikiFile": "GS-11_Democracy's_Deputy_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/GS-11_Democracy's_Deputy"
     },
     {
@@ -2046,6 +2186,7 @@
       },
       "localIcon": "icons/armors/gs-17-frontier-marshal.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/gs-17-frontier-marshal.a0f1657d.webp",
+      "wikiFile": "GS-17_Frontier_Marshal_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/GS-17_Frontier_Marshal"
     },
     {
@@ -2064,6 +2205,7 @@
       },
       "localIcon": "icons/armors/gs-66-lawmaker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/gs-66-lawmaker.4b953b75.webp",
+      "wikiFile": "GS-66_Lawmaker_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/GS-66_Lawmaker"
     },
     {
@@ -2082,6 +2224,7 @@
       },
       "localIcon": "icons/armors/i-09-heatseeker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/i-09-heatseeker.6e9f029a.webp",
+      "wikiFile": "I-09_Heatseeker_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/I-09_Heatseeker"
     },
     {
@@ -2100,6 +2243,7 @@
       },
       "localIcon": "icons/armors/i-102-draconaught.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/i-102-draconaught.140dc6e9.webp",
+      "wikiFile": "I-102_Draconaught_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/I-102_Draconaught"
     },
     {
@@ -2118,6 +2262,7 @@
       },
       "localIcon": "icons/armors/i-44-salamander.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/i-44-salamander.7b8982a1.webp",
+      "wikiFile": "I-44_Salamander_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/I-44_Salamander"
     },
     {
@@ -2136,6 +2281,7 @@
       },
       "localIcon": "icons/armors/i-92-fire-fighter.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/i-92-fire-fighter.6d9315ca.webp",
+      "wikiFile": "I-92_Fire_Fighter_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/I-92_Fire_Fighter"
     },
     {
@@ -2154,6 +2300,7 @@
       },
       "localIcon": "icons/armors/ie-12-righteous.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ie-12-righteous.c8340498.webp",
+      "wikiFile": "IE-12_Righteous_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/IE-12_Righteous"
     },
     {
@@ -2172,6 +2319,7 @@
       },
       "localIcon": "icons/armors/ie-3-martyr.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ie-3-martyr.cebcf74f.webp",
+      "wikiFile": "IE-3_Martyr_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/IE-3_Martyr"
     },
     {
@@ -2190,6 +2338,7 @@
       },
       "localIcon": "icons/armors/ie-57-hell-bent.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ie-57-hell-bent.517b1d2c.webp",
+      "wikiFile": "IE-57_Hell-Bent_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/IE-57_Hell-Bent"
     },
     {
@@ -2208,6 +2357,7 @@
       },
       "localIcon": "icons/armors/kdm-500-outrider.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/kdm-500-outrider.4b8e9f89.webp",
+      "wikiFile": "KDM-500_Outrider_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/KDM-500_Outrider"
     },
     {
@@ -2226,6 +2376,7 @@
       },
       "localIcon": "icons/armors/o-2-heavy-operator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/o-2-heavy-operator.5ce26951.webp",
+      "wikiFile": "O-2_Heavy_Operator_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/O-2_Heavy_Operator"
     },
     {
@@ -2244,6 +2395,7 @@
       },
       "localIcon": "icons/armors/o-3-free-spirit.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/o-3-free-spirit.398b8550.webp",
+      "wikiFile": "O-3_Free_Spirit_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/O-3_Free_Spirit"
     },
     {
@@ -2262,6 +2414,7 @@
       },
       "localIcon": "icons/armors/o-44-bonded-pilot.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/o-44-bonded-pilot.497cff16.webp",
+      "wikiFile": "O-44_Bonded_Pilot_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/O-44_Bonded_Pilot"
     },
     {
@@ -2280,6 +2433,7 @@
       },
       "localIcon": "icons/armors/ph-202-twigsnapper.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ph-202-twigsnapper.54c38352.webp",
+      "wikiFile": "PH-202_Twigsnapper_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/PH-202_Twigsnapper"
     },
     {
@@ -2298,6 +2452,7 @@
       },
       "localIcon": "icons/armors/ph-56-jaguar.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ph-56-jaguar.f4de5196.webp",
+      "wikiFile": "PH-56_Jaguar_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/PH-56_Jaguar"
     },
     {
@@ -2316,6 +2471,7 @@
       },
       "localIcon": "icons/armors/ph-9-predator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ph-9-predator.1f294f51.webp",
+      "wikiFile": "PH-9_Predator_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/PH-9_Predator"
     },
     {
@@ -2334,6 +2490,7 @@
       },
       "localIcon": "icons/armors/re-1861-parade-commander.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/re-1861-parade-commander.e53314de.webp",
+      "wikiFile": "RE-1861_Parade_Commander_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RE-1861_Parade_Commander"
     },
     {
@@ -2352,6 +2509,7 @@
       },
       "localIcon": "icons/armors/re-2310-honorary-guard.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/re-2310-honorary-guard.8b464e81.webp",
+      "wikiFile": "RE-2310_Honorary_Guard_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RE-2310_Honorary_Guard"
     },
     {
@@ -2370,6 +2528,7 @@
       },
       "localIcon": "icons/armors/re-824-bearer-of-the-standard.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/re-824-bearer-of-the-standard.27a30ea9.webp",
+      "wikiFile": "RE-824_Bearer_of_the_Standard_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RE-824_Bearer_of_the_Standard"
     },
     {
@@ -2388,6 +2547,7 @@
       },
       "localIcon": "icons/armors/rs-100-sanctioner.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/rs-100-sanctioner.bd66fd2d.webp",
+      "wikiFile": "RS-100_Sanctioner_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RS-100_Sanctioner"
     },
     {
@@ -2406,6 +2566,7 @@
       },
       "localIcon": "icons/armors/rs-20-constrictor.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/rs-20-constrictor.63455e14.webp",
+      "wikiFile": "RS-20_Constrictor_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RS-20_Constrictor"
     },
     {
@@ -2424,6 +2585,7 @@
       },
       "localIcon": "icons/armors/rs-40-beast-of-prey.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/rs-40-beast-of-prey.21e640d4.webp",
+      "wikiFile": "RS-40_Beast_of_Prey_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RS-40_Beast_of_Prey"
     },
     {
@@ -2442,6 +2604,7 @@
       },
       "localIcon": "icons/armors/rs-6-fiend-destroyer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/rs-6-fiend-destroyer.74e5ef85.webp",
+      "wikiFile": "RS-6_Fiend_Destroyer_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RS-6_Fiend_Destroyer"
     },
     {
@@ -2460,6 +2623,7 @@
       },
       "localIcon": "icons/armors/rs-67-null-cipher.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/rs-67-null-cipher.01a31286.webp",
+      "wikiFile": "RS-67_Null_Cipher_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RS-67_Null_Cipher"
     },
     {
@@ -2478,6 +2642,7 @@
       },
       "localIcon": "icons/armors/rs-89-shadow-paragon.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/rs-89-shadow-paragon.e317037b.webp",
+      "wikiFile": "RS-89_Shadow_Paragon_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RS-89_Shadow_Paragon"
     },
     {
@@ -2496,6 +2661,7 @@
       },
       "localIcon": "icons/armors/sa-04-combat-technician.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sa-04-combat-technician.026e7264.webp",
+      "wikiFile": "SA-04_Combat_Technician_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SA-04_Combat_Technician"
     },
     {
@@ -2514,6 +2680,7 @@
       },
       "localIcon": "icons/armors/sa-12-servo-assisted.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sa-12-servo-assisted.56a743af.webp",
+      "wikiFile": "SA-12_Servo_Assisted_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SA-12_Servo_Assisted"
     },
     {
@@ -2532,6 +2699,7 @@
       },
       "localIcon": "icons/armors/sa-25-steel-trooper.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sa-25-steel-trooper.9c50f106.webp",
+      "wikiFile": "SA-25_Steel_Trooper_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SA-25_Steel_Trooper"
     },
     {
@@ -2550,6 +2718,7 @@
       },
       "localIcon": "icons/armors/sa-32-dynamo.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sa-32-dynamo.7204a619.webp",
+      "wikiFile": "SA-32_Dynamo_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SA-32_Dynamo"
     },
     {
@@ -2568,6 +2737,7 @@
       },
       "localIcon": "icons/armors/sa-7-headfirst.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sa-7-headfirst.3a65e5fb.webp",
+      "wikiFile": "SA-7_Headfirst_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SA-7_Headfirst"
     },
     {
@@ -2586,6 +2756,7 @@
       },
       "localIcon": "icons/armors/sa-8-ram.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sa-8-ram.d740ba38.webp",
+      "wikiFile": "SA-8_Ram_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SA-8_Ram"
     },
     {
@@ -2604,6 +2775,7 @@
       },
       "localIcon": "icons/armors/sc-15-drone-master.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sc-15-drone-master.f6ae5a17.webp",
+      "wikiFile": "SC-15_Drone_Master_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SC-15_Drone_Master"
     },
     {
@@ -2622,6 +2794,7 @@
       },
       "localIcon": "icons/armors/sc-30-trailblazer-scout.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sc-30-trailblazer-scout.cad028e2.webp",
+      "wikiFile": "SC-30_Trailblazer_Scout_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SC-30_Trailblazer_Scout"
     },
     {
@@ -2640,6 +2813,7 @@
       },
       "localIcon": "icons/armors/sc-34-infiltrator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sc-34-infiltrator.0277d5b9.webp",
+      "wikiFile": "SC-34_Infiltrator_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SC-34_Infiltrator"
     },
     {
@@ -2658,6 +2832,7 @@
       },
       "localIcon": "icons/armors/sc-37-legionnaire.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sc-37-legionnaire.11a204e1.webp",
+      "wikiFile": "SC-37_Legionnaire_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SC-37_Legionnaire"
     },
     {
@@ -2676,6 +2851,7 @@
       },
       "localIcon": "icons/armors/sr-18-roadblock.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sr-18-roadblock.d0a0451f.webp",
+      "wikiFile": "SR-18_Roadblock_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SR-18_Roadblock"
     },
     {
@@ -2694,6 +2870,7 @@
       },
       "localIcon": "icons/armors/sr-24-street-scout.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sr-24-street-scout.2810fa4d.webp",
+      "wikiFile": "SR-24_Street_Scout_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SR-24_Street_Scout"
     },
     {
@@ -2712,6 +2889,7 @@
       },
       "localIcon": "icons/armors/sr-64-cinderblock.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/sr-64-cinderblock.65bcfdae.webp",
+      "wikiFile": "SR-64_Cinderblock_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SR-64_Cinderblock"
     },
     {
@@ -2730,6 +2908,7 @@
       },
       "localIcon": "icons/armors/ss-15-focal-point.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ss-15-focal-point.5fc8da01.webp",
+      "wikiFile": "SS-15_Focal_Point_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SS-15_Focal_Point"
     },
     {
@@ -2748,6 +2927,7 @@
       },
       "localIcon": "icons/armors/ss-33-mimetic-marshal.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ss-33-mimetic-marshal.0eb59deb.webp",
+      "wikiFile": "SS-33_Mimetic_Marshal_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SS-33_Mimetic_Marshal"
     },
     {
@@ -2766,6 +2946,7 @@
       },
       "localIcon": "icons/armors/ss-500-pale-prosecutor.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/ss-500-pale-prosecutor.a1fb8b99.webp",
+      "wikiFile": "SS-500_Pale_Prosecutor_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SS-500_Pale_Prosecutor"
     },
     {
@@ -2784,6 +2965,7 @@
       },
       "localIcon": "icons/armors/tg-122-demo-trooper.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/tg-122-demo-trooper.6159afdd.webp",
+      "wikiFile": "TG-122_Demo-Trooper_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TG-122_Demo-Trooper"
     },
     {
@@ -2802,6 +2984,7 @@
       },
       "localIcon": "icons/armors/tg-8-sharpshooter.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/tg-8-sharpshooter.2c8aa72a.webp",
+      "wikiFile": "TG-8_Sharpshooter_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TG-8_Sharpshooter"
     },
     {
@@ -2820,6 +3003,7 @@
       },
       "localIcon": "icons/armors/tr-117-alpha-commander.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/tr-117-alpha-commander.7ac8c187.webp",
+      "wikiFile": "TR-117_Alpha_Commander_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TR-117_Alpha_Commander"
     },
     {
@@ -2838,6 +3022,7 @@
       },
       "localIcon": "icons/armors/tr-40-gold-eagle.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/tr-40-gold-eagle.79637b06.webp",
+      "wikiFile": "TR-40_Gold_Eagle_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TR-40_Gold_Eagle"
     },
     {
@@ -2856,6 +3041,7 @@
       },
       "localIcon": "icons/armors/tr-62-knight.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/tr-62-knight.52991c0d.webp",
+      "wikiFile": "TR-62_Knight_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TR-62_Knight"
     },
     {
@@ -2874,6 +3060,7 @@
       },
       "localIcon": "icons/armors/tr-7-ambassador-of-the-brand.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/tr-7-ambassador-of-the-brand.be25fb70.webp",
+      "wikiFile": "TR-7_Ambassador_of_the_Brand_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TR-7_Ambassador_of_the_Brand"
     },
     {
@@ -2892,6 +3079,7 @@
       },
       "localIcon": "icons/armors/tr-9-cavalier-of-democracy.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/tr-9-cavalier-of-democracy.9afb6f67.webp",
+      "wikiFile": "TR-9_Cavalier_of_Democracy_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TR-9_Cavalier_of_Democracy"
     },
     {
@@ -2910,6 +3098,7 @@
       },
       "localIcon": "icons/armors/uf-16-inspector.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/uf-16-inspector.ee9b4870.webp",
+      "wikiFile": "UF-16_Inspector_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/UF-16_Inspector"
     },
     {
@@ -2928,6 +3117,7 @@
       },
       "localIcon": "icons/armors/uf-50-bloodhound.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/uf-50-bloodhound.486a699e.webp",
+      "wikiFile": "UF-50_Bloodhound_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/UF-50_Bloodhound"
     },
     {
@@ -2946,6 +3136,7 @@
       },
       "localIcon": "icons/armors/uf-84-doubt-killer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/uf-84-doubt-killer.8866968d.webp",
+      "wikiFile": "UF-84_Doubt_Killer_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/UF-84_Doubt_Killer"
     }
   ],
@@ -2967,6 +3158,7 @@
       },
       "localIcon": "icons/weapons/ar-11-arbitrator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-11-arbitrator.ce5b887c.webp",
+      "wikiFile": "AR-11_Arbitrator_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR-11_Arbitrator",
       "capabilities": {
         "maxPenetration": "medium",
@@ -2995,6 +3187,7 @@
       },
       "localIcon": "icons/weapons/ar-2-coyote.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-2-coyote.3ea0cd0e.webp",
+      "wikiFile": "AR-2_Coyote_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR-2_Coyote",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -3024,6 +3217,7 @@
       },
       "localIcon": "icons/weapons/ar-23-liberator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-23-liberator.932ff63d.webp",
+      "wikiFile": "AR-23_Liberator_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR-23_Liberator",
       "capabilities": {
         "maxPenetration": "light",
@@ -3051,6 +3245,7 @@
       },
       "localIcon": "icons/weapons/ar-23a-liberator-carbine.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-23a-liberator-carbine.cd553015.webp",
+      "wikiFile": "AR-23A_Liberator_Carbine_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR-23A_Liberator_Carbine",
       "capabilities": {
         "maxPenetration": "light",
@@ -3078,6 +3273,7 @@
       },
       "localIcon": "icons/weapons/ar-23c-liberator-concussive.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-23c-liberator-concussive.2365e791.webp",
+      "wikiFile": "AR-23C_Liberator_Concussive_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR-23C_Liberator_Concussive",
       "capabilities": {
         "maxPenetration": "light",
@@ -3105,6 +3301,7 @@
       },
       "localIcon": "icons/weapons/ar-23l-liberator-legacy.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-23l-liberator-legacy.54dcb21e.webp",
+      "wikiFile": "AR-23L_Liberator_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR-23L_Liberator_Legacy",
       "capabilities": {
         "maxPenetration": "light",
@@ -3132,6 +3329,7 @@
       },
       "localIcon": "icons/weapons/ar-23p-liberator-penetrator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-23p-liberator-penetrator.eaccb0c6.webp",
+      "wikiFile": "AR-23P_Liberator_Penetrator_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR-23P_Liberator_Penetrator",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3160,6 +3358,7 @@
       },
       "localIcon": "icons/weapons/ar-32-pacifier.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-32-pacifier.ddc1cb4c.webp",
+      "wikiFile": "AR-32_Pacifier_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR-32_Pacifier",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3190,6 +3389,7 @@
       },
       "localIcon": "icons/weapons/ar-59-suppressor.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-59-suppressor.c7e53c3b.webp",
+      "wikiFile": "AR-59_Suppressor_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR-59_Suppressor",
       "capabilities": {
         "maxPenetration": "light",
@@ -3217,6 +3417,7 @@
       },
       "localIcon": "icons/weapons/ar-61-tenderizer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-61-tenderizer.fdcfd94d.webp",
+      "wikiFile": "AR-61_Tenderizer_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR-61_Tenderizer",
       "capabilities": {
         "maxPenetration": "light",
@@ -3245,6 +3446,7 @@
       },
       "localIcon": "icons/weapons/ar-gl-21-one-two.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ar-gl-21-one-two.0be1317f.webp",
+      "wikiFile": "AR-GL-21_One_Two_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AR/GL-21_One-Two",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3275,6 +3477,7 @@
       },
       "localIcon": "icons/weapons/arc-12-blitzer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/arc-12-blitzer.d6a26189.webp",
+      "wikiFile": "ARC-12_Blitzer_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/ARC-12_Blitzer",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3304,6 +3507,7 @@
       },
       "localIcon": "icons/weapons/br-14-adjudicator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/br-14-adjudicator.e0df31bd.webp",
+      "wikiFile": "BR-14_Adjudicator_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/BR-14_Adjudicator",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3332,6 +3536,7 @@
       },
       "localIcon": "icons/weapons/cb-9-exploding-crossbow.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/cb-9-exploding-crossbow.b429285e.webp",
+      "wikiFile": "CB-9_Exploding_Crossbow_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CB-9_Exploding_Crossbow",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3364,6 +3569,7 @@
       },
       "localIcon": "icons/weapons/cqc-19-stun-lance.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/cqc-19-stun-lance.95d6169d.webp",
+      "wikiFile": "CQC-19_Stun_Lance_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CQC-19_Stun_Lance",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3395,6 +3601,7 @@
       },
       "localIcon": "icons/weapons/cqc-2-saber.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/cqc-2-saber.d2385260.webp",
+      "wikiFile": "CQC-2_Saber_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CQC-2_Saber",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3425,6 +3632,7 @@
       },
       "localIcon": "icons/weapons/cqc-30-stun-baton.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/cqc-30-stun-baton.7ca0ca25.webp",
+      "wikiFile": "CQC-30_Stun_Baton_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CQC-30_Stun_Baton",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3456,6 +3664,7 @@
       },
       "localIcon": "icons/weapons/cqc-42-machete.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/cqc-42-machete.a18e0765.webp",
+      "wikiFile": "CQC-42_Machete_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CQC-42_Machete",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3485,6 +3694,7 @@
       },
       "localIcon": "icons/weapons/cqc-5-combat-hatchet.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/cqc-5-combat-hatchet.4a229d95.webp",
+      "wikiFile": "CQC-5_Combat_Hatchet_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CQC-5_Combat_Hatchet",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3515,6 +3725,7 @@
       },
       "localIcon": "icons/weapons/cqc-73-entrenchment-tool.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/cqc-73-entrenchment-tool.7363b222.webp",
+      "wikiFile": "CQC-73_Entrenchment_Tool_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CQC-73_Entrenchment_Tool",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3543,6 +3754,7 @@
       },
       "localIcon": "icons/weapons/dbs-2-double-freedom.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/dbs-2-double-freedom.99c52b04.webp",
+      "wikiFile": "DBS-2_Shotgun_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/DBS-2_Double_Freedom",
       "capabilities": {
         "maxPenetration": "medium",
@@ -3570,6 +3782,7 @@
       },
       "localIcon": "icons/weapons/flam-66-torcher.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/flam-66-torcher.83190b85.webp",
+      "wikiFile": "FLAM-66_Torcher_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FLAM-66_Torcher",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -3600,6 +3813,7 @@
       },
       "localIcon": "icons/weapons/g-10-incendiary.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-10-incendiary.2f5438cd.webp",
+      "wikiFile": "G-10_Incendiary_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-10_Incendiary",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -3631,6 +3845,7 @@
       },
       "localIcon": "icons/weapons/g-109-urchin.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-109-urchin.8bbaecb9.webp",
+      "wikiFile": "G-109_Urchin_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-109_Urchin",
       "capabilities": {
         "maxPenetration": "light",
@@ -3662,6 +3877,7 @@
       },
       "localIcon": "icons/weapons/g-11-caltrops.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-11-caltrops.8a30936e.webp",
+      "wikiFile": "G-11_Caltrops_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-11_Caltrops",
       "capabilities": {
         "maxPenetration": "light",
@@ -3693,6 +3909,7 @@
       },
       "localIcon": "icons/weapons/g-12-high-explosive.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-12-high-explosive.88e191a4.webp",
+      "wikiFile": "G-12_High_Explosive_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-12_High_Explosive",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -3723,6 +3940,7 @@
       },
       "localIcon": "icons/weapons/g-123-thermite.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-123-thermite.ad04d273.webp",
+      "wikiFile": "G-123_Thermite_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-123_Thermite",
       "capabilities": {
         "maxPenetration": "anti_tank_iii",
@@ -3754,6 +3972,7 @@
       },
       "localIcon": "icons/weapons/g-13-incendiary-impact.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-13-incendiary-impact.398327e0.webp",
+      "wikiFile": "G-13_Incendiary_Impact_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-13_Incendiary_Impact",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -3785,6 +4004,7 @@
       },
       "localIcon": "icons/weapons/g-142-pyrotech.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-142-pyrotech.6e234bde.webp",
+      "wikiFile": "G-142_Pyrotech_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-142_Pyrotech",
       "capabilities": {
         "maxPenetration": "anti_tank_iii",
@@ -3816,6 +4036,7 @@
       },
       "localIcon": "icons/weapons/g-16-impact.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-16-impact.97e99bf5.webp",
+      "wikiFile": "G-16_Impact_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-16_Impact",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -3846,6 +4067,7 @@
       },
       "localIcon": "icons/weapons/g-23-stun.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-23-stun.896a83bb.webp",
+      "wikiFile": "G-23_Stun_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-23_Stun",
       "capabilities": {
         "maxPenetration": "light",
@@ -3876,6 +4098,7 @@
       },
       "localIcon": "icons/weapons/g-3-smoke.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-3-smoke.1854f32b.webp",
+      "wikiFile": "G-3_Smoke_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-3_Smoke",
       "capabilities": {
         "maxPenetration": "light",
@@ -3906,6 +4129,7 @@
       },
       "localIcon": "icons/weapons/g-31-arc.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-31-arc.e630406e.webp",
+      "wikiFile": "G-31_ARC_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-31_Arc",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -3937,6 +4161,7 @@
       },
       "localIcon": "icons/weapons/g-4-gas.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-4-gas.f92ebd4d.webp",
+      "wikiFile": "G-4_Gas_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-4_Gas",
       "capabilities": {
         "maxPenetration": "anti_tank_ii",
@@ -3967,6 +4192,7 @@
       },
       "localIcon": "icons/weapons/g-40-k-melta-mine.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-40-k-melta-mine.fba224e6.webp",
+      "wikiFile": "G-40-K_Melta_Mine_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G/40-K_Melta_Mine",
       "capabilities": {
         "maxPenetration": "anti_tank_iii",
@@ -3997,6 +4223,7 @@
       },
       "localIcon": "icons/weapons/g-48-giga-grenade.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-48-giga-grenade.54af95cd.webp",
+      "wikiFile": "G-48_Giga_Grenade_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-48_Giga_Grenade",
       "capabilities": {
         "maxPenetration": "light",
@@ -4028,6 +4255,7 @@
       },
       "localIcon": "icons/weapons/g-50-seeker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-50-seeker.386995f0.webp",
+      "wikiFile": "G-50_Seeker_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-50_Seeker",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -4058,6 +4286,7 @@
       },
       "localIcon": "icons/weapons/g-6-frag.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-6-frag.1af39892.webp",
+      "wikiFile": "G-6_Frag_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-6_Frag",
       "capabilities": {
         "maxPenetration": "medium",
@@ -4089,6 +4318,7 @@
       },
       "localIcon": "icons/weapons/g-60-anti-tank-seeker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-60-anti-tank-seeker.a6067714.webp",
+      "wikiFile": "G-60_Anti-Tank_Seeker_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-60_Anti-Tank_Seeker",
       "capabilities": {
         "maxPenetration": "anti_tank_i",
@@ -4118,6 +4348,7 @@
       },
       "localIcon": "icons/weapons/g-7-pineapple.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-7-pineapple.fc58d521.webp",
+      "wikiFile": "G-7_Pineapple_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-7_Pineapple",
       "capabilities": {
         "maxPenetration": "medium",
@@ -4147,6 +4378,7 @@
       },
       "localIcon": "icons/weapons/g-8-immolation.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-8-immolation.3c5e3c03.webp",
+      "wikiFile": "G-8_Immolation_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-8_Immolation",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -4177,6 +4409,7 @@
       },
       "localIcon": "icons/weapons/g-89-smokescreen.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-89-smokescreen.5c8fb1db.webp",
+      "wikiFile": "G-89_Smokescreen_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G-89_Smokescreen",
       "capabilities": {
         "maxPenetration": "light",
@@ -4206,6 +4439,7 @@
       },
       "localIcon": "icons/weapons/g-sh-39-shield.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/g-sh-39-shield.1eae61e5.webp",
+      "wikiFile": "G-SH-39_Shield_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/G/SH-39_Shield",
       "capabilities": {
         "maxPenetration": "light",
@@ -4235,6 +4469,7 @@
       },
       "localIcon": "icons/weapons/gl-15-evictor.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/gl-15-evictor.a291f417.webp",
+      "wikiFile": "GL-15_Evictor_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/GL-15_Evictor",
       "capabilities": {
         "maxPenetration": "medium",
@@ -4265,6 +4500,7 @@
       },
       "localIcon": "icons/weapons/gp-20-ultimatum.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/gp-20-ultimatum.e3b73466.webp",
+      "wikiFile": "GP-20_Ultimatum_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/GP-20_Ultimatum",
       "capabilities": {
         "maxPenetration": "anti_tank_ii",
@@ -4295,6 +4531,7 @@
       },
       "localIcon": "icons/weapons/gp-31-grenade-pistol.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/gp-31-grenade-pistol.e0f08127.webp",
+      "wikiFile": "GP-31_Grenade_Pistol_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/GP-31_Grenade_Pistol",
       "capabilities": {
         "maxPenetration": "medium",
@@ -4324,6 +4561,7 @@
       },
       "localIcon": "icons/weapons/jar-5-dominator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/jar-5-dominator.fbf71dcb.webp",
+      "wikiFile": "JAR-5_Dominator_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/JAR-5_Dominator",
       "capabilities": {
         "maxPenetration": "medium",
@@ -4351,6 +4589,7 @@
       },
       "localIcon": "icons/weapons/k-2-throwing-knife.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/k-2-throwing-knife.f298ba19.webp",
+      "wikiFile": "K-2_Throwing_Knife_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/K-2_Throwing_Knife",
       "capabilities": {
         "maxPenetration": "medium",
@@ -4380,6 +4619,7 @@
       },
       "localIcon": "icons/weapons/las-12-sai.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/las-12-sai.c1182999.webp",
+      "wikiFile": "LAS-12_Sai_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-12_Sai",
       "capabilities": {
         "maxPenetration": "medium",
@@ -4408,6 +4648,7 @@
       },
       "localIcon": "icons/weapons/las-13-trident.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/las-13-trident.0d298c8c.webp",
+      "wikiFile": "LAS-13_Trident_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-13_Trident",
       "capabilities": {
         "maxPenetration": "light",
@@ -4436,6 +4677,7 @@
       },
       "localIcon": "icons/weapons/las-16-sickle.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/las-16-sickle.a96f3675.webp",
+      "wikiFile": "LAS-16_Sickle_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-16_Sickle",
       "capabilities": {
         "maxPenetration": "light",
@@ -4466,6 +4708,7 @@
       },
       "localIcon": "icons/weapons/las-17-double-edge-sickle.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/las-17-double-edge-sickle.d9ccdafd.webp",
+      "wikiFile": "LAS-17_Double-Edge_Sickle_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-17_Double-Edge_Sickle",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -4495,6 +4738,7 @@
       },
       "localIcon": "icons/weapons/las-5-scythe.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/las-5-scythe.b85e3206.webp",
+      "wikiFile": "LAS-5_Scythe_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-5_Scythe",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -4526,6 +4770,7 @@
       },
       "localIcon": "icons/weapons/las-58-talon.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/las-58-talon.6175e3f1.webp",
+      "wikiFile": "LAS-58_Talon_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-58_Talon",
       "capabilities": {
         "maxPenetration": "medium",
@@ -4556,6 +4801,7 @@
       },
       "localIcon": "icons/weapons/las-7-dagger.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/las-7-dagger.63222ce0.webp",
+      "wikiFile": "LAS-7_Dagger_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-7_Dagger",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -4587,6 +4833,7 @@
       },
       "localIcon": "icons/weapons/m6c-socom-pistol.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/m6c-socom-pistol.d4a826ce.webp",
+      "wikiFile": "M6C-SOCOM_Pistol_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/M6C/SOCOM_Pistol",
       "capabilities": {
         "maxPenetration": "light",
@@ -4616,6 +4863,7 @@
       },
       "localIcon": "icons/weapons/m7s-smg.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/m7s-smg.9630814d.webp",
+      "wikiFile": "M7S_SMG_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/M7S_SMG",
       "capabilities": {
         "maxPenetration": "light",
@@ -4644,6 +4892,7 @@
       },
       "localIcon": "icons/weapons/m90a-shotgun.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/m90a-shotgun.6ace6747.webp",
+      "wikiFile": "M90A_Shotgun_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/M90A_Shotgun",
       "capabilities": {
         "maxPenetration": "light",
@@ -4671,6 +4920,7 @@
       },
       "localIcon": "icons/weapons/ma5c-assault-rifle.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ma5c-assault-rifle.6eeb0c72.webp",
+      "wikiFile": "MA5C_Assault_Rifle_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MA5C_Assault_Rifle",
       "capabilities": {
         "maxPenetration": "medium",
@@ -4699,6 +4949,7 @@
       },
       "localIcon": "icons/weapons/mp-98-knight.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/mp-98-knight.1343fafb.webp",
+      "wikiFile": "MP-98_Knight_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MP-98_Knight",
       "capabilities": {
         "maxPenetration": "light",
@@ -4728,6 +4979,7 @@
       },
       "localIcon": "icons/weapons/p-11-stim-pistol.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-11-stim-pistol.ca164fab.webp",
+      "wikiFile": "P-11_Stim_Pistol_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-11_Stim_Pistol",
       "capabilities": {
         "maxPenetration": "light",
@@ -4756,6 +5008,7 @@
       },
       "localIcon": "icons/weapons/p-113-verdict.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-113-verdict.49fce3b7.webp",
+      "wikiFile": "P-113_Verdict_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-113_Verdict",
       "capabilities": {
         "maxPenetration": "medium",
@@ -4784,6 +5037,7 @@
       },
       "localIcon": "icons/weapons/p-19-redeemer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-19-redeemer.a7daaa71.webp",
+      "wikiFile": "P-19_Redeemer_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-19_Redeemer",
       "capabilities": {
         "maxPenetration": "light",
@@ -4812,6 +5066,7 @@
       },
       "localIcon": "icons/weapons/p-2-peacemaker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-2-peacemaker.f9fd9eb3.webp",
+      "wikiFile": "P-2_Peacemaker_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-2_Peacemaker",
       "capabilities": {
         "maxPenetration": "light",
@@ -4843,6 +5098,7 @@
       },
       "localIcon": "icons/weapons/p-33-missile-pistol.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-33-missile-pistol.1b4faad6.webp",
+      "wikiFile": "P-33_Missile_Pistol_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-33_Missile_Pistol",
       "capabilities": {
         "maxPenetration": "anti_tank_i",
@@ -4875,6 +5131,7 @@
       },
       "localIcon": "icons/weapons/p-34-breacher.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-34-breacher.57a4a88c.webp",
+      "wikiFile": "P-34_Breacher_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-34_Breacher",
       "capabilities": {
         "maxPenetration": "anti_tank_iii",
@@ -4907,6 +5164,7 @@
       },
       "localIcon": "icons/weapons/p-35-re-educator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-35-re-educator.c3c34a84.webp",
+      "wikiFile": "P-35_Re-Educator_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-35_Re-Educator",
       "capabilities": {
         "maxPenetration": "anti_tank_ii",
@@ -4938,6 +5196,7 @@
       },
       "localIcon": "icons/weapons/p-4-senator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-4-senator.f42f0d8c.webp",
+      "wikiFile": "P-4_Senator_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-4_Senator",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -4967,6 +5226,7 @@
       },
       "localIcon": "icons/weapons/p-40-k-bolt-pistol.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-40-k-bolt-pistol.a5fe42ad.webp",
+      "wikiFile": "P-40-K_Bolt_Pistol_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P/40-K_Bolt_Pistol",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -4997,6 +5257,7 @@
       },
       "localIcon": "icons/weapons/p-44-mist.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-44-mist.63146adf.webp",
+      "wikiFile": "P-44_Mist_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-44_Mist",
       "capabilities": {
         "maxPenetration": "light",
@@ -5026,6 +5287,7 @@
       },
       "localIcon": "icons/weapons/p-69-veto.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-69-veto.e05a5301.webp",
+      "wikiFile": "P-69_Veto_Secondary_Icon.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-69_Veto",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5054,6 +5316,7 @@
       },
       "localIcon": "icons/weapons/p-72-crisper.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-72-crisper.a1f86032.webp",
+      "wikiFile": "P-72_Crisper_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-72_Crisper",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -5085,6 +5348,7 @@
       },
       "localIcon": "icons/weapons/p-92-warrant.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/p-92-warrant.c3f0bbec.webp",
+      "wikiFile": "P-92_Warrant_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P-92_Warrant",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5113,6 +5377,7 @@
       },
       "localIcon": "icons/weapons/plas-1-scorcher.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/plas-1-scorcher.00273011.webp",
+      "wikiFile": "PLAS-1_Scorcher_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/PLAS-1_Scorcher",
       "capabilities": {
         "maxPenetration": "light",
@@ -5144,6 +5409,7 @@
       },
       "localIcon": "icons/weapons/plas-101-purifier.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/plas-101-purifier.82d1e1e3.webp",
+      "wikiFile": "PLAS-101_Purifier_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/PLAS-101_Purifier",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5176,6 +5442,7 @@
       },
       "localIcon": "icons/weapons/plas-15-loyalist.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/plas-15-loyalist.e774defa.webp",
+      "wikiFile": "PLAS-15_Loyalist_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/PLAS-15_Loyalist",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5206,6 +5473,7 @@
       },
       "localIcon": "icons/weapons/plas-39-accelerator-rifle.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/plas-39-accelerator-rifle.6327a827.webp",
+      "wikiFile": "PLAS-39_Accelerator_Rifle_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/PLAS-39_Accelerator_Rifle",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5235,6 +5503,7 @@
       },
       "localIcon": "icons/weapons/r-2-amendment.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/r-2-amendment.5a275e88.webp",
+      "wikiFile": "R-2_Amendment_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/R-2_Amendment",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5263,6 +5532,7 @@
       },
       "localIcon": "icons/weapons/r-2124-constitution.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/r-2124-constitution.ce51d779.webp",
+      "wikiFile": "R-2124_Constitution_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/R-2124_Constitution",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5291,6 +5561,7 @@
       },
       "localIcon": "icons/weapons/r-36-eruptor.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/r-36-eruptor.cd674472.webp",
+      "wikiFile": "R-36_Eruptor_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/R-36_Eruptor",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -5321,6 +5592,7 @@
       },
       "localIcon": "icons/weapons/r-4-hyena.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/r-4-hyena.9a905299.webp",
+      "wikiFile": "R-4_Hyena_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/R-4_Hyena",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -5350,6 +5622,7 @@
       },
       "localIcon": "icons/weapons/r-40-k-hot-shot-marksman-rifle.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/r-40-k-hot-shot-marksman-rifle.de6d2ced.webp",
+      "wikiFile": "R-40-K_Hot-Shot_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/R/40-K_Hot-Shot_Marksman_Rifle",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5377,6 +5650,7 @@
       },
       "localIcon": "icons/weapons/r-40-sightliner.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/r-40-sightliner.cbef789f.webp",
+      "wikiFile": "R-40_Sightliner_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/R-40_Sightliner",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -5405,6 +5679,7 @@
       },
       "localIcon": "icons/weapons/r-6-deadeye.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/r-6-deadeye.405ad6ee.webp",
+      "wikiFile": "R-6_Deadeye_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/R-6_Deadeye",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5432,6 +5707,7 @@
       },
       "localIcon": "icons/weapons/r-63-diligence.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/r-63-diligence.92ab1ff8.webp",
+      "wikiFile": "R-63_Diligence_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/R-63_Diligence",
       "capabilities": {
         "maxPenetration": "light",
@@ -5459,6 +5735,7 @@
       },
       "localIcon": "icons/weapons/r-63cs-diligence-counter-sniper.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/r-63cs-diligence-counter-sniper.a6d8b6b0.webp",
+      "wikiFile": "R-63CS_Diligence_Counter_Sniper_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/R-63CS_Diligence_Counter_Sniper",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5487,6 +5764,7 @@
       },
       "localIcon": "icons/weapons/r-72-censor.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/r-72-censor.1f8dde63.webp",
+      "wikiFile": "R-72_Censor_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/R-72_Censor",
       "capabilities": {
         "maxPenetration": "light",
@@ -5516,6 +5794,7 @@
       },
       "localIcon": "icons/weapons/sg-20-halt.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sg-20-halt.3005774d.webp",
+      "wikiFile": "SG-20_Halt_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SG-20_Halt",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5545,6 +5824,7 @@
       },
       "localIcon": "icons/weapons/sg-22-bushwhacker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sg-22-bushwhacker.0f5eeb64.webp",
+      "wikiFile": "SG-22_Bushwhacker_Secondary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SG-22_Bushwhacker",
       "capabilities": {
         "maxPenetration": "light",
@@ -5572,6 +5852,7 @@
       },
       "localIcon": "icons/weapons/sg-225-breaker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sg-225-breaker.ff1cea2d.webp",
+      "wikiFile": "SG-225_Breaker_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SG-225_Breaker",
       "capabilities": {
         "maxPenetration": "light",
@@ -5600,6 +5881,7 @@
       },
       "localIcon": "icons/weapons/sg-225ie-breaker-incendiary.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sg-225ie-breaker-incendiary.f185c067.webp",
+      "wikiFile": "SG-225IE_Breaker_Incendiary_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SG-225IE_Breaker_Incendiary",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -5629,6 +5911,7 @@
       },
       "localIcon": "icons/weapons/sg-225sp-breaker-spray-pray.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sg-225sp-breaker-spray-pray.f9dbe012.webp",
+      "wikiFile": "SG-225SP_Breaker_Spray&Pray_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SG-225SP_Breaker_Spray%26Pray",
       "capabilities": {
         "maxPenetration": "light",
@@ -5658,6 +5941,7 @@
       },
       "localIcon": "icons/weapons/sg-451-cookout.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sg-451-cookout.45fd6aaf.webp",
+      "wikiFile": "SG-451_Cookout_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SG-451_Cookout",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -5688,6 +5972,7 @@
       },
       "localIcon": "icons/weapons/sg-8-punisher.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sg-8-punisher.85e41acb.webp",
+      "wikiFile": "SG-8_Punisher_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SG-8_Punisher",
       "capabilities": {
         "maxPenetration": "light",
@@ -5715,6 +6000,7 @@
       },
       "localIcon": "icons/weapons/sg-8p-punisher-plasma.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sg-8p-punisher-plasma.b619c3fa.webp",
+      "wikiFile": "SG-8P_Punisher_Plasma_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SG-8P_Punisher_Plasma",
       "capabilities": {
         "maxPenetration": "light",
@@ -5745,6 +6031,7 @@
       },
       "localIcon": "icons/weapons/sg-8s-slugger.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sg-8s-slugger.81902ded.webp",
+      "wikiFile": "SG-8S_Slugger_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SG-8S_Slugger",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5773,6 +6060,7 @@
       },
       "localIcon": "icons/weapons/sg-97-sweeper.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sg-97-sweeper.b20c413c.webp",
+      "wikiFile": "SG-97_Shotgun_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SG-97_Sweeper",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5801,6 +6089,7 @@
       },
       "localIcon": "icons/weapons/smg-203-gallant.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/smg-203-gallant.959903d9.webp",
+      "wikiFile": "SMG-203_Gallant_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SMG-203_Gallant",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5828,6 +6117,7 @@
       },
       "localIcon": "icons/weapons/smg-32-reprimand.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/smg-32-reprimand.f6b84aa7.webp",
+      "wikiFile": "SMG-32_Reprimand_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SMG-32_Reprimand",
       "capabilities": {
         "maxPenetration": "medium",
@@ -5856,6 +6146,7 @@
       },
       "localIcon": "icons/weapons/smg-37-defender.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/smg-37-defender.b4d1175c.webp",
+      "wikiFile": "SMG-37_Defender_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SMG-37_Defender",
       "capabilities": {
         "maxPenetration": "light",
@@ -5884,6 +6175,7 @@
       },
       "localIcon": "icons/weapons/smg-72-pummeler.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/smg-72-pummeler.7e02c8ba.webp",
+      "wikiFile": "SMG-72_Pummeler_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SMG-72_Pummeler",
       "capabilities": {
         "maxPenetration": "light",
@@ -5913,6 +6205,7 @@
       },
       "localIcon": "icons/weapons/smg-flam-34-stoker.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/smg-flam-34-stoker.3101b436.webp",
+      "wikiFile": "SMGFLAM-34_Stoker_Primary_Icon.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SMG/FLAM-34_Stoker",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -5943,6 +6236,7 @@
       },
       "localIcon": "icons/weapons/sta-11-smg.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sta-11-smg.ae6a1fc4.webp",
+      "wikiFile": "StA-11_SMG_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/StA-11_SMG",
       "capabilities": {
         "maxPenetration": "light",
@@ -5970,6 +6264,7 @@
       },
       "localIcon": "icons/weapons/sta-52-assault-rifle.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/sta-52-assault-rifle.cac34825.webp",
+      "wikiFile": "StA-52_Assault_Rifle_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/StA-52_Assault_Rifle",
       "capabilities": {
         "maxPenetration": "light",
@@ -5998,6 +6293,7 @@
       },
       "localIcon": "icons/weapons/ted-63-dynamite.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/ted-63-dynamite.6b9802f2.webp",
+      "wikiFile": "TED-63_Dynamite_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TED-63_Dynamite",
       "capabilities": {
         "maxPenetration": "heavy",
@@ -6029,6 +6325,7 @@
       },
       "localIcon": "icons/weapons/tm-1-lure-mine.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/tm-1-lure-mine.e8700acd.webp",
+      "wikiFile": "TM-1_Lure_Mine_Throwable_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TM-1_Lure_Mine",
       "capabilities": {
         "maxPenetration": "anti_tank_i",
@@ -6058,6 +6355,7 @@
       },
       "localIcon": "icons/weapons/vg-70-variable.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/vg-70-variable.4014f36a.webp",
+      "wikiFile": "VG-70_Variable_Primary_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/VG-70_Variable",
       "capabilities": {
         "maxPenetration": "light",
@@ -6099,6 +6397,7 @@
       },
       "localIcon": "icons/stratagems/40-k-meltagun.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/40-k-meltagun.aec56553.webp",
+      "wikiFile": "Meltagun_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/40-K_Meltagun",
       "capabilities": {
         "usesBackpack": false,
@@ -6140,6 +6439,7 @@
       },
       "localIcon": "icons/stratagems/a-ac-8-autocannon-sentry.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/a-ac-8-autocannon-sentry.d5826d49.webp",
+      "wikiFile": "Autocannon_Sentry_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A/AC-8_Autocannon_Sentry",
       "capabilities": {
         "usesBackpack": false,
@@ -6183,6 +6483,7 @@
       },
       "localIcon": "icons/stratagems/a-arc-3-tesla-tower.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/a-arc-3-tesla-tower.61059edc.webp",
+      "wikiFile": "Tesla_Tower_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A/ARC-3_Tesla_Tower",
       "capabilities": {
         "usesBackpack": false,
@@ -6226,6 +6527,7 @@
       },
       "localIcon": "icons/stratagems/a-flam-40-flame-sentry.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/a-flam-40-flame-sentry.3cd56e3f.webp",
+      "wikiFile": "Flame_Sentry_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A/FLAM-40_Flame_Sentry",
       "capabilities": {
         "usesBackpack": false,
@@ -6267,6 +6569,7 @@
       },
       "localIcon": "icons/stratagems/a-g-16-gatling-sentry.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/a-g-16-gatling-sentry.80acd6d5.webp",
+      "wikiFile": "Gatling_Sentry_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A/G-16_Gatling_Sentry",
       "capabilities": {
         "usesBackpack": false,
@@ -6307,6 +6610,7 @@
       },
       "localIcon": "icons/stratagems/a-gm-17-gas-mortar-sentry.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/a-gm-17-gas-mortar-sentry.bdfb4f98.webp",
+      "wikiFile": "Gas_Mortar_Sentry_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A/GM-17_Gas_Mortar_Sentry",
       "capabilities": {
         "usesBackpack": false,
@@ -6352,6 +6656,7 @@
       },
       "localIcon": "icons/stratagems/a-las-98-laser-sentry.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/a-las-98-laser-sentry.548dc1be.webp",
+      "wikiFile": "Laser_Sentry_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A/LAS-98_Laser_Sentry",
       "capabilities": {
         "usesBackpack": false,
@@ -6395,6 +6700,7 @@
       },
       "localIcon": "icons/stratagems/a-m-12-mortar-sentry.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/a-m-12-mortar-sentry.8abd9c62.webp",
+      "wikiFile": "Mortar_Sentry_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A/M-12_Mortar_Sentry",
       "capabilities": {
         "usesBackpack": false,
@@ -6438,6 +6744,7 @@
       },
       "localIcon": "icons/stratagems/a-m-23-ems-mortar-sentry.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/a-m-23-ems-mortar-sentry.8cd0455f.webp",
+      "wikiFile": "EMS_Mortar_Sentry_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A/M-23_EMS_Mortar_Sentry",
       "capabilities": {
         "usesBackpack": false,
@@ -6481,6 +6788,7 @@
       },
       "localIcon": "icons/stratagems/a-mg-43-machine-gun-sentry.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/a-mg-43-machine-gun-sentry.edffbb5c.webp",
+      "wikiFile": "Machine_Gun_Sentry_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A/MG-43_Machine_Gun_Sentry",
       "capabilities": {
         "usesBackpack": false,
@@ -6522,6 +6830,7 @@
       },
       "localIcon": "icons/stratagems/a-mls-4x-rocket-sentry.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/a-mls-4x-rocket-sentry.aa367ac5.webp",
+      "wikiFile": "Rocket_Sentry_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/A/MLS-4X_Rocket_Sentry",
       "capabilities": {
         "usesBackpack": false,
@@ -6566,6 +6875,7 @@
       },
       "localIcon": "icons/stratagems/ac-8-autocannon.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/ac-8-autocannon.72699b68.webp",
+      "wikiFile": "Autocannon_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AC-8_Autocannon",
       "capabilities": {
         "usesBackpack": true,
@@ -6610,6 +6920,7 @@
       },
       "localIcon": "icons/stratagems/amw-20-apex.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/amw-20-apex.fe4509ba.webp",
+      "wikiFile": "Apex_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AMW-20_Apex",
       "capabilities": {
         "usesBackpack": true,
@@ -6651,6 +6962,7 @@
       },
       "localIcon": "icons/stratagems/apw-1-anti-materiel-rifle.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/apw-1-anti-materiel-rifle.c8291f72.webp",
+      "wikiFile": "Anti-Materiel_Rifle_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/APW-1_Anti-Materiel_Rifle",
       "capabilities": {
         "usesBackpack": false,
@@ -6693,6 +7005,7 @@
       },
       "localIcon": "icons/stratagems/arc-3-arc-thrower.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/arc-3-arc-thrower.8e02e511.webp",
+      "wikiFile": "Arc_Thrower_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/ARC-3_Arc_Thrower",
       "capabilities": {
         "usesBackpack": false,
@@ -6736,6 +7049,7 @@
       },
       "localIcon": "icons/stratagems/ax-ar-23-guard-dog.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/ax-ar-23-guard-dog.0d6312ac.webp",
+      "wikiFile": "Guard_Dog_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AX/AR-23_Guard_Dog",
       "capabilities": {
         "usesBackpack": true,
@@ -6778,6 +7092,7 @@
       },
       "localIcon": "icons/stratagems/ax-arc-3-k-9.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/ax-arc-3-k-9.757e68dc.webp",
+      "wikiFile": "K-9_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AX/ARC-3_K-9",
       "capabilities": {
         "usesBackpack": true,
@@ -6821,6 +7136,7 @@
       },
       "localIcon": "icons/stratagems/ax-flam-75-hot-dog.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/ax-flam-75-hot-dog.73c2b5e7.webp",
+      "wikiFile": "Hot_Dog_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AX/FLAM-75_Hot_Dog",
       "capabilities": {
         "usesBackpack": true,
@@ -6865,6 +7181,7 @@
       },
       "localIcon": "icons/stratagems/ax-las-5-rover.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/ax-las-5-rover.e25b554a.webp",
+      "wikiFile": "Rover_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AX/LAS-5_Rover",
       "capabilities": {
         "usesBackpack": true,
@@ -6908,6 +7225,7 @@
       },
       "localIcon": "icons/stratagems/ax-tx-13-dog-breath.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/ax-tx-13-dog-breath.6523751c.webp",
+      "wikiFile": "Dog_Breath_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/AX/TX-13_Dog_Breath",
       "capabilities": {
         "usesBackpack": true,
@@ -6950,6 +7268,7 @@
       },
       "localIcon": "icons/stratagems/b-1-supply-pack.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/b-1-supply-pack.f12b0fc6.webp",
+      "wikiFile": "Supply_Pack_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/B-1_Supply_Pack",
       "capabilities": {
         "usesBackpack": true,
@@ -6991,6 +7310,7 @@
       },
       "localIcon": "icons/stratagems/b-100-portable-hellbomb.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/b-100-portable-hellbomb.a9883609.webp",
+      "wikiFile": "Portable_Hellbomb_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/B-100_Portable_Hellbomb",
       "capabilities": {
         "usesBackpack": true,
@@ -7035,6 +7355,7 @@
       },
       "localIcon": "icons/stratagems/b-flam-80-cremator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/b-flam-80-cremator.49246a1c.webp",
+      "wikiFile": "Cremator_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/B/FLAM-80_Cremator",
       "capabilities": {
         "usesBackpack": true,
@@ -7079,6 +7400,7 @@
       },
       "localIcon": "icons/stratagems/b-md-c4-pack.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/b-md-c4-pack.ad38ed22.webp",
+      "wikiFile": "C4_Pack_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/B/MD_C4_Pack",
       "capabilities": {
         "usesBackpack": true,
@@ -7122,6 +7444,7 @@
       },
       "localIcon": "icons/stratagems/cqc-1-one-true-flag.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/cqc-1-one-true-flag.50bb2152.webp",
+      "wikiFile": "One_True_Flag_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CQC-1_One_True_Flag",
       "capabilities": {
         "usesBackpack": false,
@@ -7163,6 +7486,7 @@
       },
       "localIcon": "icons/stratagems/cqc-20-breaching-hammer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/cqc-20-breaching-hammer.9e1cc1c6.webp",
+      "wikiFile": "Breaching_Hammer_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CQC-20_Breaching_Hammer",
       "capabilities": {
         "usesBackpack": false,
@@ -7205,6 +7529,7 @@
       },
       "localIcon": "icons/stratagems/cqc-9-defoliation-tool.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/cqc-9-defoliation-tool.2fd606d1.webp",
+      "wikiFile": "Defoliation_Tool_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/CQC-9_Defoliation_Tool",
       "capabilities": {
         "usesBackpack": false,
@@ -7245,6 +7570,7 @@
       },
       "localIcon": "icons/stratagems/e-at-12-anti-tank-emplacement.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/e-at-12-anti-tank-emplacement.ec0c4751.webp",
+      "wikiFile": "Anti-Tank_Emplacement_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/E/AT-12_Anti-Tank_Emplacement",
       "capabilities": {
         "usesBackpack": false,
@@ -7287,6 +7613,7 @@
       },
       "localIcon": "icons/stratagems/e-gl-21-grenadier-battlement.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/e-gl-21-grenadier-battlement.f8abc7a8.webp",
+      "wikiFile": "Grenadier_Battlement_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/E/GL-21_Grenadier_Battlement",
       "capabilities": {
         "usesBackpack": false,
@@ -7329,6 +7656,7 @@
       },
       "localIcon": "icons/stratagems/e-mg-101-hmg-emplacement.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/e-mg-101-hmg-emplacement.a700e960.webp",
+      "wikiFile": "HMG_Emplacement_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/E/MG-101_HMG_Emplacement",
       "capabilities": {
         "usesBackpack": false,
@@ -7368,6 +7696,7 @@
       },
       "localIcon": "icons/stratagems/eagle-110mm-rocket-pods.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eagle-110mm-rocket-pods.f12bdca1.webp",
+      "wikiFile": "Eagle_110mm_Rocket_Pods_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Eagle_110mm_Rocket_Pods",
       "capabilities": {
         "usesBackpack": false,
@@ -7410,6 +7739,7 @@
       },
       "localIcon": "icons/stratagems/eagle-500kg-bomb.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eagle-500kg-bomb.e8fab6dc.webp",
+      "wikiFile": "Eagle_500kg_Bomb_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Eagle_500kg_Bomb",
       "capabilities": {
         "usesBackpack": false,
@@ -7451,6 +7781,7 @@
       },
       "localIcon": "icons/stratagems/eagle-airstrike.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eagle-airstrike.198907ba.webp",
+      "wikiFile": "Eagle_Airstrike_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Eagle_Airstrike",
       "capabilities": {
         "usesBackpack": false,
@@ -7493,6 +7824,7 @@
       },
       "localIcon": "icons/stratagems/eagle-cluster-bomb.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eagle-cluster-bomb.8b9cf426.webp",
+      "wikiFile": "Eagle_Cluster_Bomb_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Eagle_Cluster_Bomb",
       "capabilities": {
         "usesBackpack": false,
@@ -7537,6 +7869,7 @@
       },
       "localIcon": "icons/stratagems/eagle-fly-by.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eagle-fly-by.5a55cdef.webp",
+      "wikiFile": "Eagle_Stratagem_Fallback_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Eagle_Fly_By",
       "capabilities": {
         "usesBackpack": false,
@@ -7576,6 +7909,7 @@
       },
       "localIcon": "icons/stratagems/eagle-gas-airstrike.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eagle-gas-airstrike.62eb8bf5.webp",
+      "wikiFile": "Eagle_Gas_Airstrike_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Eagle_Gas_Airstrike",
       "capabilities": {
         "usesBackpack": false,
@@ -7618,6 +7952,7 @@
       },
       "localIcon": "icons/stratagems/eagle-napalm-airstrike.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eagle-napalm-airstrike.657ccea2.webp",
+      "wikiFile": "Eagle_Napalm_Airstrike_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Eagle_Napalm_Airstrike",
       "capabilities": {
         "usesBackpack": false,
@@ -7659,6 +7994,7 @@
       },
       "localIcon": "icons/stratagems/eagle-smoke-strike.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eagle-smoke-strike.d380471c.webp",
+      "wikiFile": "Eagle_Smoke_Strike_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Eagle_Smoke_Strike",
       "capabilities": {
         "usesBackpack": false,
@@ -7698,6 +8034,7 @@
       },
       "localIcon": "icons/stratagems/eagle-strafing-run.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eagle-strafing-run.94ea6dce.webp",
+      "wikiFile": "Eagle_Strafing_Run_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Eagle_Strafing_Run",
       "capabilities": {
         "usesBackpack": false,
@@ -7742,6 +8079,7 @@
       },
       "localIcon": "icons/stratagems/eat-17-expendable-anti-tank.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eat-17-expendable-anti-tank.f4b89acb.webp",
+      "wikiFile": "Expendable_Anti-Tank_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/EAT-17_Expendable_Anti-Tank",
       "capabilities": {
         "usesBackpack": false,
@@ -7784,6 +8122,7 @@
       },
       "localIcon": "icons/stratagems/eat-411-leveller.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eat-411-leveller.d185898e.webp",
+      "wikiFile": "Leveller_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/EAT-411_Leveller",
       "capabilities": {
         "usesBackpack": false,
@@ -7826,6 +8165,7 @@
       },
       "localIcon": "icons/stratagems/eat-700-expendable-napalm.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/eat-700-expendable-napalm.5fa3ddbc.webp",
+      "wikiFile": "Expendable_Napalm_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/EAT-700_Expendable_Napalm",
       "capabilities": {
         "usesBackpack": false,
@@ -7872,6 +8212,7 @@
       },
       "localIcon": "icons/stratagems/exo-45-patriot-exosuit.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/exo-45-patriot-exosuit.76c9e391.webp",
+      "wikiFile": "Patriot_Exosuit_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/EXO-45_Patriot_Exosuit",
       "capabilities": {
         "usesBackpack": false,
@@ -7916,6 +8257,7 @@
       },
       "localIcon": "icons/stratagems/exo-49-emancipator-exosuit.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/exo-49-emancipator-exosuit.43c72b92.webp",
+      "wikiFile": "Emancipator_Exosuit_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/EXO-49_Emancipator_Exosuit",
       "capabilities": {
         "usesBackpack": false,
@@ -7961,6 +8303,7 @@
       },
       "localIcon": "icons/stratagems/exo-51-lumberer-exosuit.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/exo-51-lumberer-exosuit.16063df3.webp",
+      "wikiFile": "Lumberer_Exosuit_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/EXO-51_Lumberer_Exosuit",
       "capabilities": {
         "usesBackpack": false,
@@ -8005,6 +8348,7 @@
       },
       "localIcon": "icons/stratagems/exo-55-breakthrough-exosuit.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/exo-55-breakthrough-exosuit.cd35468c.webp",
+      "wikiFile": "Breakthrough_Exosuit_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/EXO-55_Breakthrough_Exosuit",
       "capabilities": {
         "usesBackpack": false,
@@ -8049,6 +8393,7 @@
       },
       "localIcon": "icons/stratagems/faf-14-spear.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/faf-14-spear.24defcf0.webp",
+      "wikiFile": "Spear_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FAF-14_Spear",
       "capabilities": {
         "usesBackpack": true,
@@ -8091,6 +8436,7 @@
       },
       "localIcon": "icons/stratagems/flam-40-flamethrower.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/flam-40-flamethrower.a7396398.webp",
+      "wikiFile": "Flamethrower_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FLAM-40_Flamethrower",
       "capabilities": {
         "usesBackpack": false,
@@ -8132,6 +8478,7 @@
       },
       "localIcon": "icons/stratagems/fx-12-shield-generator-relay.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/fx-12-shield-generator-relay.b4a84dee.webp",
+      "wikiFile": "Shield_Generator_Relay_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/FX-12_Shield_Generator_Relay",
       "capabilities": {
         "usesBackpack": false,
@@ -8172,6 +8519,7 @@
       },
       "localIcon": "icons/stratagems/gl-21-grenade-launcher.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/gl-21-grenade-launcher.0f5dee69.webp",
+      "wikiFile": "Grenade_Launcher_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/GL-21_Grenade_Launcher",
       "capabilities": {
         "usesBackpack": false,
@@ -8218,6 +8566,7 @@
       },
       "localIcon": "icons/stratagems/gl-28-belt-fed-grenade-launcher.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/gl-28-belt-fed-grenade-launcher.f3c84373.webp",
+      "wikiFile": "Belt-Fed_Grenade_Launcher_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/GL-28_Belt-Fed_Grenade_Launcher",
       "capabilities": {
         "usesBackpack": true,
@@ -8261,6 +8610,7 @@
       },
       "localIcon": "icons/stratagems/gl-52-de-escalator.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/gl-52-de-escalator.76493c9d.webp",
+      "wikiFile": "De-Escalator_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/GL-52_De-Escalator",
       "capabilities": {
         "usesBackpack": false,
@@ -8307,6 +8657,7 @@
       },
       "localIcon": "icons/stratagems/gr-8-recoilless-rifle.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/gr-8-recoilless-rifle.61ebe33a.webp",
+      "wikiFile": "Recoilless_Rifle_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/GR-8_Recoilless_Rifle",
       "capabilities": {
         "usesBackpack": true,
@@ -8349,6 +8700,7 @@
       },
       "localIcon": "icons/stratagems/las-44-nova.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/las-44-nova.801f15c2.webp",
+      "wikiFile": "Nova_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-44_Nova",
       "capabilities": {
         "usesBackpack": false,
@@ -8391,6 +8743,7 @@
       },
       "localIcon": "icons/stratagems/las-98-laser-cannon.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/las-98-laser-cannon.22750656.webp",
+      "wikiFile": "Laser_Cannon_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-98_Laser_Cannon",
       "capabilities": {
         "usesBackpack": false,
@@ -8433,6 +8786,7 @@
       },
       "localIcon": "icons/stratagems/las-99-quasar-cannon.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/las-99-quasar-cannon.c46fb4c2.webp",
+      "wikiFile": "Quasar_Cannon_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-99_Quasar_Cannon",
       "capabilities": {
         "usesBackpack": false,
@@ -8475,6 +8829,7 @@
       },
       "localIcon": "icons/stratagems/lift-182-warp-pack.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/lift-182-warp-pack.adea2ae2.webp",
+      "wikiFile": "Warp_Pack_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LIFT-182_Warp_Pack",
       "capabilities": {
         "usesBackpack": true,
@@ -8517,6 +8872,7 @@
       },
       "localIcon": "icons/stratagems/lift-850-jump-pack.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/lift-850-jump-pack.1ae094ed.webp",
+      "wikiFile": "Jump_Pack_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LIFT-850_Jump_Pack",
       "capabilities": {
         "usesBackpack": true,
@@ -8559,6 +8915,7 @@
       },
       "localIcon": "icons/stratagems/lift-860-hover-pack.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/lift-860-hover-pack.69822030.webp",
+      "wikiFile": "Hover_Pack_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/LIFT-860_Hover_Pack",
       "capabilities": {
         "usesBackpack": true,
@@ -8600,6 +8957,7 @@
       },
       "localIcon": "icons/stratagems/m-1000-maxigun.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/m-1000-maxigun.8ac5b316.webp",
+      "wikiFile": "Maxigun_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/M-1000_Maxigun",
       "capabilities": {
         "usesBackpack": true,
@@ -8641,6 +8999,7 @@
       },
       "localIcon": "icons/stratagems/m-102-gunner-frv.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/m-102-gunner-frv.8d45e19a.webp",
+      "wikiFile": "Fast_Recon_Vehicle_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/M-102_Gunner_FRV",
       "capabilities": {
         "usesBackpack": false,
@@ -8682,6 +9041,7 @@
       },
       "localIcon": "icons/stratagems/m-103-supply-frv.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/m-103-supply-frv.44f8c909.webp",
+      "wikiFile": "Supply_FRV_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/M-103_Supply_FRV",
       "capabilities": {
         "usesBackpack": false,
@@ -8723,6 +9083,7 @@
       },
       "localIcon": "icons/stratagems/m-104-incinerator-frv.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/m-104-incinerator-frv.58c79032.webp",
+      "wikiFile": "Incinerator_FRV_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/M-104_Incinerator_FRV",
       "capabilities": {
         "usesBackpack": false,
@@ -8766,6 +9127,7 @@
       },
       "localIcon": "icons/stratagems/m-105-stalwart.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/m-105-stalwart.b65d3263.webp",
+      "wikiFile": "Stalwart_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/M-105_Stalwart",
       "capabilities": {
         "usesBackpack": false,
@@ -8805,6 +9167,7 @@
       },
       "localIcon": "icons/stratagems/md-17-anti-tank-mines.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/md-17-anti-tank-mines.3f4e88f9.webp",
+      "wikiFile": "Anti-Tank_Mines_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MD-17_Anti-Tank_Mines",
       "capabilities": {
         "usesBackpack": false,
@@ -8846,6 +9209,7 @@
       },
       "localIcon": "icons/stratagems/md-6-anti-personnel-minefield.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/md-6-anti-personnel-minefield.d665f206.webp",
+      "wikiFile": "Anti-Personnel_Minefield_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MD-6_Anti-Personnel_Minefield",
       "capabilities": {
         "usesBackpack": false,
@@ -8887,6 +9251,7 @@
       },
       "localIcon": "icons/stratagems/md-8-gas-mines.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/md-8-gas-mines.c286179f.webp",
+      "wikiFile": "Gas_Mines_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MD-8_Gas_Mines",
       "capabilities": {
         "usesBackpack": false,
@@ -8929,6 +9294,7 @@
       },
       "localIcon": "icons/stratagems/md-i4-incendiary-mines.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/md-i4-incendiary-mines.91bca3cb.webp",
+      "wikiFile": "Incendiary_Mines_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MD-I4_Incendiary_Mines",
       "capabilities": {
         "usesBackpack": false,
@@ -8974,6 +9340,7 @@
       },
       "localIcon": "icons/stratagems/mg-206-heavy-machine-gun.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/mg-206-heavy-machine-gun.e30a3949.webp",
+      "wikiFile": "Heavy_Machine_Gun_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MG-206_Heavy_Machine_Gun",
       "capabilities": {
         "usesBackpack": false,
@@ -9014,6 +9381,7 @@
       },
       "localIcon": "icons/stratagems/mg-43-machine-gun.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/mg-43-machine-gun.d3665a8a.webp",
+      "wikiFile": "Machine_Gun_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MG-43_Machine_Gun",
       "capabilities": {
         "usesBackpack": false,
@@ -9055,6 +9423,7 @@
       },
       "localIcon": "icons/stratagems/mgx-42-bullet-storm.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/mgx-42-bullet-storm.b5aafab1.webp",
+      "wikiFile": "Bullet_Storm_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MGX-42_Bullet_Storm",
       "capabilities": {
         "usesBackpack": false,
@@ -9095,6 +9464,7 @@
       },
       "localIcon": "icons/stratagems/mls-4x-commando.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/mls-4x-commando.0a3ccb6f.webp",
+      "wikiFile": "Commando_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MLS-4X_Commando",
       "capabilities": {
         "usesBackpack": false,
@@ -9138,6 +9508,7 @@
       },
       "localIcon": "icons/stratagems/ms-11-solo-silo.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/ms-11-solo-silo.6e0bf856.webp",
+      "wikiFile": "Solo_Silo_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/MS-11_Solo_Silo",
       "capabilities": {
         "usesBackpack": false,
@@ -9181,6 +9552,7 @@
       },
       "localIcon": "icons/stratagems/orbital-120mm-he-barrage.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-120mm-he-barrage.e40dba5a.webp",
+      "wikiFile": "Orbital_120mm_HE_Barrage_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_120mm_HE_Barrage",
       "capabilities": {
         "usesBackpack": false,
@@ -9225,6 +9597,7 @@
       },
       "localIcon": "icons/stratagems/orbital-380mm-he-barrage.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-380mm-he-barrage.111357ba.webp",
+      "wikiFile": "Orbital_380mm_HE_Barrage_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_380mm_HE_Barrage",
       "capabilities": {
         "usesBackpack": false,
@@ -9265,6 +9638,7 @@
       },
       "localIcon": "icons/stratagems/orbital-airburst-strike.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-airburst-strike.bf277138.webp",
+      "wikiFile": "Orbital_Airburst_Strike_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_Airburst_Strike",
       "capabilities": {
         "usesBackpack": false,
@@ -9309,6 +9683,7 @@
       },
       "localIcon": "icons/stratagems/orbital-confetti.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-confetti.34607a5e.webp",
+      "wikiFile": "Orbital_Strike_Stratagem_Fallback_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_Confetti",
       "capabilities": {
         "usesBackpack": false,
@@ -9348,6 +9723,7 @@
       },
       "localIcon": "icons/stratagems/orbital-ems-strike.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-ems-strike.bf679220.webp",
+      "wikiFile": "Orbital_EMS_Strike_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_EMS_Strike",
       "capabilities": {
         "usesBackpack": false,
@@ -9390,6 +9766,7 @@
       },
       "localIcon": "icons/stratagems/orbital-gas-strike.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-gas-strike.09531e51.webp",
+      "wikiFile": "Orbital_Gas_Strike_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_Gas_Strike",
       "capabilities": {
         "usesBackpack": false,
@@ -9433,6 +9810,7 @@
       },
       "localIcon": "icons/stratagems/orbital-gatling-barrage.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-gatling-barrage.3ddd5f2a.webp",
+      "wikiFile": "Orbital_Gatling_Barrage_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_Gatling_Barrage",
       "capabilities": {
         "usesBackpack": false,
@@ -9475,6 +9853,7 @@
       },
       "localIcon": "icons/stratagems/orbital-laser.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-laser.0f35a480.webp",
+      "wikiFile": "Orbital_Laser_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_Laser",
       "capabilities": {
         "usesBackpack": false,
@@ -9518,6 +9897,7 @@
       },
       "localIcon": "icons/stratagems/orbital-napalm-barrage.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-napalm-barrage.c5391076.webp",
+      "wikiFile": "Orbital_Napalm_Barrage_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_Napalm_Barrage",
       "capabilities": {
         "usesBackpack": false,
@@ -9561,6 +9941,7 @@
       },
       "localIcon": "icons/stratagems/orbital-precision-strike.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-precision-strike.6815c83d.webp",
+      "wikiFile": "Orbital_Precision_Strike_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_Precision_Strike",
       "capabilities": {
         "usesBackpack": false,
@@ -9602,6 +9983,7 @@
       },
       "localIcon": "icons/stratagems/orbital-railcannon-strike.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-railcannon-strike.d58ff598.webp",
+      "wikiFile": "Orbital_Railcannon_Strike_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_Railcannon_Strike",
       "capabilities": {
         "usesBackpack": false,
@@ -9642,6 +10024,7 @@
       },
       "localIcon": "icons/stratagems/orbital-smoke-strike.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-smoke-strike.38bfd999.webp",
+      "wikiFile": "Orbital_Smoke_Strike_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_Smoke_Strike",
       "capabilities": {
         "usesBackpack": false,
@@ -9685,6 +10068,7 @@
       },
       "localIcon": "icons/stratagems/orbital-walking-barrage.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/orbital-walking-barrage.3b2359dc.webp",
+      "wikiFile": "Orbital_Walking_Barrage_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Orbital_Walking_Barrage",
       "capabilities": {
         "usesBackpack": false,
@@ -9729,6 +10113,7 @@
       },
       "localIcon": "icons/stratagems/plas-45-epoch.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/plas-45-epoch.32169c6c.webp",
+      "wikiFile": "Epoch_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/PLAS-45_Epoch",
       "capabilities": {
         "usesBackpack": false,
@@ -9772,6 +10157,7 @@
       },
       "localIcon": "icons/stratagems/rl-77-airburst-rocket-launcher.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/rl-77-airburst-rocket-launcher.7136f815.webp",
+      "wikiFile": "Airburst_Rocket_Launcher_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RL-77_Airburst_Rocket_Launcher",
       "capabilities": {
         "usesBackpack": true,
@@ -9815,6 +10201,7 @@
       },
       "localIcon": "icons/stratagems/rs-422-railgun.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/rs-422-railgun.f32ae89f.webp",
+      "wikiFile": "Railgun_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/RS-422_Railgun",
       "capabilities": {
         "usesBackpack": false,
@@ -9858,6 +10245,7 @@
       },
       "localIcon": "icons/stratagems/s-11-speargun.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/s-11-speargun.e7834964.webp",
+      "wikiFile": "Speargun_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/S-11_Speargun",
       "capabilities": {
         "usesBackpack": false,
@@ -9900,6 +10288,7 @@
       },
       "localIcon": "icons/stratagems/sh-20-ballistic-shield-backpack.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/sh-20-ballistic-shield-backpack.ce6c2968.webp",
+      "wikiFile": "Ballistic_Shield_Backpack_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SH-20_Ballistic_Shield_Backpack",
       "capabilities": {
         "usesBackpack": true,
@@ -9940,6 +10329,7 @@
       },
       "localIcon": "icons/stratagems/sh-32-shield-generator-pack.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/sh-32-shield-generator-pack.974dd7b7.webp",
+      "wikiFile": "Shield_Generator_Pack_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SH-32_Shield_Generator_Pack",
       "capabilities": {
         "usesBackpack": true,
@@ -9980,6 +10370,7 @@
       },
       "localIcon": "icons/stratagems/sh-51-directional-shield.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/sh-51-directional-shield.5395d773.webp",
+      "wikiFile": "Directional_Shield_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/SH-51_Directional_Shield",
       "capabilities": {
         "usesBackpack": true,
@@ -10022,6 +10413,7 @@
       },
       "localIcon": "icons/stratagems/sta-x3-wasp-launcher.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/sta-x3-wasp-launcher.f6beca75.webp",
+      "wikiFile": "W.A.S.P._Launcher_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/StA-X3_W.A.S.P._Launcher",
       "capabilities": {
         "usesBackpack": true,
@@ -10068,6 +10460,7 @@
       },
       "localIcon": "icons/stratagems/td-110-maelstrom.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/td-110-maelstrom.7fcb55cb.webp",
+      "wikiFile": "Maelstrom_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TD-110_Maelstrom",
       "capabilities": {
         "usesBackpack": false,
@@ -10115,6 +10508,7 @@
       },
       "localIcon": "icons/stratagems/td-220-bastion-mk-xvi.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/td-220-bastion-mk-xvi.39d96a04.webp",
+      "wikiFile": "Bastion_MK_XVI_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TD-220_Bastion_MK_XVI",
       "capabilities": {
         "usesBackpack": false,
@@ -10156,6 +10550,7 @@
       },
       "localIcon": "icons/stratagems/tx-41-sterilizer.webp",
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/stratagems/tx-41-sterilizer.f11ef386.webp",
+      "wikiFile": "Sterilizer_Stratagem_Icon_Background.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/TX-41_Sterilizer",
       "capabilities": {
         "usesBackpack": false,
