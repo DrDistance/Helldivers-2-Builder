@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { createBlindBoxPresets } from '../../data/starterPresets';
+import { createAllUnlockedProfile } from '../storage';
 import {
   decodeLoadoutShareCode,
   decodePoisonPack,
@@ -30,9 +32,10 @@ const sampleLoadout: Loadout = {
 };
 
 describe('codec', () => {
-  it('round-trips plain share code HD2L1', () => {
+  it('round-trips compact share code HD2L2', () => {
     const code = encodeLoadoutShareCode(sampleLoadout);
-    expect(code.startsWith('HD2L1:')).toBe(true);
+    expect(code.startsWith('HD2L2:')).toBe(true);
+    expect(code.length).toBeLessThan(120);
     const res = decodeLoadoutShareCode(code);
     expect(res.ok).toBe(true);
     if (res.ok) {
@@ -43,30 +46,51 @@ describe('codec', () => {
     }
   });
 
-  it('encrypts poison pack opaquely with random salt and round-trips Unicode', () => {
-    const profile: WarbondProfile = {
+  it('encrypts HD2P2 poison pack opaquely with random salt and round-trips Unicode & Warbond modes', () => {
+    const allUnlocked = createAllUnlockedProfile();
+    const fewOwned: WarbondProfile = {
       ownedWarbondIds: ['helldivers-mobilize', 'democratic-detonation'],
       includeSuperStore: false,
       includeSpecial: true,
     };
-    const code1 = encodePoisonPack('张三', [sampleLoadout], profile);
-    const code2 = encodePoisonPack('张三', [sampleLoadout], profile);
+    const fewMissing: WarbondProfile = {
+      ownedWarbondIds: allUnlocked.ownedWarbondIds.slice(0, -2),
+      includeSuperStore: true,
+      includeSpecial: false,
+    };
 
-    expect(code1.startsWith('HD2POISON1:')).toBe(true);
+    const code1 = encodePoisonPack('张三', [sampleLoadout], fewOwned);
+    const code2 = encodePoisonPack('张三', [sampleLoadout], fewOwned);
+
+    expect(code1.startsWith('HD2P2:')).toBe(true);
     expect(code1).not.toBe(code2);
     expect(code1).not.toContain('eruptor');
     expect(code1).not.toContain('张三');
     expect(code1).not.toContain('民主盲盒');
 
-    const decoded = decodePoisonPack(code1);
+    for (const profile of [undefined, allUnlocked, fewOwned, fewMissing]) {
+      const code = encodePoisonPack('张三', [sampleLoadout], profile);
+      const decoded = decodePoisonPack(code);
+      expect(decoded.ok).toBe(true);
+      if (decoded.ok) {
+        expect(decoded.pack.author).toBe('张三');
+        expect(decoded.pack.loadouts[0].name).toBe('民主盲盒 · 爆裂艺术');
+        expect(decoded.pack.loadouts[0].note).toBe('祝你好运，兄弟！');
+        expect(decoded.pack.loadouts[0].primaryId).toBe('r-36-eruptor');
+        expect(decoded.pack.warbondProfile).toEqual(profile);
+      }
+    }
+  });
+
+  it('keeps 3 full Chinese blind-box loadouts + all 26 warbonds under 500 chars', () => {
+    const presets = createBlindBoxPresets();
+    const code = encodePoisonPack('张三', presets, createAllUnlockedProfile());
+    expect(code.length).toBeLessThan(500);
+    const decoded = decodePoisonPack(code);
     expect(decoded.ok).toBe(true);
     if (decoded.ok) {
-      expect(decoded.pack.author).toBe('张三');
-      expect(decoded.pack.loadouts[0].name).toBe('民主盲盒 · 爆裂艺术');
-      expect(decoded.pack.warbondProfile?.ownedWarbondIds).toEqual([
-        'helldivers-mobilize',
-        'democratic-detonation',
-      ]);
+      expect(decoded.pack.loadouts).toHaveLength(3);
+      expect(decoded.pack.loadouts[0].name).toBe(presets[0].name);
     }
   });
 

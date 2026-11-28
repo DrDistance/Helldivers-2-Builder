@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import catalog from '../../data/catalog.json';
 import zhCn from '../../data/zh-CN.json';
 import { createBlindBoxPresets, createStarterPresets } from '../../data/starterPresets';
+import { hashId16 } from '../codec';
 import { getArmoryCategory } from '../storage';
 
 describe('catalog & localization integrity', () => {
@@ -75,5 +76,12 @@ describe('catalog & localization integrity', () => {
     const legacy = { ...allPresets[0], armoryCategory: undefined };
     expect(getArmoryCategory(legacy)).toBe('personal');
     expect(getArmoryCategory(createBlindBoxPresets()[0])).toBe('blindbox');
+  });
+
+  it('has zero hashId16 collisions within each catalog collection', () => {
+    for (const col of ['weapons', 'stratagems', 'armors', 'boosters', 'warbonds'] as const) {
+      const hashes = new Set(catalog[col].map((item) => hashId16(item.id)));
+      expect(hashes.size, `hashId16 collision in ${col}`).toBe(catalog[col].length);
+    }
   });
 });
