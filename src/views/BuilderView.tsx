@@ -25,7 +25,8 @@ import { UI_TEXT, type Lang } from '../i18n/ui';
 import type { ArmoryCategory, FrontTag, Loadout, RoleTag, SlotKey, WarbondProfile } from '../types/loadout';
 import { decodeLoadoutShareCode, encodeLoadoutShareCode } from '../utils/codec';
 import { exportLoadoutCardPng } from '../utils/exportCard';
-import { randomizeLoadout } from '../utils/randomizer';
+import { randomizeLoadout, type RandomizePreset } from '../utils/randomizer';
+import type { AnalyzerConfig } from '../utils/storage';
 import { EquipmentPickerModal, type PickerTarget } from '../components/EquipmentPickerModal';
 import { ItemIcon } from '../components/ItemIcon';
 import { LoadoutAnalyzerPanel } from '../components/LoadoutAnalyzerPanel';
@@ -41,6 +42,8 @@ interface BuilderViewProps {
   onSaveToArmory: (loadout: Loadout, targetCategory: ArmoryCategory, asNew?: boolean) => void;
   onAddToPoisonPack: (loadout: Loadout) => void;
   onToast: (msg: string) => void;
+  analyzerConfig?: AnalyzerConfig;
+  onChangeAnalyzerConfig?: (next: AnalyzerConfig) => void;
 }
 
 const FRONTS: FrontTag[] = ['any', 'terminids', 'automatons', 'illuminate'];
@@ -63,10 +66,13 @@ export function BuilderView({
   onSaveToArmory,
   onAddToPoisonPack,
   onToast,
+  analyzerConfig,
+  onChangeAnalyzerConfig,
 }: BuilderViewProps) {
   const t = UI_TEXT[lang];
   const [lockedSlots, setLockedSlots] = useState<Set<SlotKey>>(() => new Set());
   const [respectRules, setRespectRules] = useState(true);
+  const [randomPreset, setRandomPreset] = useState<RandomizePreset>('tactical');
   const [pickerTarget, setPickerTarget] = useState<PickerTarget | null>(null);
   const [showImportBox, setShowImportBox] = useState(false);
   const [importText, setImportText] = useState('');
@@ -90,7 +96,7 @@ export function BuilderView({
   };
 
   const handleRandomize = () => {
-    onChange(randomizeLoadout(loadout, lockedSlots, profile, respectRules));
+    onChange(randomizeLoadout(loadout, lockedSlots, profile, respectRules, randomPreset, analyzerConfig));
   };
 
   const handleClear = () => {
@@ -208,6 +214,31 @@ export function BuilderView({
             className="flex-1 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] focus:border-[#FFE800] outline-none text-sm font-medium text-white"
           />
           <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded border border-[#2A3442] bg-[#0B0E11] p-0.5">
+              {(
+                [
+                  { id: 'tactical', icon: '🎯', label: t.builder.presetTactical, tip: t.builder.presetTacticalTip },
+                  { id: 'classic', icon: '🎲', label: t.builder.presetClassic, tip: t.builder.presetClassicTip },
+                  { id: 'poison', icon: '☣️', label: t.builder.presetPoison, tip: t.builder.presetPoisonTip },
+                ] as const
+              ).map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  title={p.tip}
+                  onClick={() => setRandomPreset(p.id)}
+                  className={`px-2.5 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors ${
+                    randomPreset === p.id
+                      ? p.id === 'poison'
+                        ? 'bg-[#FF5533] text-white font-semibold'
+                        : 'bg-[#FFE800]/20 text-[#FFE800] font-semibold'
+                      : 'text-gray-400 hover:text-gray-200'
+                  }`}
+                >
+                  {p.icon} {p.label}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               onClick={handleRandomize}
@@ -216,7 +247,10 @@ export function BuilderView({
               <Dices className="w-4 h-4" />
               {t.builder.randomize}
             </button>
-            <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] text-xs text-gray-300 cursor-pointer select-none">
+            <label
+              title={t.builder.respectRulesTip}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] text-xs text-gray-300 cursor-pointer select-none"
+            >
               <input
                 type="checkbox"
                 checked={respectRules}
@@ -407,7 +441,12 @@ export function BuilderView({
       {/* Analyzer & Action Bar */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
         <div className="lg:col-span-2">
-          <LoadoutAnalyzerPanel loadout={loadout} lang={lang} />
+          <LoadoutAnalyzerPanel
+            loadout={loadout}
+            lang={lang}
+            config={analyzerConfig}
+            onChangeConfig={onChangeAnalyzerConfig}
+          />
         </div>
 
         <div className="rounded-lg border border-[#2A3442] bg-[#13181F] p-4 space-y-2.5">

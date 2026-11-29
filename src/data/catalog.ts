@@ -1,6 +1,17 @@
 import rawCatalog from './catalog.json';
+import rawOverrides from './ratings-override.json';
 import rawZh from './zh-CN.json';
 import type { Lang } from '../i18n/ui';
+
+export type RadarAxisKey =
+  | 'crowdClear'
+  | 'antiTank'
+  | 'demolition'
+  | 'control'
+  | 'sustain'
+  | 'mobility';
+
+export type RadarScores = Record<RadarAxisKey, number>;
 
 export interface ItemSource {
   type: string;
@@ -56,11 +67,20 @@ export interface ArmorItem {
 
 export interface WeaponCapabilities {
   maxPenetration: string;
+  maxDemolition: number;
+  hasExplosive20Demo: boolean;
+  hasAp5Direct: boolean;
+  ap5ExplosiveDamage: number;
+  bypassesJammer: boolean;
   antiTank: boolean;
   heavyPen: boolean;
   demolition: boolean;
   crowdControl: boolean;
   elements: string[];
+  baseRadar: RadarScores;
+  baseChaos: number;
+  radar: RadarScores;
+  chaos: number;
 }
 
 export interface WeaponItem {
@@ -79,6 +99,12 @@ export interface WeaponItem {
 }
 
 export interface StratagemCapabilities {
+  maxPenetration: string;
+  maxDemolition: number;
+  hasExplosive20Demo: boolean;
+  hasAp5Direct: boolean;
+  ap5ExplosiveDamage: number;
+  bypassesJammer: boolean;
   usesBackpack: boolean;
   isExosuit: boolean;
   isVehicle: boolean;
@@ -87,6 +113,10 @@ export interface StratagemCapabilities {
   demolition: boolean;
   crowdControl: boolean;
   elements: string[];
+  baseRadar: RadarScores;
+  baseChaos: number;
+  radar: RadarScores;
+  chaos: number;
 }
 
 export type ArrowDir = 'up' | 'down' | 'left' | 'right';
@@ -138,7 +168,44 @@ interface ZhEntry {
 
 type ZhMap = Record<string, Record<string, ZhEntry>>;
 
-export const catalog = rawCatalog as CatalogData;
+type RatingOverrideEntry = Partial<RadarScores> & { chaos?: number };
+const overrides = rawOverrides as {
+  weapons?: Record<string, RatingOverrideEntry>;
+  stratagems?: Record<string, RatingOverrideEntry>;
+};
+
+function resolveRatings<
+  T extends { id: string; capabilities: { baseRadar: RadarScores; baseChaos: number; radar?: RadarScores; chaos?: number } }
+>(items: T[], overrideMap: Record<string, RatingOverrideEntry> | undefined): T[] {
+  return items.map((item) => {
+    const ov = overrideMap?.[item.id];
+    const base = item.capabilities.baseRadar;
+    const radar: RadarScores = {
+      crowdClear: ov?.crowdClear ?? base.crowdClear,
+      antiTank: ov?.antiTank ?? base.antiTank,
+      demolition: ov?.demolition ?? base.demolition,
+      control: ov?.control ?? base.control,
+      sustain: ov?.sustain ?? base.sustain,
+      mobility: ov?.mobility ?? base.mobility,
+    };
+    const chaos = ov?.chaos ?? item.capabilities.baseChaos;
+    return {
+      ...item,
+      capabilities: {
+        ...item.capabilities,
+        radar,
+        chaos,
+      },
+    };
+  });
+}
+
+const baseCatalog = rawCatalog as unknown as CatalogData;
+export const catalog: CatalogData = {
+  ...baseCatalog,
+  weapons: resolveRatings(baseCatalog.weapons, overrides.weapons),
+  stratagems: resolveRatings(baseCatalog.stratagems, overrides.stratagems),
+};
 const zhMap = rawZh as ZhMap;
 
 export type CollectionKey =

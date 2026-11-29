@@ -5,18 +5,21 @@ import { UI_TEXT, type Lang } from './i18n/ui';
 import type { ArmoryCategory, Loadout, WarbondProfile } from './types/loadout';
 import {
   getArmoryCategory,
+  loadAnalyzerConfig,
   loadArmory,
   loadAuthorName,
   loadCauldronState,
   loadLang,
   loadOutgoingPack,
   loadWarbondProfile,
+  saveAnalyzerConfig,
   saveArmory,
   saveAuthorName,
   saveCauldronState,
   saveLang,
   saveOutgoingPack,
   saveWarbondProfile,
+  type AnalyzerConfig,
   type CauldronPersistState,
 } from './utils/storage';
 import { Header, type ActiveTab } from './components/Header';
@@ -59,6 +62,7 @@ export function App() {
   const [authorName, setAuthorName] = useState<string>(() => loadAuthorName());
   const [outgoingPack, setOutgoingPack] = useState<Loadout[]>(() => loadOutgoingPack());
   const [cauldron, setCauldron] = useState<CauldronPersistState>(() => loadCauldronState());
+  const [analyzerConfig, setAnalyzerConfig] = useState<AnalyzerConfig>(() => loadAnalyzerConfig());
   const [currentLoadout, setCurrentLoadout] = useState<Loadout>(() => createEmptyLoadout());
   const [toast, setToast] = useState<string | null>(null);
   const [updateAvailable, setUpdateAvailable] = useState(false);
@@ -226,6 +230,11 @@ export function App() {
             }
             onAddToPoisonPack={handleAddToPoisonPack}
             onToast={showToast}
+            analyzerConfig={analyzerConfig}
+            onChangeAnalyzerConfig={(next) => {
+              setAnalyzerConfig(next);
+              saveAnalyzerConfig(next);
+            }}
           />
         )}
 
@@ -287,6 +296,7 @@ export function App() {
             }}
             onGoToBuilder={() => setActiveTab('builder')}
             onToast={showToast}
+            analyzerConfig={analyzerConfig}
           />
         )}
 
@@ -315,6 +325,7 @@ export function App() {
               handleSaveToArmory(ld, cat, { asNew: true, keepBuilder: true })
             }
             onToast={showToast}
+            analyzerConfig={analyzerConfig}
           />
         )}
 

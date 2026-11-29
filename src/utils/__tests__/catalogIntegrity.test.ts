@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import catalog from '../../data/catalog.json';
+import ratingsOverride from '../../data/ratings-override.json';
 import zhCn from '../../data/zh-CN.json';
+import { stratagemById, weaponById } from '../../data/catalog';
 import { createBlindBoxPresets, createStarterPresets } from '../../data/starterPresets';
 import { hashId16 } from '../codec';
 import { getArmoryCategory } from '../storage';
@@ -82,6 +84,45 @@ describe('catalog & localization integrity', () => {
     for (const col of ['weapons', 'stratagems', 'armors', 'boosters', 'warbonds'] as const) {
       const hashes = new Set(catalog[col].map((item) => hashId16(item.id)));
       expect(hashes.size, `hashId16 collision in ${col}`).toBe(catalog[col].length);
+    }
+  });
+
+  it('has valid 0-10 baseRadar and chaos on all weapons/stratagems and accurate demolition metrics', () => {
+    const axes = ['crowdClear', 'antiTank', 'demolition', 'control', 'sustain', 'mobility'] as const;
+    for (const w of catalog.weapons) {
+      expect(w.capabilities.baseChaos).toBeGreaterThanOrEqual(0);
+      expect(w.capabilities.baseChaos).toBeLessThanOrEqual(10);
+      for (const ax of axes) {
+        expect(w.capabilities.baseRadar[ax]).toBeGreaterThanOrEqual(0);
+        expect(w.capabilities.baseRadar[ax]).toBeLessThanOrEqual(10);
+      }
+    }
+    for (const s of catalog.stratagems) {
+      expect(s.capabilities.baseChaos).toBeGreaterThanOrEqual(0);
+      expect(s.capabilities.baseChaos).toBeLessThanOrEqual(10);
+      for (const ax of axes) {
+        expect(s.capabilities.baseRadar[ax]).toBeGreaterThanOrEqual(0);
+        expect(s.capabilities.baseRadar[ax]).toBeLessThanOrEqual(10);
+      }
+    }
+
+    expect(weaponById.get('gp-20-ultimatum')?.capabilities.maxDemolition).toBe(40);
+    expect(weaponById.get('gp-20-ultimatum')?.capabilities.ap5ExplosiveDamage).toBeGreaterThanOrEqual(1500);
+    expect(stratagemById.get('b-100-portable-hellbomb')?.capabilities.maxDemolition).toBe(60);
+    expect(stratagemById.get('b-100-portable-hellbomb')?.capabilities.bypassesJammer).toBe(true);
+    expect(stratagemById.get('eagle-500kg-bomb')?.capabilities.maxDemolition).toBe(50);
+    expect(stratagemById.get('eagle-500kg-bomb')?.capabilities.ap5ExplosiveDamage).toBeGreaterThanOrEqual(1000);
+    expect(stratagemById.get('eagle-500kg-bomb')?.capabilities.bypassesJammer).toBe(false);
+    expect(stratagemById.get('gr-8-recoilless-rifle')?.capabilities.ap5ExplosiveDamage).toBe(0);
+    expect(stratagemById.get('gr-8-recoilless-rifle')?.capabilities.hasAp5Direct).toBe(true);
+    expect(weaponById.get('g-23-stun')?.capabilities.elements).not.toContain('arc');
+    expect(weaponById.get('cqc-19-stun-lance')?.capabilities.elements).not.toContain('arc');
+
+    for (const wid of Object.keys(ratingsOverride.weapons)) {
+      expect(weaponById.has(wid), `Unknown override weapon: ${wid}`).toBe(true);
+    }
+    for (const sid of Object.keys(ratingsOverride.stratagems)) {
+      expect(stratagemById.has(sid), `Unknown override stratagem: ${sid}`).toBe(true);
     }
   });
 });

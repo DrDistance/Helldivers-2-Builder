@@ -29,7 +29,12 @@ import type {
   SlotKey,
   WarbondProfile,
 } from '../types/loadout';
-import { getArmoryCategory, createAllUnlockedProfile, type CauldronPersistState } from '../utils/storage';
+import {
+  getArmoryCategory,
+  createAllUnlockedProfile,
+  type AnalyzerConfig,
+  type CauldronPersistState,
+} from '../utils/storage';
 import {
   decodePoisonPack,
   encodePoisonPack,
@@ -55,6 +60,7 @@ interface PoisonDraftViewProps {
   onGoToBuilder: () => void;
   onSaveLoadoutToArmory: (loadout: Loadout, targetCategory: ArmoryCategory) => void;
   onToast: (msg: string) => void;
+  analyzerConfig?: AnalyzerConfig;
 }
 
 export function PoisonDraftView({
@@ -70,6 +76,7 @@ export function PoisonDraftView({
   onGoToBuilder,
   onSaveLoadoutToArmory,
   onToast,
+  analyzerConfig,
 }: PoisonDraftViewProps) {
   const t = UI_TEXT[lang];
   const [subTab, setSubTab] = useState<'pack' | 'cauldron'>('cauldron');
@@ -942,7 +949,12 @@ export function PoisonDraftView({
                               handleReplaceUnownedSlot(a.playerId, slot)
                             }
                           />
-                          <LoadoutAnalyzerPanel loadout={a.loadout} lang={lang} compact />
+                          <LoadoutAnalyzerPanel
+                            loadout={a.loadout}
+                            lang={lang}
+                            compact
+                            config={analyzerConfig}
+                          />
                         </div>
                       )}
 

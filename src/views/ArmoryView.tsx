@@ -25,7 +25,7 @@ import {
   formatChatFriendlyCode,
 } from '../utils/codec';
 import { exportLoadoutCardPng } from '../utils/exportCard';
-import { getArmoryCategory } from '../utils/storage';
+import { getArmoryCategory, type AnalyzerConfig } from '../utils/storage';
 import { LoadoutCardCompact } from '../components/LoadoutCardCompact';
 
 interface ArmoryViewProps {
@@ -45,6 +45,7 @@ interface ArmoryViewProps {
   onLoadBlindBoxPresets: () => void;
   onGoToBuilder: () => void;
   onToast: (msg: string) => void;
+  analyzerConfig?: AnalyzerConfig;
 }
 
 export function ArmoryView({
@@ -64,6 +65,7 @@ export function ArmoryView({
   onLoadBlindBoxPresets,
   onGoToBuilder,
   onToast,
+  analyzerConfig,
 }: ArmoryViewProps) {
   const t = UI_TEXT[lang];
   const [subTab, setSubTab] = useState<ArmoryCategory>('personal');
@@ -404,8 +406,9 @@ export function ArmoryView({
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
           {filtered.map((item) => {
             const isSelected = selectedBlindboxIds.has(item.id);
+            const itemAnalysis = analyzeLoadout(item, analyzerConfig);
             const toxicity =
-              subTab === 'blindbox' ? analyzeLoadout(item).toxicityScore : null;
+              subTab === 'blindbox' ? itemAnalysis.toxicityScore : null;
 
             return (
               <div
@@ -438,6 +441,9 @@ export function ArmoryView({
                         </h3>
                         <span className="px-2 py-0.5 rounded bg-[#0B0E11] border border-[#2A3442] text-[11px] text-gray-300">
                           {t.fronts[item.front]}
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded bg-[#0B0E11] border border-[#2A3442] text-[11px] font-tactical font-bold text-[#FFE800]">
+                          {t.analyzer.tierLabels[itemAnalysis.tier]}
                         </span>
                         {toxicity !== null && (
                           <span className="px-2 py-0.5 rounded bg-[#FF5533]/20 border border-[#FF5533]/60 text-[11px] font-mono-tech text-amber-200">

@@ -9,18 +9,22 @@ import {
   weaponById,
 } from '../data/catalog';
 import type { Loadout, SlotKey, WarbondProfile } from '../types/loadout';
-import { createAllUnlockedProfile, isItemUnlocked } from './storage';
+import { analyzeLoadout } from './analyzer';
+import { createAllUnlockedProfile, isItemUnlocked, type AnalyzerConfig } from './storage';
+
+export type RandomizePreset = 'tactical' | 'classic' | 'poison';
 
 function pickRandom<T>(arr: T[]): T | null {
   if (arr.length === 0) return null;
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-export function randomizeLoadout(
+function rollClassicCandidate(
   current: Loadout,
   lockedSlots: Set<SlotKey>,
-  profile: WarbondProfile = createAllUnlockedProfile(),
-  respectGameRules = true
+  profile: WarbondProfile,
+  respectGameRules: boolean,
+  balanceArmorByPassive: boolean
 ): Loadout {
   const filterOwned = <T extends { source?: { type?: string; warbondId?: string | null } }>(
     list: T[]
@@ -41,9 +45,20 @@ export function randomizeLoadout(
     ? current.throwableId
     : pickRandom(filterOwned(throwableWeapons))?.id ?? current.throwableId;
 
-  const armorId = lockedSlots.has('armor')
-    ? current.armorId
-    : pickRandom(filterOwned(catalog.armors))?.id ?? current.armorId;
+  let armorId = current.armorId;
+  if (!lockedSlots.has('armor')) {
+    const ownedArmors = filterOwned(catalog.armors);
+    if (balanceArmorByPassive) {
+      const passiveIds = Array.from(new Set(ownedArmors.map((a) => a.passiveId)));
+      const chosenPassive = pickRandom(passiveIds);
+      const matching = chosenPassive
+        ? ownedArmors.filter((a) => a.passiveId === chosenPassive)
+        : ownedArmors;
+      armorId = pickRandom(matching)?.id ?? current.armorId;
+    } else {
+      armorId = pickRandom(ownedArmors)?.id ?? current.armorId;
+    }
+  }
 
   const boosterId = lockedSlots.has('booster')
     ? current.boosterId
@@ -81,6 +96,76 @@ export function randomizeLoadout(
     stratagemIds,
     updatedAt: Date.now(),
   };
+}
+
+export function randomizeLoadout(
+  current: Loadout,
+  lockedSlots: Set<SlotKey>,
+  profile: WarbondProfile = createAllUnlockedProfile(),
+  respectGameRules = true,
+  preset: RandomizePreset = 'tactical',
+  analyzerConfig?: AnalyzerConfig
+): Loadout {
+  if (preset === 'classic') {
+    return rollClassicCandidate(current, lockedSlots, profile, respectGameRules, false);
+  }
+
+  if (preset === 'tactical') {
+    let bestCandidate = rollClassicCandidate(current, lockedSlots, profile, respectGameRules, true);
+    let bestScore = -1;
+
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const candidate =
+        attempt === 0
+          ? bestCandidate
+          : rollClassicCandidate(current, lockedSlots, profile, respectGameRules, true);
+      const strats = candidate.stratagemIds
+        .map((id) => (id ? stratagemById.get(id) : undefined))
+        .filter((s): s is NonNullable<typeof s> => Boolean(s));
+      const supportCount = strats.filter((s) => s.kind === 'support_weapon').length;
+      const backpackCount = strats.filter((s) => s.capabilities.usesBackpack).length;
+      const hasOffensive = strats.some((s) => s.permitType === 'offensive');
+      const analysis = analyzeLoadout(candidate, analyzerConfig);
+
+      let score = 0;
+      if (supportCount <= 1) score += 2;
+      if (supportCount === 1) score += 1;
+      if (backpackCount <= 1) score += 2;
+      if (hasOffensive) score += 1;
+      if (analysis.capabilities.hasAntiTank) score += 2;
+      if (analysis.capabilities.hasDemolition) score += 2;
+      if (analysis.radar.crowdClear >= 5.5) score += 1;
+      if (analysis.tier === 'shen' || analysis.tier === 'hang') score += 2;
+      if (analysis.tier === 'luan') score -= 2;
+
+      if (score >= 13) return candidate;
+      if (score > bestScore) {
+        bestScore = score;
+        bestCandidate = candidate;
+      }
+    }
+    return bestCandidate;
+  }
+
+  // 'poison' preset: pick randomly among top 3 highest-toxicity/chaos candidates
+  const scored: Array<{ candidate: Loadout; score: number }> = [];
+  for (let attempt = 0; attempt < 25; attempt++) {
+    const candidate = rollClassicCandidate(current, lockedSlots, profile, respectGameRules, false);
+    const strats = candidate.stratagemIds
+      .map((id) => (id ? stratagemById.get(id) : undefined))
+      .filter((s): s is NonNullable<typeof s> => Boolean(s));
+    const supportCount = strats.filter((s) => s.kind === 'support_weapon').length;
+    const backpackCount = strats.filter((s) => s.capabilities.usesBackpack).length;
+    const analysis = analyzeLoadout(candidate, analyzerConfig);
+    const score =
+      Math.max(analysis.toxicityScore, analysis.chaosScore * 0.9) +
+      (supportCount > 1 ? 15 : 0) +
+      (backpackCount > 1 ? 10 : 0);
+    scored.push({ candidate, score });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  const top = scored.slice(0, 3);
+  return pickRandom(top)?.candidate ?? scored[0].candidate;
 }
 
 export function rollSingleReplacementSlot(
