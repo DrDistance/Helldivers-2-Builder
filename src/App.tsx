@@ -143,11 +143,25 @@ export function App() {
     };
   }, [applyShareCode]);
 
-  /* ---- draft persistence (debounced) ---- */
+  /* ---- draft persistence (debounced, flushed on page hide) ---- */
+  const latestDraft = useRef(currentLoadout);
+  latestDraft.current = currentLoadout;
   useEffect(() => {
     const timer = setTimeout(() => saveDraftLoadout(currentLoadout), 300);
     return () => clearTimeout(timer);
   }, [currentLoadout]);
+  useEffect(() => {
+    const flush = () => saveDraftLoadout(latestDraft.current);
+    const onVisibility = () => document.visibilityState === 'hidden' && flush();
+    window.addEventListener('pagehide', flush);
+    window.addEventListener('beforeunload', flush);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      window.removeEventListener('beforeunload', flush);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
 
   /* ---- document language & title ---- */
   useEffect(() => {

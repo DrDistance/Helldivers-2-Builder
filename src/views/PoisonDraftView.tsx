@@ -150,10 +150,17 @@ export function PoisonDraftView({
 
   const addPacksToCauldron = (newPacks: PoisonPack[]) => {
     const existingPlayers = [...cauldron.players];
+    // Untouched default seats ("玩家 2" / "Player 2") are reused by incoming authors before adding new seats.
+    const isPlaceholder = (p: DraftPlayer) => !p.warbondProfile && /^(玩家|Player)\s*\d+$/i.test(p.name.trim());
     for (const pack of newPacks) {
       const idx = existingPlayers.findIndex((p) => p.name.trim().toLowerCase() === pack.author.trim().toLowerCase());
       if (idx >= 0) {
         if (pack.warbondProfile) existingPlayers[idx] = { ...existingPlayers[idx], warbondProfile: pack.warbondProfile };
+        continue;
+      }
+      const seat = existingPlayers.findIndex(isPlaceholder);
+      if (seat >= 0) {
+        existingPlayers[seat] = { ...existingPlayers[seat], name: pack.author, warbondProfile: pack.warbondProfile };
       } else if (existingPlayers.length < 4) {
         existingPlayers.push({ id: newId('pl'), name: pack.author, warbondProfile: pack.warbondProfile });
       }
@@ -291,13 +298,13 @@ export function PoisonDraftView({
   return (
     <div className="space-y-4">
       {/* Sub-navigation */}
-      <div className="flex flex-wrap items-center gap-2" role="tablist">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2" role="tablist">
         <button
           type="button"
           role="tab"
           aria-selected={subTab === 'cauldron'}
           onClick={() => setSubTab('cauldron')}
-          className={`inline-flex items-center gap-2 h-10 px-4 rounded font-tactical font-semibold text-sm cursor-pointer border transition-colors ${
+          className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 px-2 sm:px-4 min-w-0 rounded font-tactical font-semibold text-xs sm:text-sm cursor-pointer border transition-colors ${
             subTab === 'cauldron'
               ? 'bg-hd-hazard border-hd-hazard text-white'
               : 'bg-hd-surface border-hd-border text-gray-300 hover:text-white hover:border-gray-500'
@@ -316,7 +323,7 @@ export function PoisonDraftView({
           role="tab"
           aria-selected={subTab === 'pack'}
           onClick={() => setSubTab('pack')}
-          className={`inline-flex items-center gap-2 h-10 px-4 rounded font-tactical font-semibold text-sm cursor-pointer border transition-colors ${
+          className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 px-2 sm:px-4 min-w-0 rounded font-tactical font-semibold text-xs sm:text-sm cursor-pointer border transition-colors ${
             subTab === 'pack'
               ? 'bg-hd-yellow border-hd-yellow text-hd-bg'
               : 'bg-hd-surface border-hd-border text-gray-300 hover:text-white hover:border-gray-500'
@@ -498,11 +505,11 @@ export function PoisonDraftView({
       {subTab === 'cauldron' && (
         <div className="space-y-4">
           {/* Stepper */}
-          <ol className="grid grid-cols-3 gap-2">
+          <ol className="grid grid-cols-3 gap-1.5 sm:gap-2">
             {steps.map((s, i) => (
               <li
                 key={s.label}
-                className={`flex items-center gap-2 rounded-lg border px-2.5 sm:px-3 py-2 text-xs sm:text-sm ${
+                className={`flex items-center gap-1.5 sm:gap-2 rounded-lg border px-2 sm:px-3 py-2 text-xs sm:text-sm ${
                   s.done ? 'border-hd-green/50 bg-hd-green/10 text-hd-green' : 'border-hd-border bg-hd-surface text-gray-300'
                 }`}
               >
@@ -513,7 +520,7 @@ export function PoisonDraftView({
                 >
                   {s.done ? <Check className="w-3.5 h-3.5" /> : i + 1}
                 </span>
-                <span className="font-medium leading-tight">{s.label}</span>
+                <span className="font-medium leading-tight whitespace-nowrap truncate">{s.label}</span>
               </li>
             ))}
           </ol>

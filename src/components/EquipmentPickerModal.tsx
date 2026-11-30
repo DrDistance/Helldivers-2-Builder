@@ -42,7 +42,7 @@ function averageRadar(byFront: Record<CombatFront, RadarScores>): RadarScores {
 
 function EquippedBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-0.5 px-1.5 py-px rounded bg-hd-yellow text-hd-bg text-[11px] font-bold shrink-0">
+    <span className="absolute -top-2 right-2 z-10 inline-flex items-center gap-0.5 px-1.5 py-px rounded bg-hd-yellow text-hd-bg text-[11px] font-bold shadow">
       <Check className="w-3 h-3" />
       {children}
     </span>
@@ -440,7 +440,7 @@ export function EquipmentPickerModal({
 
         {/* Grid Results + Optional Single-Item 6D Radar Sidebar */}
         <div className="flex-1 min-h-0 flex flex-row overflow-hidden">
-          <div className="flex-1 overflow-y-auto p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 content-start">
+          <div className="flex-1 overflow-y-auto p-3 pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 gap-y-3.5 content-start">
             {target.type !== 'stratagem' &&
               target.type !== 'armor' &&
               target.type !== 'booster' &&

@@ -282,10 +282,13 @@ export function BuilderView({
             className="flex-1 min-w-0 h-10 px-3 rounded bg-hd-bg border border-hd-border focus:border-hd-yellow outline-none text-sm sm:text-base font-tactical font-semibold text-white placeholder:font-sans placeholder:font-normal placeholder:text-gray-500"
           />
           <span
-            className={`hidden sm:inline-flex items-center gap-1.5 h-7 px-2 rounded border text-xs whitespace-nowrap ${statusPill.cls}`}
+            role="status"
+            title={statusPill.text}
+            aria-label={statusPill.text}
+            className={`inline-flex items-center gap-1.5 h-7 px-2 rounded border text-xs whitespace-nowrap ${statusPill.cls}`}
           >
             <span className={`w-1.5 h-1.5 rounded-full ${statusPill.dot}`} />
-            {statusPill.text}
+            <span className="hidden sm:inline">{statusPill.text}</span>
           </span>
           <Menu
             label={t.common.more}

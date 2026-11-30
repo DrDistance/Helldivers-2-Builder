@@ -1,6 +1,7 @@
 import {
   armorById,
   boosterById,
+  getItemName,
   passiveById,
   stratagemById,
   weaponById,
@@ -626,7 +627,7 @@ export function analyzeLoadout(
       chaosRaw += pts;
       chaosBreakdown.push({
         key: `chaos_${w.id}`,
-        labelZh: `${w.name} 友伤/自伤风险`,
+        labelZh: `${getItemName('weapons', w, 'zh')} 友伤/自伤风险`,
         labelEn: `${w.name} self/FF risk`,
         delta: pts,
       });
@@ -638,7 +639,7 @@ export function analyzeLoadout(
       chaosRaw += pts;
       chaosBreakdown.push({
         key: `chaos_${s.id}`,
-        labelZh: `${s.name} 混乱/友伤`,
+        labelZh: `${getItemName('stratagems', s, 'zh')} 混乱/友伤`,
         labelEn: `${s.name} chaos/TK`,
         delta: pts,
       });

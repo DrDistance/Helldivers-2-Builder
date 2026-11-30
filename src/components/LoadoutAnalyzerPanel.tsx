@@ -226,7 +226,7 @@ export function LoadoutAnalyzerPanel({
 
       {/* Single-item inspector chips */}
       {!compact && inspectableChips.length > 0 && (
-        <div className="flex gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1">
+        <div className="flex gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 sm:flex-wrap sm:overflow-visible">
           <Chip selected={!inspectedChip} onClick={() => setActiveSlot('whole')} className="shrink-0">
             {t.analyzer.viewWholeLoadout}
           </Chip>
@@ -237,8 +237,9 @@ export function LoadoutAnalyzerPanel({
                 key={c.slot}
                 tone="multi"
                 selected={active}
+                title={getItemName(c.isStrat ? 'stratagems' : 'weapons', c.item, lang)}
                 onClick={() => setActiveSlot(active ? 'whole' : c.slot)}
-                className="shrink-0 max-w-44"
+                className="shrink-0 max-w-40"
               >
                 <span className="truncate">
                   {c.label}: {getItemName(c.isStrat ? 'stratagems' : 'weapons', c.item, lang)}
@@ -262,7 +263,7 @@ export function LoadoutAnalyzerPanel({
               compact={compact}
             />
             {!compact && reference && (
-              <span className="text-[11px] text-gray-400 -mt-1">{t.analyzer.referenceLegend}</span>
+              <span className="text-[11px] text-gray-400 mt-1.5">{t.analyzer.referenceLegend}</span>
             )}
           </div>
         )}
