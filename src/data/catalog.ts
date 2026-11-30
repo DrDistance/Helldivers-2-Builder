@@ -16,6 +16,12 @@ export type RadarAxisKey =
 export type RadarScores = Record<RadarAxisKey, number>;
 export type FrontRadarMap = Record<CombatFront, RadarScores>;
 
+export interface CrowdClearSplit {
+  chaffClear: number;
+  mediumKill: number;
+}
+export type FrontCrowdSplitMap = Record<CombatFront, CrowdClearSplit>;
+
 export interface SimBenchmark {
   enemyZh: string;
   enemyEn: string;
@@ -93,6 +99,7 @@ export interface WeaponCapabilities {
   elements: string[];
   baseRadarByFront: FrontRadarMap;
   radarByFront: FrontRadarMap;
+  crowdSplitByFront: FrontCrowdSplitMap;
   simBenchmarksByFront: FrontSimMap;
   baseChaos: number;
   chaos: number;
@@ -130,6 +137,7 @@ export interface StratagemCapabilities {
   elements: string[];
   baseRadarByFront: FrontRadarMap;
   radarByFront: FrontRadarMap;
+  crowdSplitByFront: FrontCrowdSplitMap;
   simBenchmarksByFront: FrontSimMap;
   baseChaos: number;
   chaos: number;
@@ -185,10 +193,10 @@ interface ZhEntry {
 type ZhMap = Record<string, Record<string, ZhEntry>>;
 
 type RatingOverrideEntry = {
-  all?: Partial<RadarScores>;
-  terminids?: Partial<RadarScores>;
-  automatons?: Partial<RadarScores>;
-  illuminate?: Partial<RadarScores>;
+  all?: Partial<RadarScores & CrowdClearSplit>;
+  terminids?: Partial<RadarScores & CrowdClearSplit>;
+  automatons?: Partial<RadarScores & CrowdClearSplit>;
+  illuminate?: Partial<RadarScores & CrowdClearSplit>;
   chaos?: number;
 };
 const overrides = rawOverrides as {
@@ -209,13 +217,35 @@ function mergeRadar(base: RadarScores, ovAll?: Partial<RadarScores>, ovFront?: P
   };
 }
 
+function clamp10(v: number): number {
+  return Math.round(Math.max(0, Math.min(10, v)) * 10) / 10;
+}
+
+function deriveCrowdSplit(
+  radar: RadarScores,
+  maxPenetration: string,
+  ovAll?: Partial<RadarScores & CrowdClearSplit>,
+  ovFront?: Partial<RadarScores & CrowdClearSplit>
+): CrowdClearSplit {
+  const cc = radar.crowdClear;
+  const isLight = maxPenetration === 'unarmored' || maxPenetration === 'very_light' || maxPenetration === 'light';
+  const defaultChaff = isLight ? clamp10(cc * 1.06) : clamp10(cc * 0.96);
+  const defaultMedium = isLight ? clamp10(cc * 0.84) : clamp10(Math.max(cc * 1.04, radar.antiTank * 0.85));
+  return {
+    chaffClear: ovFront?.chaffClear ?? ovAll?.chaffClear ?? defaultChaff,
+    mediumKill: ovFront?.mediumKill ?? ovAll?.mediumKill ?? defaultMedium,
+  };
+}
+
 function resolveRatings<
   T extends {
     id: string;
     capabilities: {
+      maxPenetration: string;
       baseRadarByFront: FrontRadarMap;
       baseChaos: number;
       radarByFront?: FrontRadarMap;
+      crowdSplitByFront?: FrontCrowdSplitMap;
       chaos?: number;
     };
   }
@@ -224,8 +254,11 @@ function resolveRatings<
     const ov = overrideMap?.[item.id];
     const base = item.capabilities.baseRadarByFront;
     const radarByFront = {} as FrontRadarMap;
+    const crowdSplitByFront = {} as FrontCrowdSplitMap;
     for (const f of COMBAT_FRONTS) {
-      radarByFront[f] = mergeRadar(base[f], ov?.all, ov?.[f]);
+      const merged = mergeRadar(base[f], ov?.all, ov?.[f]);
+      radarByFront[f] = merged;
+      crowdSplitByFront[f] = deriveCrowdSplit(merged, item.capabilities.maxPenetration, ov?.all, ov?.[f]);
     }
     const chaos = ov?.chaos ?? item.capabilities.baseChaos;
     return {
@@ -233,6 +266,7 @@ function resolveRatings<
       capabilities: {
         ...item.capabilities,
         radarByFront,
+        crowdSplitByFront,
         chaos,
       },
     };

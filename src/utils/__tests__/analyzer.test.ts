@@ -397,4 +397,78 @@ describe('analyzer', () => {
     }
     expect(prisonHits).toBeLessThan(5);
   });
+
+  it('rewards DBS-2 Double Freedom when paired with chaff cover + reload armor, and exposes chaff bottleneck when unpaired', () => {
+    const base = createStarterPresets()[0];
+    const paired: Loadout = {
+      ...base,
+      front: 'terminids',
+      primaryId: 'dbs-2-double-freedom',
+      secondaryId: 'p-19-redeemer',
+      armorId: 'sr-24-street-scout',
+      stratagemIds: [
+        'las-99-quasar-cannon',
+        'ax-las-5-rover',
+        'eagle-500kg-bomb',
+        'a-g-16-gatling-sentry',
+      ],
+    };
+    const unpaired: Loadout = {
+      ...base,
+      front: 'terminids',
+      primaryId: 'dbs-2-double-freedom',
+      secondaryId: 'gp-31-grenade-pistol',
+      throwableId: 'g-123-thermite',
+      stratagemIds: [
+        'gr-8-recoilless-rifle',
+        'orbital-precision-strike',
+        'orbital-railcannon-strike',
+        'eat-17-expendable-anti-tank',
+      ],
+    };
+    const pairedRes = analyzeLoadout(paired);
+    const unpairedRes = analyzeLoadout(unpaired);
+    expect(pairedRes.synergies).toContain('reload_speed_synergy');
+    expect(pairedRes.radar!.crowdClear).toBeGreaterThanOrEqual(7.5);
+    expect(pairedRes.combatBreakdown.some((b) => b.key === 'weak_primary')).toBe(false);
+    expect(['shen', 'hang']).toContain(pairedRes.tier);
+
+    expect(unpairedRes.crowdSplit!.chaffClear).toBeLessThan(5.0);
+    expect(unpairedRes.combatBreakdown.some((b) => b.key === 'unpaired_specialist_primary')).toBe(true);
+    expect(pairedRes.combatScore!).toBeGreaterThan(unpairedRes.combatScore! + 15);
+  });
+
+  it('reflects laser 0.01s burn on Bugs, WASP Illuminate advantage, shield defense/control separation, and double-smoke shen cap', () => {
+    const scythe = weaponById.get('las-5-scythe')!;
+    const dagger = weaponById.get('las-7-dagger')!;
+    const laserCannon = stratagemById.get('las-98-laser-cannon')!;
+    expect(scythe.capabilities.radarByFront.terminids.crowdClear).toBeGreaterThan(scythe.capabilities.radarByFront.automatons.crowdClear + 2.0);
+    expect(dagger.capabilities.radarByFront.terminids.crowdClear).toBeGreaterThan(dagger.capabilities.radarByFront.automatons.crowdClear + 2.0);
+    expect(laserCannon.capabilities.radarByFront.terminids.crowdClear).toBeGreaterThan(laserCannon.capabilities.radarByFront.automatons.crowdClear + 1.5);
+
+    const wasp = stratagemById.get('sta-x3-wasp-launcher')!;
+    expect(wasp.capabilities.radarByFront.illuminate.crowdClear).toBeGreaterThan(wasp.capabilities.radarByFront.automatons.crowdClear + 2.5);
+
+    const shield = stratagemById.get('sh-32-shield-generator-pack')!;
+    expect(shield.capabilities.radarByFront.automatons.selfDefense).toBeGreaterThanOrEqual(8.5);
+    expect(shield.capabilities.radarByFront.automatons.control).toBeLessThanOrEqual(1.5);
+
+    const deEsc = stratagemById.get('gl-52-de-escalator')!;
+    const blitzer = weaponById.get('arc-12-blitzer')!;
+    expect(deEsc.capabilities.radarByFront.terminids.selfDefense).toBeGreaterThanOrEqual(4.8);
+    expect(blitzer.capabilities.crowdSplitByFront.terminids.mediumKill).toBeLessThanOrEqual(4.5);
+
+    const illumPreset = createStarterPresets()[2];
+    expect(['shen', 'hang']).toContain(analyzeLoadout(illumPreset).tier);
+
+    const botBase = createStarterPresets()[1];
+    const doubleSmoke = analyzeLoadout({
+      ...botBase,
+      primaryId: 'plas-101-purifier',
+      secondaryId: 'p-113-verdict',
+      throwableId: 'g-3-smoke',
+      stratagemIds: ['gr-8-recoilless-rifle', 'eagle-500kg-bomb', 'eagle-smoke-strike', 'a-mls-4x-rocket-sentry'],
+    });
+    expect(doubleSmoke.tier).toBe('hang');
+  });
 });

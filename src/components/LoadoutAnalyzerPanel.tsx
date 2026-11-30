@@ -58,6 +58,7 @@ const SYNERGY_LABELS: Record<Lang, Record<SynergyCode, string>> = {
     supply_pack_sustain: '补给背包 + 高耗弹武器续航联动',
     jammer_bypass: '便携地狱火：唯一可绕过干扰塔终端直接爆破',
     illuminate_explosive_adv: '光能飞碟 +150% 爆炸伤害吃满',
+    reload_speed_synergy: '装填加速护甲 + 频繁装填主武器联动',
   },
   en: {
     fire_resistant: 'Inflammable + Fire Synergy',
@@ -71,6 +72,7 @@ const SYNERGY_LABELS: Record<Lang, Record<SynergyCode, string>> = {
     supply_pack_sustain: 'Supply Pack + Ammo-Hungry Kit',
     jammer_bypass: 'Portable Hellbomb: Bypasses Jammer Terminal',
     illuminate_explosive_adv: 'Illuminate +150% Explosive Ship Advantage',
+    reload_speed_synergy: 'Reload-Speed Armor + Frequent-Reload Primary',
   },
 };
 

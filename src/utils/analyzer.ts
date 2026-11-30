@@ -5,6 +5,7 @@ import {
   stratagemById,
   weaponById,
   type CombatFront,
+  type CrowdClearSplit,
   type RadarAxisKey,
   type RadarScores,
 } from '../data/catalog';
@@ -40,7 +41,8 @@ export type SynergyCode =
   | 'fire_double_edge'
   | 'supply_pack_sustain'
   | 'jammer_bypass'
-  | 'illuminate_explosive_adv';
+  | 'illuminate_explosive_adv'
+  | 'reload_speed_synergy';
 
 export type LoadoutTier = 'shen' | 'hang' | 'zhong' | 'yong' | 'lao' | 'luan';
 
@@ -116,6 +118,7 @@ export interface LoadoutAnalysis {
   tier: LoadoutTier | null;
   combatTier: Exclude<LoadoutTier, 'luan'> | null;
   radar: RadarScores | null;
+  crowdSplit: CrowdClearSplit | null;
   referenceRadar: RadarScores | null;
   demolitionReport: DemolitionReport;
   combatBreakdown: ScoreBreakdownItem[];
@@ -333,25 +336,49 @@ export function analyzeLoadout(
     stratFactors.push(factor);
   }
 
-  // 1. Crowd Clear: personal always-available chassis + full depth
-  const chassisCCVals: number[] = [];
-  if (primary) chassisCCVals.push(primary.capabilities.radarByFront[evalFront].crowdClear);
-  if (secondary) chassisCCVals.push(secondary.capabilities.radarByFront[evalFront].crowdClear * 0.80);
-  strats.forEach((s, idx) => {
-    const isPermSupport = s.kind === 'support_weapon' && !s.traitIds.includes('expendable');
-    if (isPermSupport || GUARD_DOG_IDS.has(s.id)) {
-      chassisCCVals.push(s.capabilities.radarByFront[evalFront].crowdClear * stratFactors[idx]);
-    }
-  });
-  chassisCCVals.sort((a, b) => b - a);
-  const chassisCC = clamp((chassisCCVals[0] ?? 0) + (chassisCCVals[1] ?? 0) * 0.10, 0, 10);
+  // 1. Crowd Clear: complementary Chaff Clear + Medium Kill aggregation
+  const computeSubCrowd = (pick: (s: CrowdClearSplit) => number): number => {
+    const chassisVals: number[] = [];
+    if (primary) chassisVals.push(pick(primary.capabilities.crowdSplitByFront[evalFront]));
+    if (secondary) chassisVals.push(pick(secondary.capabilities.crowdSplitByFront[evalFront]) * 0.85);
+    strats.forEach((s, idx) => {
+      const isPermSupport = s.kind === 'support_weapon' && !s.traitIds.includes('expendable');
+      if (isPermSupport || GUARD_DOG_IDS.has(s.id)) {
+        chassisVals.push(pick(s.capabilities.crowdSplitByFront[evalFront]) * stratFactors[idx]);
+      }
+    });
+    chassisVals.sort((a, b) => b - a);
+    const chassis = clamp((chassisVals[0] ?? 0) + (chassisVals[1] ?? 0) * 0.14, 0, 10);
 
-  const allCC = [
-    ...weapons.map((w) => w.capabilities.radarByFront[evalFront].crowdClear),
-    ...strats.map((s, idx) => s.capabilities.radarByFront[evalFront].crowdClear * stratFactors[idx]),
-  ];
-  const depthCC = aggregateWeighted(allCC, [0.56, 0.30, 0.14]);
-  const crowdClearScore = round1(Math.min(depthCC, chassisCC + 2.4) * 0.48 + chassisCC * 0.52);
+    const allVals = [
+      ...weapons.map((w) => pick(w.capabilities.crowdSplitByFront[evalFront])),
+      ...strats.map((s, idx) => pick(s.capabilities.crowdSplitByFront[evalFront]) * stratFactors[idx]),
+    ];
+    const depth = aggregateWeighted(allVals, [0.56, 0.30, 0.14]);
+    return Math.min(depth, chassis + 2.4) * 0.48 + chassis * 0.52;
+  };
+
+  const chaffScore = computeSubCrowd((s) => s.chaffClear);
+  const mediumScore = computeSubCrowd((s) => s.mediumKill);
+  const crowdSplit: CrowdClearSplit = {
+    chaffClear: round1(chaffScore),
+    mediumKill: round1(mediumScore),
+  };
+  const crowdClearScore = round1(
+    weightedPowerMean(
+      evalFront === 'automatons'
+        ? [
+            [chaffScore, 0.36],
+            [mediumScore, 0.64],
+          ]
+        : [
+            [chaffScore, 0.54],
+            [mediumScore, 0.46],
+          ],
+      -1.5,
+      0.5
+    )
+  );
 
   // 2. Anti-Tank: dedicated AT backbone vs cooldown/backup redundancy
   const allAT = [
@@ -443,12 +470,25 @@ export function analyzeLoadout(
   if (lowSusStrats >= 2) sustainScore -= (lowSusStrats - 1) * 0.75;
   if (backpackCount > 1 || nonExpSupportCount > 1) sustainScore -= 0.7;
 
+  const hasReloadSynergy = Boolean(
+    primary &&
+      (pid === 'siege-ready' || pid === 'reinforced-epaulettes') &&
+      (primary.traitIds.includes('rounds-reload') ||
+        ['dbs-2-double-freedom', 'r-36-eruptor', 'cb-9-exploding-crossbow', 'jar-5-dominator'].includes(
+          primary.id
+        ))
+  );
+  if (hasReloadSynergy) {
+    sustainScore += 0.8;
+  }
+
   // 6. Bottleneck Self-Defense (close-range peel, armor/pack/secondary safety, self-blast & stationary exposure)
   const SELF_BLAST_PRIMARY_IDS = new Set([
     'r-36-eruptor',
     'cb-9-exploding-crossbow',
     'plas-101-purifier',
     'plas-1-scorcher',
+    'gl-15-evictor',
   ]);
   const DEFENSIVE_PACK_IDS = new Set([
     'sh-32-shield-generator-pack',
@@ -491,7 +531,7 @@ export function analyzeLoadout(
 
   if (primary && SELF_BLAST_PRIMARY_IDS.has(primary.id)) {
     if (secondarySd < 4.5 && !hasDefensivePack) {
-      selfDefenseScore -= 2.2;
+      selfDefenseScore -= 1.1;
     }
   }
   const stationaryCount =
@@ -499,6 +539,9 @@ export function analyzeLoadout(
     strats.filter((s) => s.capabilities.isExosuit || s.kind === 'emplacement').length;
   if (stationaryCount > 0 && !hasDefensivePack) {
     selfDefenseScore -= Math.min(1.5, stationaryCount * 0.55);
+  }
+  if (hasReloadSynergy) {
+    selfDefenseScore += 0.6;
   }
 
   const radar: RadarScores = {
@@ -568,6 +611,9 @@ export function analyzeLoadout(
   }
   if (front === 'illuminate' && hasIlluminateExplosiveAdv) {
     synergies.push('illuminate_explosive_adv');
+  }
+  if (hasReloadSynergy) {
+    synergies.push('reload_speed_synergy');
   }
 
   // Separate Chaos Score (0-100)
@@ -653,10 +699,18 @@ export function analyzeLoadout(
 
   // Core-slot weak-gear evaluation
   const prRadar = primary?.capabilities.radarByFront[evalFront];
-  const primaryPower = prRadar
-    ? Math.max(prRadar.crowdClear, prRadar.antiTank, prRadar.demolition) * 0.62 +
-      ((prRadar.crowdClear + prRadar.control + prRadar.sustain + prRadar.selfDefense) / 4) * 0.38
-    : 0;
+  const prSplit = primary?.capabilities.crowdSplitByFront[evalFront];
+  const primaryPower =
+    prRadar && prSplit
+      ? Math.max(
+          prRadar.crowdClear,
+          prSplit.mediumKill * 0.92,
+          prRadar.antiTank,
+          prRadar.demolition
+        ) *
+          0.62 +
+        ((prRadar.crowdClear + prRadar.control + prRadar.sustain + prRadar.selfDefense) / 4) * 0.38
+      : 0;
   const hasDeadPrimary = Boolean(
     primary && (PRISON_WEAPON_IDS.has(primary.id) || primaryPower < 3.2)
   );
@@ -941,13 +995,29 @@ export function analyzeLoadout(
 
   if (hasDeadPrimary) {
     addCombat('dead_primary', '主武器坐牢/废品占位', 'Prison/dead primary slot', -22);
-  } else if (primary && primaryPower < 5.6) {
+  } else if (primary && primaryPower < 5.2) {
     addCombat(
       'weak_primary',
       '主武器强度不足',
       'Weak primary weapon',
-      -Math.round((5.6 - primaryPower) * 5.0)
+      -Math.round((5.2 - primaryPower) * 5.5)
     );
+  }
+  if (primary && prSplit && prSplit.mediumKill >= 7.5 && prSplit.chaffClear < 4.5) {
+    const otherChaffVals = [
+      secondary ? secondary.capabilities.crowdSplitByFront[evalFront].chaffClear : 0,
+      throwable ? throwable.capabilities.crowdSplitByFront[evalFront].chaffClear : 0,
+      ...strats.map((s, idx) => s.capabilities.crowdSplitByFront[evalFront].chaffClear * stratFactors[idx]),
+    ];
+    const otherChaffMax = Math.max(0, ...otherChaffVals);
+    if (otherChaffMax < 6.0) {
+      addCombat(
+        'unpaired_specialist_primary',
+        '特化主手缺清轻杂搭档',
+        'Specialist primary lacks chaff partner',
+        -6
+      );
+    }
   }
   if (memeStratCount > 0) {
     addCombat('meme_strat', `废品/牢九门战备 (${memeStratCount} 个)`, `Dead-slot stratagem (${memeStratCount})`, -memeStratCount * 14);
@@ -1025,6 +1095,8 @@ export function analyzeLoadout(
   const atShenGate = evalFront === 'illuminate' ? 7.0 : 7.8;
   const atHangGate = evalFront === 'illuminate' ? 6.0 : 6.8;
   const atZhongGate = evalFront === 'illuminate' ? 5.2 : 5.8;
+  const nonLethalSlotCount =
+    nonLethalStratCount + (throwable && SMOKE_IDS.has(throwable.id) ? 1 : 0);
 
   let combatTier: Exclude<LoadoutTier, 'luan'> = 'lao';
   if (!hasAntiTank && !hasDemolition) {
@@ -1036,6 +1108,7 @@ export function analyzeLoadout(
     hasDemolition &&
     !hasHardSlotConflict &&
     nonExpSupportCount <= 1 &&
+    nonLethalSlotCount <= 1 &&
     !hasDeadPrimary &&
     !hasWeakPrimary &&
     !hasDeadSecondary &&
@@ -1121,6 +1194,7 @@ export function analyzeLoadout(
     tier,
     combatTier: frontSelected ? combatTier : null,
     radar: frontSelected ? radar : null,
+    crowdSplit: frontSelected ? crowdSplit : null,
     referenceRadar: frontSelected ? FRONT_REFERENCE_RADAR[frontSelected] : null,
     demolitionReport,
     combatBreakdown: frontSelected ? combatBreakdown : [],

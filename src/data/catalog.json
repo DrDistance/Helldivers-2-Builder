@@ -17438,8 +17438,8 @@
         "right",
         "left"
       ],
-      "cooldownS": 45,
-      "uses": 1,
+      "cooldownS": 150,
+      "uses": "unlimited",
       "traitIds": [
         "hellpod",
         "explosive",

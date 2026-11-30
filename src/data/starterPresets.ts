@@ -49,12 +49,12 @@ export function createStarterPresets(): Loadout[] {
     },
     {
       id: 'preset-illuminate-arc',
-      name: '光能族防电清潮流',
-      note: '穿防电甲配电弧与机枪，专治光能海与飞碟护盾。',
+      name: '光能族爆破清潮流',
+      note: '驱逐者搭配机枪与漫游车清潮，毒气控场、500kg破盾拆飞碟。',
       front: 'illuminate',
       tags: ['crowd-clear', 'support'],
-      primaryId: 'las-16-sickle',
-      secondaryId: 'gp-31-grenade-pistol',
+      primaryId: 'gl-15-evictor',
+      secondaryId: 'p-19-redeemer',
       throwableId: 'g-4-gas',
       armorId: 'ex-03-prototype-3',
       stratagemIds: [
