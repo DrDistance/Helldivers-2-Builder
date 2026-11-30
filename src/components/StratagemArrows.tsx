@@ -22,7 +22,7 @@ export function StratagemArrows({ code, size = 14 }: StratagemArrowsProps) {
           width={size}
           height={size}
           viewBox="0 0 24 24"
-          className="text-[#FFE800] shrink-0"
+          className="text-hd-yellow shrink-0"
           style={{ transform: `rotate(${ROTATION[dir]}deg)` }}
           aria-label={dir}
         >

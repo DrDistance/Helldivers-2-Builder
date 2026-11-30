@@ -18,7 +18,7 @@ export function ItemIcon({ localIcon, remoteIcon, alt, className = 'w-12 h-12' }
   if (!src) {
     return (
       <div
-        className={`flex items-center justify-center rounded bg-[#1B222C] border border-[#2A3442] text-xs font-mono-tech text-gray-500 ${className}`}
+        className={`flex items-center justify-center rounded bg-hd-surface-2 border border-hd-border text-xs font-mono-tech text-gray-400 ${className}`}
       >
         HD2
       </div>

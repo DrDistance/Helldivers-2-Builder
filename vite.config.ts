@@ -39,4 +39,18 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
   plugins: [react(), tailwindcss(), emitVersionJsonPlugin()],
+  build: {
+    // The game catalog is a single ~850 KB JSON; keep it in its own long-cacheable chunk.
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/src/data/') && id.endsWith('.json')) return 'catalog-data';
+          if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) return 'react-vendor';
+          if (id.includes('node_modules/lucide-react')) return 'icons';
+          return undefined;
+        },
+      },
+    },
+  },
 });

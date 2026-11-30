@@ -1,7 +1,9 @@
-import { BookOpen, Globe, Hammer, Package, Skull } from 'lucide-react';
+import { BookOpen, Globe, Hammer, Package, Skull, type LucideIcon } from 'lucide-react';
 import { UI_TEXT, type Lang } from '../i18n/ui';
 
 export type ActiveTab = 'builder' | 'armory' | 'poison' | 'warbonds';
+
+export const TAB_IDS: ActiveTab[] = ['builder', 'armory', 'poison', 'warbonds'];
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -14,96 +16,99 @@ interface HeaderProps {
   warbondTotalCount: number;
 }
 
-export function Header({
-  activeTab,
-  onSelectTab,
-  lang,
-  onToggleLang,
-  armoryCount,
-  poolCount,
-  warbondUnlockedCount,
-  warbondTotalCount,
-}: HeaderProps) {
-  const t = UI_TEXT[lang];
+interface TabDef {
+  id: ActiveTab;
+  label: string;
+  short: string;
+  icon: LucideIcon;
+  badge?: string | number;
+  hazard?: boolean;
+}
 
-  const tabs: Array<{
-    id: ActiveTab;
-    label: string;
-    icon: typeof Hammer;
-    badge?: string | number;
-    highlight?: boolean;
-  }> = [
-    { id: 'builder', label: t.nav.builder, icon: Hammer },
-    { id: 'armory', label: t.nav.armory, icon: Package, badge: armoryCount },
+function useTabs(props: HeaderProps): TabDef[] {
+  const t = UI_TEXT[props.lang];
+  return [
+    { id: 'builder', label: t.nav.builder, short: t.navShort.builder, icon: Hammer },
+    {
+      id: 'armory',
+      label: t.nav.armory,
+      short: t.navShort.armory,
+      icon: Package,
+      badge: props.armoryCount > 0 ? props.armoryCount : undefined,
+    },
     {
       id: 'poison',
       label: t.nav.poison,
+      short: t.navShort.poison,
       icon: Skull,
-      badge: poolCount > 0 ? poolCount : undefined,
-      highlight: true,
+      badge: props.poolCount > 0 ? props.poolCount : undefined,
+      hazard: true,
     },
     {
       id: 'warbonds',
       label: t.nav.warbonds,
+      short: t.navShort.warbonds,
       icon: BookOpen,
-      badge: `${warbondUnlockedCount}/${warbondTotalCount}`,
+      badge: `${props.warbondUnlockedCount}/${props.warbondTotalCount}`,
     },
   ];
+}
+
+export function Header(props: HeaderProps) {
+  const { activeTab, onSelectTab, lang, onToggleLang } = props;
+  const t = UI_TEXT[lang];
+  const tabs = useTabs(props);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#2A3442] bg-[#0B0E11]/95 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded bg-[#FFE800] text-[#0B0E11] flex items-center justify-center font-tactical font-bold text-lg shadow-[0_0_16px_rgba(255,232,0,0.3)]">
-              HD2
-            </div>
-            <div>
-              <h1 className="font-tactical font-bold text-base sm:text-lg tracking-wide text-[#FFE800]">
-                {t.appTitle}
-              </h1>
-              <p className="text-xs text-gray-400">{t.appSubtitle}</p>
-            </div>
+    <header className="sticky top-0 z-30 border-b border-hd-border bg-hd-bg/95 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 h-14 md:h-16 flex items-center justify-between gap-3">
+        <a
+          href="#/builder"
+          onClick={(e) => {
+            e.preventDefault();
+            onSelectTab('builder');
+          }}
+          className="flex items-center gap-2.5 min-w-0"
+        >
+          <div className="hud-chamfer-sm w-9 h-9 md:w-10 md:h-10 bg-hd-yellow text-hd-bg flex items-center justify-center font-tactical font-bold text-base shrink-0 shadow-[0_0_16px_rgba(255,232,0,0.3)]">
+            HD2
           </div>
+          <div className="min-w-0">
+            <h1 className="font-tactical font-bold text-sm md:text-base tracking-wide text-hd-yellow truncate">
+              <span className="xl:hidden">{t.appShortTitle}</span>
+              <span className="hidden xl:inline">{t.appTitle}</span>
+            </h1>
+            <p className="hidden xl:block text-xs text-gray-400 truncate">{t.appSubtitle}</p>
+          </div>
+        </a>
 
-          <button
-            type="button"
-            onClick={onToggleLang}
-            className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#2A3442] bg-[#13181F] hover:border-[#FFE800] text-xs font-mono-tech text-gray-200 cursor-pointer"
-          >
-            <Globe className="w-3.5 h-3.5 text-[#FFE800]" />
-            {lang === 'zh' ? '中 / EN' : 'EN / 中'}
-          </button>
-        </div>
-
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
-          <nav className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
+          <nav aria-label="Main" className="hidden md:flex items-center gap-1.5">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
+              const activeCls = tab.hazard
+                ? 'bg-hd-hazard border-hd-hazard text-white font-semibold'
+                : 'bg-hd-yellow border-hd-yellow text-hd-bg font-semibold';
               return (
                 <button
                   key={tab.id}
                   type="button"
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={() => onSelectTab(tab.id)}
-                  className={`inline-flex items-center gap-2 px-3 py-2 rounded text-sm font-medium whitespace-nowrap transition-all cursor-pointer border ${
+                  className={`inline-flex items-center gap-2 h-9 px-3 rounded text-sm whitespace-nowrap transition-colors cursor-pointer border ${
                     isActive
-                      ? tab.highlight
-                        ? 'bg-[#FF5533]/20 border-[#FF5533] text-[#FFE800]'
-                        : 'bg-[#FFE800] border-[#FFE800] text-[#0B0E11] font-semibold'
-                      : 'bg-[#13181F] border-[#2A3442] text-gray-300 hover:border-gray-500 hover:text-white'
+                      ? activeCls
+                      : 'bg-hd-surface border-hd-border text-gray-300 hover:border-gray-500 hover:text-white'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
-                  <span>{tab.label}</span>
+                  <span className="lg:hidden">{tab.short}</span>
+                  <span className="hidden lg:inline">{tab.label}</span>
                   {tab.badge !== undefined && (
                     <span
-                      className={`px-1.5 py-0.5 rounded text-xs font-mono-tech ${
-                        isActive
-                          ? tab.highlight
-                            ? 'bg-[#FF5533] text-white'
-                            : 'bg-[#0B0E11] text-[#FFE800]'
-                          : 'bg-[#1B222C] text-gray-300'
+                      className={`px-1.5 py-0.5 rounded text-[11px] leading-none font-mono-tech ${
+                        isActive ? 'bg-black/25' : 'bg-hd-surface-2 text-gray-300'
                       }`}
                     >
                       {tab.badge}
@@ -117,13 +122,57 @@ export function Header({
           <button
             type="button"
             onClick={onToggleLang}
-            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded border border-[#2A3442] bg-[#13181F] hover:border-[#FFE800] text-xs font-mono-tech text-gray-200 cursor-pointer ml-1"
+            aria-label={t.common.langToggle}
+            title={t.common.langToggle}
+            className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded border border-hd-border bg-hd-surface hover:border-hd-yellow text-xs font-mono-tech text-gray-200 whitespace-nowrap cursor-pointer"
           >
-            <Globe className="w-3.5 h-3.5 text-[#FFE800]" />
-            {lang === 'zh' ? '中 / EN' : 'EN / 中'}
+            <Globe className="w-3.5 h-3.5 text-hd-yellow" />
+            {lang === 'zh' ? 'EN' : '中'}
           </button>
         </div>
       </div>
     </header>
+  );
+}
+
+/** Fixed bottom tab bar for small screens (replaces the horizontal-scrolling header nav). */
+export function MobileTabBar(props: HeaderProps) {
+  const { activeTab, onSelectTab } = props;
+  const tabs = useTabs(props);
+  return (
+    <nav
+      aria-label="Main"
+      className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-hd-border bg-hd-bg/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+    >
+      <div className="grid grid-cols-4">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          const color = isActive ? (tab.hazard ? 'text-hd-hazard' : 'text-hd-yellow') : 'text-gray-400';
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              aria-current={isActive ? 'page' : undefined}
+              onClick={() => onSelectTab(tab.id)}
+              className={`relative flex flex-col items-center justify-center gap-0.5 h-14 text-[11px] cursor-pointer ${color}`}
+            >
+              {isActive && (
+                <span className={`absolute top-0 inset-x-6 h-0.5 rounded-b ${tab.hazard ? 'bg-hd-hazard' : 'bg-hd-yellow'}`} />
+              )}
+              <span className="relative">
+                <Icon className="w-5 h-5" />
+                {tab.badge !== undefined && tab.id !== 'warbonds' && (
+                  <span className="absolute -top-1.5 -right-3 min-w-4 px-1 rounded-full bg-hd-hazard text-white text-[10px] leading-4 font-mono-tech text-center">
+                    {tab.badge}
+                  </span>
+                )}
+              </span>
+              <span className={isActive ? 'font-semibold' : ''}>{tab.short}</span>
+            </button>
+          );
+        })}
+      </div>
+    </nav>
   );
 }

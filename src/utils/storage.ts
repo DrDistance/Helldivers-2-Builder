@@ -18,7 +18,45 @@ const KEYS = {
   outgoingPack: 'hd2_outgoing_pack_v1',
   cauldron: 'hd2_cauldron_v1',
   analyzerConfig: 'hd2_analyzer_config_v1',
+  draft: 'hd2_builder_draft_v1',
+  pickerOwnedOnly: 'hd2_picker_owned_only_v1',
 } as const;
+
+export function loadDraftLoadout(): Loadout | null {
+  try {
+    const raw = localStorage.getItem(KEYS.draft);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.stratagemIds)) return null;
+    return parsed as Loadout;
+  } catch {
+    return null;
+  }
+}
+
+export function saveDraftLoadout(loadout: Loadout): void {
+  try {
+    localStorage.setItem(KEYS.draft, JSON.stringify(loadout));
+  } catch {
+    // ignore
+  }
+}
+
+export function loadPickerOwnedOnly(): boolean {
+  try {
+    return localStorage.getItem(KEYS.pickerOwnedOnly) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function savePickerOwnedOnly(v: boolean): void {
+  try {
+    localStorage.setItem(KEYS.pickerOwnedOnly, v ? '1' : '0');
+  } catch {
+    // ignore
+  }
+}
 
 export type AnalyzerPresetId = 'standard' | 'chaos_fun' | 'pure_prison' | 'custom';
 

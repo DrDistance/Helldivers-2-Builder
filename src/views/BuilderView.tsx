@@ -1,14 +1,19 @@
 import { useState } from 'react';
 import {
+  ChevronDown,
   Copy,
+  Crosshair,
   Dices,
   Download,
   FilePlus2,
   Import,
+  Link2,
   Lock,
   Save,
+  Share2,
   Shield,
   Skull,
+  Biohazard,
   Trash2,
   Unlock,
 } from 'lucide-react';
@@ -23,6 +28,7 @@ import {
 } from '../data/catalog';
 import { UI_TEXT, type Lang } from '../i18n/ui';
 import type { ArmoryCategory, FrontTag, Loadout, RoleTag, SlotKey, WarbondProfile } from '../types/loadout';
+import { buildShareLink } from '../utils/clipboard';
 import { decodeLoadoutShareCode, encodeLoadoutShareCode } from '../utils/codec';
 import { exportLoadoutCardPng } from '../utils/exportCard';
 import { randomizeLoadout, type RandomizePreset } from '../utils/randomizer';
@@ -31,6 +37,21 @@ import { EquipmentPickerModal, type PickerTarget } from '../components/Equipment
 import { ItemIcon } from '../components/ItemIcon';
 import { LoadoutAnalyzerPanel } from '../components/LoadoutAnalyzerPanel';
 import { StratagemArrows } from '../components/StratagemArrows';
+import { copyAndToast, type ToastFn } from '../components/Toast';
+import {
+  Button,
+  Chip,
+  FieldLabel,
+  FrontIcon,
+  IconButton,
+  Menu,
+  Panel,
+  Segmented,
+  Toggle,
+  type MenuItem,
+} from '../components/ui';
+
+export type SaveStatus = 'draft' | 'dirty' | 'saved';
 
 interface BuilderViewProps {
   loadout: Loadout;
@@ -39,22 +60,16 @@ interface BuilderViewProps {
   lang: Lang;
   profile: WarbondProfile;
   savedCategory: ArmoryCategory | null;
+  saveStatus: SaveStatus;
   onSaveToArmory: (loadout: Loadout, targetCategory: ArmoryCategory, asNew?: boolean) => void;
   onAddToPoisonPack: (loadout: Loadout) => void;
-  onToast: (msg: string) => void;
+  onToast: ToastFn;
   analyzerConfig?: AnalyzerConfig;
   onChangeAnalyzerConfig?: (next: AnalyzerConfig) => void;
 }
 
 const FRONTS: FrontTag[] = ['any', 'terminids', 'automatons', 'illuminate'];
-const ROLES: RoleTag[] = [
-  'anti-tank',
-  'crowd-clear',
-  'demolition',
-  'support',
-  'stealth',
-  'poison',
-];
+const ROLES: RoleTag[] = ['anti-tank', 'crowd-clear', 'demolition', 'support', 'stealth', 'poison'];
 
 export function BuilderView({
   loadout,
@@ -63,6 +78,7 @@ export function BuilderView({
   lang,
   profile,
   savedCategory,
+  saveStatus,
   onSaveToArmory,
   onAddToPoisonPack,
   onToast,
@@ -78,6 +94,8 @@ export function BuilderView({
   const [importText, setImportText] = useState('');
   const [inspectedSlot, setInspectedSlot] = useState<SlotKey | 'whole'>('whole');
 
+  const patch = (p: Partial<Loadout>) => onChange({ ...loadout, ...p, updatedAt: Date.now() });
+
   const toggleLock = (slot: SlotKey) => {
     setLockedSlots((prev) => {
       const next = new Set(prev);
@@ -89,11 +107,7 @@ export function BuilderView({
 
   const toggleRole = (role: RoleTag) => {
     const exists = loadout.tags.includes(role);
-    onChange({
-      ...loadout,
-      tags: exists ? loadout.tags.filter((r) => r !== role) : [...loadout.tags, role],
-      updatedAt: Date.now(),
-    });
+    patch({ tags: exists ? loadout.tags.filter((r) => r !== role) : [...loadout.tags, role] });
   };
 
   const handleRandomize = () => {
@@ -101,41 +115,73 @@ export function BuilderView({
   };
 
   const handleClear = () => {
-    onChange({
-      ...loadout,
+    const prev = loadout;
+    patch({
       primaryId: lockedSlots.has('primary') ? loadout.primaryId : null,
       secondaryId: lockedSlots.has('secondary') ? loadout.secondaryId : null,
       throwableId: lockedSlots.has('throwable') ? loadout.throwableId : null,
       armorId: lockedSlots.has('armor') ? loadout.armorId : null,
       boosterId: lockedSlots.has('booster') ? loadout.boosterId : null,
-      stratagemIds: loadout.stratagemIds.map((id, i) =>
-        lockedSlots.has(`stratagem${i}` as SlotKey) ? id : null
-      ),
-      updatedAt: Date.now(),
+      stratagemIds: loadout.stratagemIds.map((id, i) => (lockedSlots.has(`stratagem${i}` as SlotKey) ? id : null)),
+    });
+    onToast(t.builder.clearedMsg, {
+      tone: 'info',
+      action: { label: t.common.undo, onClick: () => onChange(prev) },
     });
   };
 
-  const handleCopyShareCode = async () => {
-    const code = encodeLoadoutShareCode(loadout);
-    await navigator.clipboard.writeText(code);
-    onToast(t.common.copied);
-  };
+  const handleCopyShareCode = () =>
+    copyAndToast(encodeLoadoutShareCode(loadout), t.common.copied, t.common.copyFailed, onToast);
+
+  const handleCopyShareLink = () =>
+    copyAndToast(buildShareLink(encodeLoadoutShareCode(loadout)), t.common.linkCopied, t.common.copyFailed, onToast);
 
   const handleImportCode = () => {
     const res = decodeLoadoutShareCode(importText);
     if (!res.ok) {
-      onToast(t.builder.invalidCode);
+      onToast(t.builder.invalidCode, { tone: 'error' });
       return;
     }
     onChange(res.loadout);
     setImportText('');
     setShowImportBox(false);
     onToast(
-      res.unknownCount > 0
-        ? `(${res.unknownCount}) ${t.common.unknownItemsWarning}`
-        : t.builder.loadedFromArmory
+      res.unknownCount > 0 ? `(${res.unknownCount}) ${t.common.unknownItemsWarning}` : t.builder.loadedFromArmory,
+      { tone: res.unknownCount > 0 ? 'info' : 'success' }
     );
   };
+
+  /* ---------------------------- save actions ---------------------------- */
+
+  const primarySave =
+    savedCategory === 'personal'
+      ? { label: t.builder.updatePersonal, icon: Save, run: () => onSaveToArmory(loadout, 'personal', false) }
+      : savedCategory === 'blindbox'
+        ? { label: t.builder.updateBlindbox, icon: Save, run: () => onSaveToArmory(loadout, 'blindbox', false) }
+        : { label: t.builder.saveToPersonal, icon: Shield, run: () => onSaveToArmory(loadout, 'personal', false) };
+
+  const otherSaveItems: MenuItem[] =
+    savedCategory === null
+      ? [{ label: t.builder.saveToBlindbox, icon: Skull, onSelect: () => onSaveToArmory(loadout, 'blindbox', false) }]
+      : [
+          { label: t.builder.saveAsPersonal, icon: Shield, onSelect: () => onSaveToArmory(loadout, 'personal', true) },
+          { label: t.builder.saveAsBlindbox, icon: Skull, onSelect: () => onSaveToArmory(loadout, 'blindbox', true) },
+        ];
+
+  const shareItems: MenuItem[] = [
+    { label: t.common.copyShareLink, icon: Link2, onSelect: handleCopyShareLink },
+    { label: t.builder.copyShareCode, icon: Copy, onSelect: handleCopyShareCode },
+    { label: t.builder.exportPng, icon: Download, onSelect: () => exportLoadoutCardPng(loadout, lang) },
+  ];
+
+  const statusPill =
+    saveStatus === 'saved'
+      ? { text: t.common.allSaved, cls: 'text-hd-green border-hd-green/40 bg-hd-green/10', dot: 'bg-hd-green' }
+      : saveStatus === 'dirty'
+        ? { text: t.common.changesUnsaved, cls: 'text-amber-300 border-amber-500/40 bg-amber-500/10', dot: 'bg-amber-400' }
+        : { text: t.common.draftUnsaved, cls: 'text-gray-300 border-hd-border bg-hd-bg', dot: 'bg-gray-400' };
+
+  /* ------------------------------ gear data ----------------------------- */
 
   const primary = loadout.primaryId ? weaponById.get(loadout.primaryId) : undefined;
   const secondary = loadout.secondaryId ? weaponById.get(loadout.secondaryId) : undefined;
@@ -149,6 +195,7 @@ export function BuilderView({
     target: PickerTarget;
     label: string;
     name: string;
+    empty: boolean;
     sub?: string;
     subIcon?: string;
     subRemoteIcon?: string;
@@ -161,6 +208,7 @@ export function BuilderView({
       target: { type: 'primary' },
       label: t.slots.primary,
       name: primary ? getItemName('weapons', primary, lang) : t.common.none,
+      empty: !primary,
       localIcon: primary?.localIcon,
       remoteIcon: primary?.remoteIcon,
     },
@@ -169,6 +217,7 @@ export function BuilderView({
       target: { type: 'secondary' },
       label: t.slots.secondary,
       name: secondary ? getItemName('weapons', secondary, lang) : t.common.none,
+      empty: !secondary,
       localIcon: secondary?.localIcon,
       remoteIcon: secondary?.remoteIcon,
     },
@@ -177,6 +226,7 @@ export function BuilderView({
       target: { type: 'throwable' },
       label: t.slots.throwable,
       name: throwable ? getItemName('weapons', throwable, lang) : t.common.none,
+      empty: !throwable,
       localIcon: throwable?.localIcon,
       remoteIcon: throwable?.remoteIcon,
     },
@@ -185,6 +235,7 @@ export function BuilderView({
       target: { type: 'armor' },
       label: t.slots.armor,
       name: armor ? getItemName('armors', armor, lang) : t.common.none,
+      empty: !armor,
       sub: passive ? getItemName('passives', passive, lang) : undefined,
       subIcon: passive?.localIcon,
       subRemoteIcon: passive?.remoteIcon,
@@ -197,184 +248,150 @@ export function BuilderView({
       target: { type: 'booster' },
       label: `${t.slots.booster} (${t.common.optional})`,
       name: booster ? getItemName('boosters', booster, lang) : t.common.none,
+      empty: !booster,
       localIcon: booster?.localIcon,
       remoteIcon: booster?.remoteIcon,
     },
   ];
 
+  const renderLock = (slot: SlotKey) => {
+    const locked = lockedSlots.has(slot);
+    return (
+      <IconButton
+        icon={locked ? Lock : Unlock}
+        label={locked ? t.builder.unlockSlot : t.builder.lockSlot}
+        active={locked}
+        aria-pressed={locked}
+        onClick={() => toggleLock(slot)}
+        className="absolute top-1 right-1 z-10"
+        iconClassName="w-3.5 h-3.5"
+      />
+    );
+  };
+
   return (
-    <div className="space-y-5">
-      {/* Metadata & Randomize Bar */}
-      <div className="rounded-lg border border-[#2A3442] bg-[#13181F] p-4 space-y-3">
-        <div className="flex flex-col lg:flex-row gap-3">
+    <div className="space-y-4 pb-16 md:pb-0">
+      {/* ------------------------------ Identity ------------------------------ */}
+      <Panel bodyClassName="space-y-3">
+        <div className="flex items-center gap-2">
           <input
             type="text"
             value={loadout.name}
-            onChange={(e) => onChange({ ...loadout, name: e.target.value, updatedAt: Date.now() })}
+            onChange={(e) => patch({ name: e.target.value })}
             placeholder={t.builder.namePlaceholder}
-            className="flex-1 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] focus:border-[#FFE800] outline-none text-sm font-medium text-white"
+            className="flex-1 min-w-0 h-10 px-3 rounded bg-hd-bg border border-hd-border focus:border-hd-yellow outline-none text-sm sm:text-base font-tactical font-semibold text-white placeholder:font-sans placeholder:font-normal placeholder:text-gray-500"
           />
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded border border-[#2A3442] bg-[#0B0E11] p-0.5">
-              {(
-                [
-                  { id: 'tactical', icon: '🎯', label: t.builder.presetTactical, tip: t.builder.presetTacticalTip },
-                  { id: 'classic', icon: '🎲', label: t.builder.presetClassic, tip: t.builder.presetClassicTip },
-                  { id: 'poison', icon: '☣️', label: t.builder.presetPoison, tip: t.builder.presetPoisonTip },
-                ] as const
-              ).map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  title={p.tip}
-                  onClick={() => setRandomPreset(p.id)}
-                  className={`px-2.5 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors ${
-                    randomPreset === p.id
-                      ? p.id === 'poison'
-                        ? 'bg-[#FF5533] text-white font-semibold'
-                        : 'bg-[#FFE800]/20 text-[#FFE800] font-semibold'
-                      : 'text-gray-400 hover:text-gray-200'
-                  }`}
-                >
-                  {p.icon} {p.label}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={handleRandomize}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#FFE800] hover:bg-[#ffd500] text-[#0B0E11] font-semibold text-sm cursor-pointer"
-            >
-              <Dices className="w-4 h-4" />
-              {t.builder.randomize}
-            </button>
-            <label
-              title={t.builder.respectRulesTip}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] text-xs text-gray-300 cursor-pointer select-none"
-            >
-              <input
-                type="checkbox"
-                checked={respectRules}
-                onChange={(e) => setRespectRules(e.target.checked)}
-                className="accent-[#FFE800]"
-              />
-              {t.builder.respectRules}
-            </label>
-            <button
-              type="button"
-              onClick={handleClear}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-red-400 text-xs text-gray-300 hover:text-red-300 cursor-pointer"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              {t.common.clear}
-            </button>
-            <button
-              type="button"
-              onClick={onNewBlank}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-[#38BDF8] text-xs text-gray-300 hover:text-[#38BDF8] cursor-pointer"
-            >
-              <FilePlus2 className="w-3.5 h-3.5" />
-              {t.builder.newBlank}
-            </button>
-          </div>
+          <span
+            className={`hidden sm:inline-flex items-center gap-1.5 h-7 px-2 rounded border text-xs whitespace-nowrap ${statusPill.cls}`}
+          >
+            <span className={`w-1.5 h-1.5 rounded-full ${statusPill.dot}`} />
+            {statusPill.text}
+          </span>
+          <Menu
+            label={t.common.more}
+            items={[
+              { label: t.builder.newBlank, icon: FilePlus2, onSelect: onNewBlank },
+              { label: t.common.clear, icon: Trash2, onSelect: handleClear, danger: true },
+            ]}
+          />
         </div>
 
         <input
           type="text"
           value={loadout.note || ''}
-          onChange={(e) => onChange({ ...loadout, note: e.target.value, updatedAt: Date.now() })}
+          onChange={(e) => patch({ note: e.target.value })}
           placeholder={t.builder.notePlaceholder}
-          className="w-full px-3 py-1.5 rounded bg-[#0B0E11] border border-[#2A3442] focus:border-[#FFE800] outline-none text-xs text-gray-200"
+          className="w-full h-9 px-3 rounded bg-hd-bg border border-hd-border focus:border-hd-yellow outline-none text-xs text-gray-200 placeholder:text-gray-500"
         />
 
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-xs text-gray-400 mr-1">{t.common.front}:</span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <FieldLabel className="w-16 sm:w-auto sm:mr-1">{t.common.front}</FieldLabel>
           {FRONTS.map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => onChange({ ...loadout, front: f, updatedAt: Date.now() })}
-              className={`px-2.5 py-1 rounded text-xs cursor-pointer border ${
-                loadout.front === f
-                  ? 'bg-[#FFE800]/15 border-[#FFE800] text-[#FFE800]'
-                  : 'bg-[#0B0E11] border-[#2A3442] text-gray-400 hover:text-gray-200'
-              }`}
-            >
+            <Chip key={f} selected={loadout.front === f} onClick={() => patch({ front: f })}>
+              <FrontIcon front={f} />
               {t.fronts[f]}
-            </button>
+            </Chip>
           ))}
+        </div>
 
-          <span className="text-xs text-gray-400 ml-2 mr-1">{t.common.roles}:</span>
-          {ROLES.map((r) => {
-            const active = loadout.tags.includes(r);
-            return (
-              <button
-                key={r}
-                type="button"
-                onClick={() => toggleRole(r)}
-                className={`px-2 py-1 rounded text-xs cursor-pointer border ${
-                  active
-                    ? 'bg-[#38BDF8]/15 border-[#38BDF8] text-[#38BDF8]'
-                    : 'bg-[#0B0E11] border-[#2A3442] text-gray-400 hover:text-gray-200'
-                }`}
-              >
-                {t.roles[r]}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <FieldLabel className="w-16 sm:w-auto sm:mr-1">{t.common.roles}</FieldLabel>
+          {ROLES.map((r) => (
+            <Chip key={r} tone="multi" selected={loadout.tags.includes(r)} onClick={() => toggleRole(r)}>
+              {t.roles[r]}
+            </Chip>
+          ))}
+        </div>
+      </Panel>
+
+      {/* ----------------------------- Randomizer ----------------------------- */}
+      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-hd-border bg-hd-surface/70 px-3 py-2">
+        <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-tactical font-semibold uppercase tracking-wider text-gray-400 mr-1">
+          <Dices className="w-4 h-4 text-hd-yellow" />
+          {t.builder.randomizerLabel}
+        </span>
+        <Segmented<RandomizePreset>
+          ariaLabel={t.builder.randomizerLabel}
+          value={randomPreset}
+          onChange={setRandomPreset}
+          options={[
+            { id: 'tactical', label: t.builder.presetTactical, icon: Crosshair, title: t.builder.presetTacticalTip },
+            { id: 'classic', label: t.builder.presetClassic, icon: Dices, title: t.builder.presetClassicTip },
+            { id: 'poison', label: t.builder.presetPoison, icon: Biohazard, title: t.builder.presetPoisonTip, tone: 'hazard' },
+          ]}
+        />
+        <Toggle checked={respectRules} onChange={setRespectRules} title={t.builder.respectRulesTip} className="px-1">
+          {t.builder.respectRules}
+        </Toggle>
+        <div className="flex items-center gap-2 ml-auto">
+          <span className="hidden lg:inline text-xs text-gray-400" title={t.builder.lockHint}>
+            {lockedSlots.size > 0 ? (
+              <span className="inline-flex items-center gap-1 text-hd-yellow">
+                <Lock className="w-3 h-3" />
+                {t.builder.lockedCount(lockedSlots.size)}
+              </span>
+            ) : (
+              t.builder.lockHint
+            )}
+          </span>
+          <Button variant="primary" icon={Dices} onClick={handleRandomize} className="hidden md:inline-flex">
+            {t.builder.randomize}
+          </Button>
         </div>
       </div>
 
-      {/* Equipment Row */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      {/* -------------------------------- Gear -------------------------------- */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
         {gearCards.map((g) => {
           const locked = lockedSlots.has(g.slot);
           return (
             <div
               key={g.slot}
-              className="relative rounded-lg border border-[#2A3442] bg-[#13181F] hover:border-[#FFE800]/70 transition-colors p-3 flex flex-col items-center text-center"
+              className={`relative rounded-lg border bg-hd-surface hover:border-hd-yellow/70 transition-colors ${
+                locked ? 'border-hd-yellow/60' : 'border-hd-border'
+              } ${g.slot === 'booster' ? 'col-span-2 sm:col-span-1' : ''}`}
             >
-              <button
-                type="button"
-                onClick={() => toggleLock(g.slot)}
-                title={locked ? t.builder.unlockSlot : t.builder.lockSlot}
-                className={`absolute top-2 right-2 p-1 rounded cursor-pointer ${
-                  locked ? 'text-[#FFE800] bg-[#FFE800]/15' : 'text-gray-500 hover:text-gray-300'
-                }`}
-              >
-                {locked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-              </button>
-
+              {renderLock(g.slot)}
               <button
                 type="button"
                 onClick={() => setPickerTarget(g.target)}
-                className="w-full flex flex-col items-center gap-2 pt-1 cursor-pointer"
+                className="w-full h-full flex flex-col items-center gap-1.5 px-3 pt-3 pb-3 text-center cursor-pointer rounded-lg"
               >
-                <span className="text-[11px] uppercase tracking-wider text-gray-400">
-                  {g.label}
+                <span className="text-xs uppercase tracking-wider text-gray-400">{g.label}</span>
+                <ItemIcon localIcon={g.localIcon} remoteIcon={g.remoteIcon} alt={g.name} className="w-24 h-16" />
+                <span className={`text-sm font-medium line-clamp-1 ${g.empty ? 'text-gray-500' : 'text-white'}`}>
+                  {g.name}
                 </span>
-                <ItemIcon
-                  localIcon={g.localIcon}
-                  remoteIcon={g.remoteIcon}
-                  alt={g.name}
-                  className="w-24 h-16"
-                />
-                <div className="text-sm font-medium text-white line-clamp-1">{g.name}</div>
                 {g.sub && (
-                  <div
+                  <span
                     title={g.subTitle}
-                    className="inline-flex items-center justify-center gap-1 text-[11px] text-[#FFE800] max-w-full"
+                    className="inline-flex items-center justify-center gap-1 text-xs text-hd-yellow max-w-full"
                   >
                     {g.subIcon && (
-                      <ItemIcon
-                        localIcon={g.subIcon}
-                        remoteIcon={g.subRemoteIcon}
-                        alt={g.sub}
-                        className="w-4 h-4 shrink-0"
-                      />
+                      <ItemIcon localIcon={g.subIcon} remoteIcon={g.subRemoteIcon} alt={g.sub} className="w-4 h-4 shrink-0" />
                     )}
                     <span className="truncate">{g.sub}</span>
-                  </div>
+                  </span>
                 )}
               </button>
             </div>
@@ -382,66 +399,54 @@ export function BuilderView({
         })}
       </div>
 
-      {/* Stratagems Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      {/* ------------------------------ Stratagems ---------------------------- */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {loadout.stratagemIds.map((id, idx) => {
           const st = id ? stratagemById.get(id) : undefined;
           const slot = `stratagem${idx}` as SlotKey;
           const locked = lockedSlots.has(slot);
           const accent =
             st?.permitType === 'offensive'
-              ? 'border-l-[#E84A3C]'
+              ? 'border-t-hd-red'
               : st?.permitType === 'defensive'
-                ? 'border-l-[#3FB950]'
+                ? 'border-t-hd-green'
                 : st
-                  ? 'border-l-[#38BDF8]'
-                  : 'border-l-[#2A3442]';
+                  ? 'border-t-hd-blue'
+                  : 'border-t-hd-border';
+          const name = st ? getItemName('stratagems', st, lang) : t.common.none;
 
           return (
             <div
               key={slot}
-              className={`relative rounded-lg border border-[#2A3442] border-l-4 ${accent} bg-[#13181F] hover:border-[#FFE800]/70 transition-colors p-3`}
+              className={`relative rounded-lg border border-t-[3px] ${accent} bg-hd-surface hover:border-hd-yellow/70 transition-colors ${
+                locked ? 'border-hd-yellow/60' : 'border-hd-border'
+              }`}
             >
-              <button
-                type="button"
-                onClick={() => toggleLock(slot)}
-                title={locked ? t.builder.unlockSlot : t.builder.lockSlot}
-                className={`absolute top-2 right-2 p-1 rounded cursor-pointer ${
-                  locked ? 'text-[#FFE800] bg-[#FFE800]/15' : 'text-gray-500 hover:text-gray-300'
-                }`}
-              >
-                {locked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-              </button>
-
+              {renderLock(slot)}
               <button
                 type="button"
                 onClick={() => setPickerTarget({ type: 'stratagem', slotIndex: idx })}
-                className="w-full flex items-center gap-3 text-left cursor-pointer pr-6"
+                className="w-full flex items-center gap-3 p-3 pr-10 text-left cursor-pointer rounded-lg"
               >
-                <ItemIcon
-                  localIcon={st?.localIcon}
-                  remoteIcon={st?.remoteIcon}
-                  alt={st ? getItemName('stratagems', st, lang) : t.common.none}
-                  className="w-14 h-14 shrink-0"
-                />
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="text-[11px] font-mono-tech text-gray-400">
+                <ItemIcon localIcon={st?.localIcon} remoteIcon={st?.remoteIcon} alt={name} className="w-12 h-12 sm:w-14 sm:h-14 shrink-0" />
+                <span className="min-w-0 flex-1 space-y-1">
+                  <span className="block text-xs font-mono-tech text-gray-400">
                     {t.slots.stratagem} #{idx + 1}
-                  </div>
-                  <div className="text-sm font-medium text-white truncate">
-                    {st ? getItemName('stratagems', st, lang) : t.common.none}
-                  </div>
+                  </span>
+                  <span className={`block text-sm font-medium leading-snug line-clamp-2 ${st ? 'text-white' : 'text-gray-500'}`}>
+                    {name}
+                  </span>
                   {st?.code && <StratagemArrows code={st.code} size={13} />}
-                </div>
+                </span>
               </button>
             </div>
           );
         })}
       </div>
 
-      {/* Analyzer & Action Bar */}
+      {/* ------------------------- Analyzer & Actions ------------------------- */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 min-w-0">
           <LoadoutAnalyzerPanel
             loadout={loadout}
             lang={lang}
@@ -449,126 +454,90 @@ export function BuilderView({
             onChangeConfig={onChangeAnalyzerConfig}
             inspectedSlot={inspectedSlot}
             onChangeInspectedSlot={setInspectedSlot}
-            onSelectFront={(f) => onChange({ ...loadout, front: f, updatedAt: Date.now() })}
           />
         </div>
 
-        <div className="rounded-lg border border-[#2A3442] bg-[#13181F] p-4 space-y-2.5">
-          {savedCategory === 'personal' ? (
-            <div className="space-y-2">
-              <button
-                type="button"
-                onClick={() => onSaveToArmory(loadout, 'personal', false)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-[#FFE800] hover:bg-[#ffd500] text-[#0B0E11] font-semibold text-sm cursor-pointer"
-              >
-                <Save className="w-4 h-4" />
-                {t.builder.updatePersonal}
-              </button>
-              <button
-                type="button"
-                onClick={() => onSaveToArmory(loadout, 'blindbox', true)}
-                className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-[#0B0E11] border border-[#FF5533]/60 hover:border-[#FF5533] text-amber-200 text-xs font-medium cursor-pointer"
-              >
-                <Skull className="w-3.5 h-3.5 text-[#FF5533]" />
-                {t.builder.saveAsBlindbox}
-              </button>
-            </div>
-          ) : savedCategory === 'blindbox' ? (
-            <div className="space-y-2">
-              <button
-                type="button"
-                onClick={() => onSaveToArmory(loadout, 'blindbox', false)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-[#FFE800] hover:bg-[#ffd500] text-[#0B0E11] font-semibold text-sm cursor-pointer"
-              >
-                <Skull className="w-4 h-4" />
-                {t.builder.updateBlindbox}
-              </button>
-              <button
-                type="button"
-                onClick={() => onSaveToArmory(loadout, 'personal', true)}
-                className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-[#FFE800] text-gray-200 text-xs font-medium cursor-pointer"
-              >
-                <Shield className="w-3.5 h-3.5 text-[#FFE800]" />
-                {t.builder.saveAsPersonal}
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => onSaveToArmory(loadout, 'personal', false)}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded bg-[#FFE800] hover:bg-[#ffd500] text-[#0B0E11] font-semibold text-xs cursor-pointer"
-              >
-                <Shield className="w-3.5 h-3.5" />
-                {t.builder.saveToPersonal}
-              </button>
-              <button
-                type="button"
-                onClick={() => onSaveToArmory(loadout, 'blindbox', false)}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded bg-[#1B222C] hover:bg-[#232c38] border border-[#FF5533]/70 text-[#FFE800] font-semibold text-xs cursor-pointer"
-              >
-                <Skull className="w-3.5 h-3.5 text-[#FF5533]" />
-                {t.builder.saveToBlindbox}
-              </button>
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={() => onAddToPoisonPack(loadout)}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-[#FF5533]/20 hover:bg-[#FF5533]/30 border border-[#FF5533] text-[#FFE800] font-semibold text-sm cursor-pointer"
-          >
-            <Skull className="w-4 h-4" />
-            {t.builder.addToPoisonPack}
-          </button>
-
-          <div className="grid grid-cols-2 gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => exportLoadoutCardPng(loadout, lang)}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-gray-400 text-xs text-gray-200 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              {t.builder.exportPng}
-            </button>
-            <button
-              type="button"
-              onClick={handleCopyShareCode}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-gray-400 text-xs text-gray-200 cursor-pointer"
-            >
-              <Copy className="w-3.5 h-3.5" />
-              {t.builder.copyShareCode}
-            </button>
+        <Panel className="lg:sticky lg:top-20" bodyClassName="space-y-2.5">
+          <div className="flex items-stretch gap-1.5">
+            <Button variant="primary" size="lg" icon={primarySave.icon} onClick={primarySave.run} className="flex-1">
+              {primarySave.label}
+            </Button>
+            <Menu
+              label={t.builder.otherSaveTargets}
+              items={otherSaveItems}
+              trigger={({ open, toggle }) => (
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  aria-label={t.builder.otherSaveTargets}
+                  title={t.builder.otherSaveTargets}
+                  aria-expanded={open}
+                  onClick={toggle}
+                  className="px-2.5"
+                >
+                  <ChevronDown className="w-4 h-4" />
+                </Button>
+              )}
+            />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowImportBox((v) => !v)}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-gray-400 text-xs text-gray-300 cursor-pointer"
-          >
-            <Import className="w-3.5 h-3.5" />
-            {t.builder.importShareCode}
-          </button>
+          <Button variant="poison" size="lg" block icon={Skull} onClick={() => onAddToPoisonPack(loadout)}>
+            {t.builder.addToPoisonPack}
+          </Button>
+
+          <div className="grid grid-cols-2 gap-2 pt-1">
+            <Menu
+              label={t.common.share}
+              align="left"
+              items={shareItems}
+              trigger={({ open, toggle }) => (
+                <Button icon={Share2} aria-expanded={open} onClick={toggle} block>
+                  {t.common.share}
+                  <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+                </Button>
+              )}
+            />
+            <Button icon={Import} onClick={() => setShowImportBox((v) => !v)} aria-expanded={showImportBox}>
+              {t.builder.importShareCode}
+            </Button>
+          </div>
 
           {showImportBox && (
-            <div className="space-y-2 pt-1">
+            <div className="flex gap-2 pt-1 animate-reveal">
               <input
                 type="text"
+                autoFocus
                 value={importText}
                 onChange={(e) => setImportText(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleImportCode()}
                 placeholder={t.builder.importPrompt}
-                className="w-full px-2.5 py-1.5 rounded bg-[#0B0E11] border border-[#2A3442] text-xs text-white"
+                className="flex-1 min-w-0 h-9 px-2.5 rounded bg-hd-bg border border-hd-border focus:border-hd-blue outline-none text-xs text-white"
               />
-              <button
-                type="button"
-                onClick={handleImportCode}
-                className="w-full py-1.5 rounded bg-[#38BDF8] text-[#0B0E11] font-semibold text-xs cursor-pointer"
-              >
+              <Button variant="info" onClick={handleImportCode}>
                 {t.common.confirm}
-              </button>
+              </Button>
             </div>
           )}
-        </div>
+        </Panel>
+      </div>
+
+      {/* --------------------------- Mobile action bar ------------------------ */}
+      <div className="md:hidden fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-hd-border bg-hd-bg/95 backdrop-blur-md px-3 py-2 flex items-center gap-2">
+        <Button icon={Dices} onClick={handleRandomize} aria-label={t.builder.randomize}>
+          {t.builder.randomize}
+        </Button>
+        <Button variant="primary" icon={primarySave.icon} onClick={primarySave.run} className="flex-1">
+          {primarySave.label}
+        </Button>
+        <Menu
+          label={t.common.share}
+          direction="up"
+          items={[
+            { label: t.builder.addToPoisonPack, icon: Skull, onSelect: () => onAddToPoisonPack(loadout) },
+            ...otherSaveItems,
+            ...shareItems,
+          ]}
+        />
       </div>
 
       {pickerTarget && (
@@ -593,15 +562,15 @@ export function BuilderView({
           }
           respectGameRules={respectRules}
           onSelect={(id) => {
-            if (pickerTarget.type === 'primary') onChange({ ...loadout, primaryId: id, updatedAt: Date.now() });
-            else if (pickerTarget.type === 'secondary') onChange({ ...loadout, secondaryId: id, updatedAt: Date.now() });
-            else if (pickerTarget.type === 'throwable') onChange({ ...loadout, throwableId: id, updatedAt: Date.now() });
-            else if (pickerTarget.type === 'armor') onChange({ ...loadout, armorId: id, updatedAt: Date.now() });
-            else if (pickerTarget.type === 'booster') onChange({ ...loadout, boosterId: id, updatedAt: Date.now() });
+            if (pickerTarget.type === 'primary') patch({ primaryId: id });
+            else if (pickerTarget.type === 'secondary') patch({ secondaryId: id });
+            else if (pickerTarget.type === 'throwable') patch({ throwableId: id });
+            else if (pickerTarget.type === 'armor') patch({ armorId: id });
+            else if (pickerTarget.type === 'booster') patch({ boosterId: id });
             else if (pickerTarget.type === 'stratagem') {
               const next = [...loadout.stratagemIds];
               next[pickerTarget.slotIndex] = id;
-              onChange({ ...loadout, stratagemIds: next, updatedAt: Date.now() });
+              patch({ stratagemIds: next });
             }
           }}
           onClose={() => setPickerTarget(null)}

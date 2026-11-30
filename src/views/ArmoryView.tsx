@@ -1,10 +1,13 @@
 import { useMemo, useRef, useState } from 'react';
 import {
+  ArrowRightLeft,
   CheckSquare,
   Copy,
   Dices,
   Download,
   Hammer,
+  Biohazard,
+  Link2,
   Search,
   Send,
   Shield,
@@ -14,10 +17,13 @@ import {
   Star,
   Trash2,
   Upload,
+  Files,
+  DatabaseBackup,
 } from 'lucide-react';
 import { UI_TEXT, type Lang } from '../i18n/ui';
 import type { ArmoryCategory, FrontTag, Loadout, WarbondProfile } from '../types/loadout';
 import { analyzeLoadout } from '../utils/analyzer';
+import { buildShareLink } from '../utils/clipboard';
 import {
   decodeLoadoutShareCode,
   encodeLoadoutShareCode,
@@ -27,6 +33,9 @@ import {
 import { exportLoadoutCardPng } from '../utils/exportCard';
 import { getArmoryCategory, type AnalyzerConfig } from '../utils/storage';
 import { LoadoutCardCompact } from '../components/LoadoutCardCompact';
+import { TIER_BADGE_STYLES } from '../components/tierStyles';
+import { copyAndToast, type ToastFn } from '../components/Toast';
+import { Button, Chip, EmptyState, FrontIcon, IconButton, Menu, Panel } from '../components/ui';
 
 interface ArmoryViewProps {
   armory: Loadout[];
@@ -44,7 +53,7 @@ interface ArmoryViewProps {
   onLoadStarterPresets: () => void;
   onLoadBlindBoxPresets: () => void;
   onGoToBuilder: () => void;
-  onToast: (msg: string) => void;
+  onToast: ToastFn;
   analyzerConfig?: AnalyzerConfig;
 }
 
@@ -72,21 +81,19 @@ export function ArmoryView({
   const [query, setQuery] = useState('');
   const [frontFilter, setFrontFilter] = useState<'all' | FrontTag>('all');
   const [favOnly, setFavOnly] = useState(false);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [shareCodeInput, setShareCodeInput] = useState('');
   const [selectedBlindboxIds, setSelectedBlindboxIds] = useState<Set<string>>(() => new Set());
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const personalItems = useMemo(
-    () => armory.filter((item) => getArmoryCategory(item) === 'personal'),
-    [armory]
-  );
-  const blindboxItems = useMemo(
-    () => armory.filter((item) => getArmoryCategory(item) === 'blindbox'),
-    [armory]
-  );
-
+  const personalItems = useMemo(() => armory.filter((item) => getArmoryCategory(item) === 'personal'), [armory]);
+  const blindboxItems = useMemo(() => armory.filter((item) => getArmoryCategory(item) === 'blindbox'), [armory]);
   const activeList = subTab === 'personal' ? personalItems : blindboxItems;
+
+  // Analysis is relatively expensive; compute once per armory/config change, not on every keystroke.
+  const analyses = useMemo(
+    () => new Map(armory.map((item) => [item.id, analyzeLoadout(item, analyzerConfig)])),
+    [armory, analyzerConfig]
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -94,10 +101,7 @@ export function ArmoryView({
       if (favOnly && !item.favorite) return false;
       if (frontFilter !== 'all' && item.front !== frontFilter) return false;
       if (!q) return true;
-      return (
-        item.name.toLowerCase().includes(q) ||
-        (item.note || '').toLowerCase().includes(q)
-      );
+      return item.name.toLowerCase().includes(q) || (item.note || '').toLowerCase().includes(q);
     });
   }, [activeList, favOnly, frontFilter, query]);
 
@@ -115,13 +119,16 @@ export function ArmoryView({
     });
   };
 
-  const handleSealSelectedAndCopy = async () => {
+  const handleSealSelectedAndCopy = () => {
     const targets = selectedBlindboxItems.length > 0 ? selectedBlindboxItems : blindboxItems;
     if (targets.length === 0) return;
     const code = encodePoisonPack(authorName, targets, warbondProfile);
-    const formatted = formatChatFriendlyCode(authorName, targets.length, code, lang);
-    await navigator.clipboard.writeText(formatted);
-    onToast(t.common.copied);
+    return copyAndToast(
+      formatChatFriendlyCode(authorName, targets.length, code, lang),
+      t.common.copied,
+      t.common.copyFailed,
+      onToast
+    );
   };
 
   const handleRandomPickThree = () => {
@@ -144,20 +151,20 @@ export function ArmoryView({
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      const text = await file.text();
-      const parsed = JSON.parse(text);
+      const parsed = JSON.parse(await file.text());
       if (Array.isArray(parsed)) {
         const stamped = parsed.map((item: Loadout) => ({
           ...item,
-          armoryCategory: item.armoryCategory === 'blindbox' || item.armoryCategory === 'personal'
-            ? item.armoryCategory
-            : subTab,
+          armoryCategory:
+            item.armoryCategory === 'blindbox' || item.armoryCategory === 'personal' ? item.armoryCategory : subTab,
         }));
         onImportLoadouts(stamped);
-        onToast(`${stamped.length} ${lang === 'zh' ? '套配装已导入' : 'loadouts imported'}`);
+        onToast(t.armory.importedCount(stamped.length));
+      } else {
+        onToast(t.builder.invalidCode, { tone: 'error' });
       }
     } catch {
-      onToast(t.builder.invalidCode);
+      onToast(t.builder.invalidCode, { tone: 'error' });
     }
     e.target.value = '';
   };
@@ -165,7 +172,7 @@ export function ArmoryView({
   const handleImportShareCode = () => {
     const res = decodeLoadoutShareCode(shareCodeInput);
     if (!res.ok) {
-      onToast(t.builder.invalidCode);
+      onToast(t.builder.invalidCode, { tone: 'error' });
       return;
     }
     onImportLoadouts([{ ...res.loadout, armoryCategory: subTab }]);
@@ -175,385 +182,264 @@ export function ArmoryView({
         ? `(${res.unknownCount}) ${t.common.unknownItemsWarning}`
         : subTab === 'blindbox'
           ? t.builder.savedBlindboxMsg
-          : t.builder.savedPersonalMsg
+          : t.builder.savedPersonalMsg,
+      { tone: res.unknownCount > 0 ? 'info' : 'success' }
     );
   };
 
+  const isBlind = subTab === 'blindbox';
+
   return (
     <div className="space-y-4">
-      {/* Sub-tabs: Personal vs Blind-Box */}
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setSubTab('personal')}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded font-tactical font-semibold text-sm cursor-pointer border ${
-            subTab === 'personal'
-              ? 'bg-[#FFE800] border-[#FFE800] text-[#0B0E11]'
-              : 'bg-[#13181F] border-[#2A3442] text-gray-300 hover:text-white'
-          }`}
-        >
-          <Shield className="w-4 h-4" />
-          {t.armory.personalTab}
-          <span
-            className={`px-1.5 py-0.5 rounded text-xs font-mono-tech ${
-              subTab === 'personal' ? 'bg-[#0B0E11] text-[#FFE800]' : 'bg-[#1B222C] text-gray-300'
-            }`}
-          >
-            {personalItems.length}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setSubTab('blindbox')}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded font-tactical font-semibold text-sm cursor-pointer border ${
-            subTab === 'blindbox'
-              ? 'bg-[#FF5533] border-[#FF5533] text-white'
-              : 'bg-[#13181F] border-[#2A3442] text-gray-300 hover:text-white'
-          }`}
-        >
-          <Skull className="w-4 h-4" />
-          {t.armory.blindboxTab}
-          <span
-            className={`px-1.5 py-0.5 rounded text-xs font-mono-tech ${
-              subTab === 'blindbox' ? 'bg-black/30 text-white' : 'bg-[#1B222C] text-gray-300'
-            }`}
-          >
-            {blindboxItems.length}
-          </span>
-        </button>
+      {/* Sub-tabs */}
+      <div className="flex flex-wrap items-center gap-2" role="tablist">
+        {(
+          [
+            { id: 'personal', label: t.armory.personalTab, icon: Shield, count: personalItems.length },
+            { id: 'blindbox', label: t.armory.blindboxTab, icon: Skull, count: blindboxItems.length },
+          ] as const
+        ).map((tab) => {
+          const active = subTab === tab.id;
+          const Icon = tab.icon;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setSubTab(tab.id)}
+              className={`inline-flex items-center gap-2 h-10 px-4 rounded font-tactical font-semibold text-sm cursor-pointer border transition-colors ${
+                active
+                  ? tab.id === 'blindbox'
+                    ? 'bg-hd-hazard border-hd-hazard text-white'
+                    : 'bg-hd-yellow border-hd-yellow text-hd-bg'
+                  : 'bg-hd-surface border-hd-border text-gray-300 hover:text-white hover:border-gray-500'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              {tab.label}
+              <span className={`px-1.5 py-0.5 rounded text-xs font-mono-tech ${active ? 'bg-black/25' : 'bg-hd-surface-2 text-gray-300'}`}>
+                {tab.count}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Toolbar */}
-      <div className="rounded-lg border border-[#2A3442] bg-[#13181F] p-4 space-y-3">
-        <div className="flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
+      <Panel bodyClassName="space-y-3">
+        <div className="flex items-center gap-2">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
-              type="text"
+              type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.common.searchPlaceholder}
-              className="w-full pl-9 pr-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] focus:border-[#FFE800] outline-none text-sm text-white"
+              className="w-full h-10 pl-9 pr-3 rounded bg-hd-bg border border-hd-border focus:border-hd-yellow outline-none text-sm text-white placeholder:text-gray-500"
             />
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-gray-400 text-xs text-gray-200 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              {t.armory.exportJson}
-            </button>
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-gray-400 text-xs text-gray-200 cursor-pointer"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              {t.armory.importJson}
-            </button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="application/json"
-              className="hidden"
-              onChange={handleImportJson}
-            />
-          </div>
+          <Menu
+            label={t.armory.backupMenu}
+            items={[
+              { label: t.armory.exportJson, icon: Download, onSelect: handleExportJson },
+              { label: t.armory.importJson, icon: Upload, onSelect: () => fileInputRef.current?.click() },
+            ]}
+            trigger={({ open, toggle }) => (
+              <Button icon={DatabaseBackup} onClick={toggle} aria-expanded={open} className="h-10">
+                <span className="hidden sm:inline">{t.armory.backupMenu}</span>
+              </Button>
+            )}
+          />
+          <input ref={fileInputRef} type="file" accept="application/json" className="hidden" onChange={handleImportJson} />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {(['all', 'any', 'terminids', 'automatons', 'illuminate'] as const).map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFrontFilter(f)}
-              className={`px-2.5 py-1 rounded text-xs cursor-pointer border ${
-                frontFilter === f
-                  ? 'bg-[#FFE800] text-[#0B0E11] border-[#FFE800] font-semibold'
-                  : 'bg-[#0B0E11] border-[#2A3442] text-gray-300'
-              }`}
-            >
+            <Chip key={f} selected={frontFilter === f} onClick={() => setFrontFilter(f)}>
+              {f !== 'all' && <FrontIcon front={f} />}
               {f === 'all' ? t.common.all : t.fronts[f]}
-            </button>
+            </Chip>
           ))}
-
-          <button
-            type="button"
-            onClick={() => setFavOnly((v) => !v)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs cursor-pointer border ${
-              favOnly
-                ? 'bg-[#FFE800]/20 border-[#FFE800] text-[#FFE800]'
-                : 'bg-[#0B0E11] border-[#2A3442] text-gray-300'
-            }`}
-          >
-            <Star className="w-3.5 h-3.5" />
+          <Chip tone="multi" selected={favOnly} onClick={() => setFavOnly((v) => !v)}>
+            <Star className="w-3.5 h-3.5" fill={favOnly ? 'currentColor' : 'none'} />
             {t.armory.favoritesOnly}
-          </button>
+          </Chip>
 
-          <div className="flex items-center gap-1.5 ml-auto w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 w-full md:w-auto md:ml-auto">
             <input
               type="text"
               value={shareCodeInput}
               onChange={(e) => setShareCodeInput(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleImportShareCode()}
               placeholder={t.builder.importPrompt}
-              className="flex-1 sm:w-56 px-2.5 py-1 rounded bg-[#0B0E11] border border-[#2A3442] text-xs text-white"
+              className="flex-1 md:w-60 h-8 px-2.5 rounded bg-hd-bg border border-hd-border focus:border-hd-blue outline-none text-xs text-white placeholder:text-gray-500"
             />
-            <button
-              type="button"
-              onClick={handleImportShareCode}
-              className="px-2.5 py-1 rounded bg-[#38BDF8] text-[#0B0E11] font-semibold text-xs cursor-pointer"
-            >
+            <Button variant="info" size="sm" onClick={handleImportShareCode} disabled={!shareCodeInput.trim()}>
               {t.builder.importShareCode}
-            </button>
+            </Button>
           </div>
         </div>
 
-        {/* Blind-Box Batch Pack Toolbar */}
-        {subTab === 'blindbox' && blindboxItems.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#2A3442]">
-            <button
-              type="button"
-              onClick={() =>
-                setSelectedBlindboxIds(new Set(blindboxItems.map((i) => i.id)))
-              }
-              className="px-2.5 py-1.5 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-gray-400 text-xs text-gray-200 cursor-pointer"
-            >
+        {isBlind && blindboxItems.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-hd-border">
+            <Button size="sm" icon={CheckSquare} onClick={() => setSelectedBlindboxIds(new Set(blindboxItems.map((i) => i.id)))}>
               {t.armory.selectAll}
-            </button>
+            </Button>
             {selectedBlindboxIds.size > 0 && (
-              <button
-                type="button"
-                onClick={() => setSelectedBlindboxIds(new Set())}
-                className="px-2.5 py-1.5 rounded bg-[#0B0E11] border border-[#2A3442] text-xs text-gray-400 cursor-pointer"
-              >
+              <Button size="sm" variant="ghost" onClick={() => setSelectedBlindboxIds(new Set())}>
                 {t.armory.clearSelection}
-              </button>
+              </Button>
             )}
-            <button
-              type="button"
+            <Button
+              size="sm"
+              variant="danger"
+              icon={Send}
               disabled={selectedBlindboxItems.length === 0}
               onClick={() => {
                 onAddBatchToPoisonPack(selectedBlindboxItems);
                 setSelectedBlindboxIds(new Set());
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#FF5533] disabled:opacity-40 text-white font-semibold text-xs cursor-pointer disabled:cursor-not-allowed"
             >
-              <Send className="w-3.5 h-3.5" />
               {t.armory.sendSelectedToPack} ({selectedBlindboxItems.length})
-            </button>
-            <button
-              type="button"
-              onClick={handleSealSelectedAndCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#FFE800] text-[#0B0E11] font-semibold text-xs cursor-pointer"
-            >
-              <Copy className="w-3.5 h-3.5" />
-              {t.armory.sealSelectedAndCopy} (
-              {selectedBlindboxItems.length > 0
-                ? selectedBlindboxItems.length
-                : blindboxItems.length}
-              )
-            </button>
-            <button
-              type="button"
-              onClick={handleRandomPickThree}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0B0E11] border border-[#FF5533]/60 text-[#FFE800] text-xs cursor-pointer ml-auto"
-            >
-              <Dices className="w-3.5 h-3.5" />
+            </Button>
+            <Button size="sm" variant="primary" icon={Copy} onClick={handleSealSelectedAndCopy}>
+              {t.armory.sealSelectedAndCopy} ({selectedBlindboxItems.length > 0 ? selectedBlindboxItems.length : blindboxItems.length})
+            </Button>
+            <Button size="sm" variant="poison" icon={Dices} onClick={handleRandomPickThree} className="sm:ml-auto">
               {t.armory.randomPickToPack}
-            </button>
+            </Button>
           </div>
         )}
-      </div>
+      </Panel>
 
-      {/* Empty State */}
+      {/* List */}
       {activeList.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[#2A3442] bg-[#13181F]/60 p-10 text-center space-y-4">
-          <p className="text-sm text-gray-300">
-            {subTab === 'personal' ? t.armory.emptyPersonal : t.armory.emptyBlindbox}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={
-                subTab === 'personal' ? onLoadStarterPresets : onLoadBlindBoxPresets
-              }
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded font-semibold text-sm cursor-pointer ${
-                subTab === 'personal'
-                  ? 'bg-[#FFE800] text-[#0B0E11]'
-                  : 'bg-[#FF5533] text-white'
-              }`}
-            >
-              <Sparkles className="w-4 h-4" />
-              {subTab === 'personal'
-                ? t.armory.loadPresets
-                : t.armory.loadBlindboxPresets}
-            </button>
-            <button
-              type="button"
-              onClick={onGoToBuilder}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-[#FFE800] text-sm text-gray-200 cursor-pointer"
-            >
-              <Hammer className="w-4 h-4 text-[#FFE800]" />
-              {t.nav.builder}
-            </button>
-          </div>
-        </div>
+        <EmptyState
+          icon={isBlind ? Biohazard : Shield}
+          actions={
+            <>
+              <Button
+                variant={isBlind ? 'danger' : 'primary'}
+                icon={Sparkles}
+                onClick={isBlind ? onLoadBlindBoxPresets : onLoadStarterPresets}
+              >
+                {isBlind ? t.armory.loadBlindboxPresets : t.armory.loadPresets}
+              </Button>
+              <Button icon={Hammer} iconClassName="text-hd-yellow" onClick={onGoToBuilder}>
+                {t.nav.builder}
+              </Button>
+            </>
+          }
+          className="p-10"
+        >
+          {isBlind ? t.armory.emptyBlindbox : t.armory.emptyPersonal}
+        </EmptyState>
+      ) : filtered.length === 0 ? (
+        <EmptyState icon={Search}>{t.armory.noMatches}</EmptyState>
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
           {filtered.map((item) => {
             const isSelected = selectedBlindboxIds.has(item.id);
-            const itemAnalysis = analyzeLoadout(item, analyzerConfig);
-            const toxicity =
-              subTab === 'blindbox' ? itemAnalysis.toxicityScore : null;
+            const itemAnalysis = analyses.get(item.id);
+            const toxicity = isBlind ? itemAnalysis?.toxicityScore : undefined;
+            const otherCategory: ArmoryCategory = isBlind ? 'personal' : 'blindbox';
 
             return (
-              <div
+              <article
                 key={item.id}
-                className={`rounded-lg border p-4 space-y-3 transition-colors ${
-                  subTab === 'blindbox' && isSelected
-                    ? 'border-[#FF5533] bg-[#1a1518]'
-                    : 'border-[#2A3442] bg-[#13181F]'
+                className={`rounded-lg border p-3 sm:p-4 space-y-3 transition-colors ${
+                  isBlind && isSelected ? 'border-hd-hazard bg-hd-hazard/5' : 'border-hd-border bg-hd-surface'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    {subTab === 'blindbox' && (
+                  <div className="flex items-start gap-2 min-w-0">
+                    {isBlind && (
                       <button
                         type="button"
+                        role="checkbox"
+                        aria-checked={isSelected}
+                        aria-label={item.name}
                         onClick={() => toggleSelectBlindbox(item.id)}
-                        className="mt-0.5 text-[#FFE800] cursor-pointer shrink-0"
+                        className="mt-0.5 -ml-1 size-8 inline-flex items-center justify-center text-hd-yellow cursor-pointer shrink-0"
                       >
-                        {isSelected ? (
-                          <CheckSquare className="w-5 h-5" />
-                        ) : (
-                          <Square className="w-5 h-5 text-gray-500 hover:text-gray-300" />
-                        )}
+                        {isSelected ? <CheckSquare className="w-5 h-5" /> : <Square className="w-5 h-5 text-gray-400 hover:text-gray-200" />}
                       </button>
                     )}
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-tactical font-bold text-base text-[#FFE800]">
-                          {item.name}
-                        </h3>
-                        <span className="px-2 py-0.5 rounded bg-[#0B0E11] border border-[#2A3442] text-[11px] text-gray-300">
-                          {t.fronts[item.front]}
-                        </span>
-                        {itemAnalysis.tier && (
-                          <span className="px-1.5 py-0.5 rounded bg-[#0B0E11] border border-[#2A3442] text-[11px] font-tactical font-bold text-[#FFE800]">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <h3 className="font-tactical font-bold text-base text-hd-yellow mr-1">{item.name}</h3>
+                        {itemAnalysis?.tier && (
+                          <span
+                            title={t.analyzer.tierDesc[itemAnalysis.tier]}
+                            className={`hud-chamfer-sm px-1.5 py-0.5 border text-xs font-tactical font-black leading-none ${TIER_BADGE_STYLES[itemAnalysis.tier]}`}
+                          >
                             {t.analyzer.tierLabels[itemAnalysis.tier]}
                           </span>
                         )}
-                        {toxicity !== null && (
-                          <span className="px-2 py-0.5 rounded bg-[#FF5533]/20 border border-[#FF5533]/60 text-[11px] font-mono-tech text-amber-200">
-                            ☣️ {t.armory.toxicityBadge} {toxicity}
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-hd-bg border border-hd-border text-xs text-gray-300">
+                          <FrontIcon front={item.front} className="w-3 h-3" />
+                          {t.fronts[item.front]}
+                        </span>
+                        {toxicity !== undefined && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-hd-hazard/20 border border-hd-hazard/60 text-xs font-mono-tech text-amber-200">
+                            <Biohazard className="w-3 h-3" />
+                            {t.armory.toxicityBadge} {toxicity}
                           </span>
                         )}
                       </div>
-                      {item.note && (
-                        <p className="text-xs text-gray-300 italic mt-0.5">
-                          “{item.note}”
-                        </p>
-                      )}
+                      {item.note && <p className="text-xs text-gray-300 italic mt-1">“{item.note}”</p>}
                     </div>
                   </div>
 
-                  <button
-                    type="button"
+                  <IconButton
+                    icon={Star}
+                    label={t.armory.favoritesOnly}
+                    active={item.favorite}
+                    aria-pressed={!!item.favorite}
                     onClick={() => onToggleFavorite(item.id)}
-                    className={`p-1.5 rounded cursor-pointer shrink-0 ${
-                      item.favorite ? 'text-[#FFE800]' : 'text-gray-500 hover:text-gray-300'
-                    }`}
-                  >
-                    <Star className="w-4 h-4" fill={item.favorite ? 'currentColor' : 'none'} />
-                  </button>
+                    iconClassName={item.favorite ? 'fill-current' : ''}
+                  />
                 </div>
 
                 <LoadoutCardCompact loadout={item} lang={lang} />
 
-                <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#2A3442]">
-                  <button
-                    type="button"
-                    onClick={() => onLoadInBuilder(item)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#FFE800] text-[#0B0E11] font-semibold text-xs cursor-pointer"
-                  >
-                    <Hammer className="w-3.5 h-3.5" />
+                <div className="flex items-center gap-2 pt-2.5 border-t border-hd-border">
+                  <Button variant="primary" size="sm" icon={Hammer} onClick={() => onLoadInBuilder(item)}>
                     {t.armory.loadInBuilder}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onAddToPoisonPack(item)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#FF5533]/20 border border-[#FF5533] text-[#FFE800] text-xs cursor-pointer"
-                  >
-                    <Skull className="w-3.5 h-3.5" />
+                  </Button>
+                  <Button variant="poison" size="sm" icon={Skull} onClick={() => onAddToPoisonPack(item)}>
                     {t.armory.addToPoison}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onCopyToCategory(
-                        item,
-                        subTab === 'personal' ? 'blindbox' : 'personal'
-                      )
-                    }
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#0B0E11] border border-[#2A3442] hover:border-[#38BDF8] text-xs text-gray-200 cursor-pointer"
-                  >
-                    {subTab === 'personal'
-                      ? t.armory.copyToBlindbox
-                      : t.armory.copyToPersonal}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onDuplicate(item)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#0B0E11] border border-[#2A3442] text-xs text-gray-200 cursor-pointer"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                    {t.armory.duplicate}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      await navigator.clipboard.writeText(encodeLoadoutShareCode(item));
-                      onToast(t.common.copied);
-                    }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#0B0E11] border border-[#2A3442] text-xs text-gray-200 cursor-pointer"
-                  >
-                    {t.builder.copyShareCode}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => exportLoadoutCardPng(item, lang)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#0B0E11] border border-[#2A3442] text-xs text-gray-200 cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    PNG
-                  </button>
-
-                  {confirmDeleteId === item.id ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onDelete(item.id);
-                        setConfirmDeleteId(null);
-                      }}
-                      className="ml-auto px-2.5 py-1.5 rounded bg-red-600 text-white text-xs font-semibold cursor-pointer"
-                    >
-                      {t.armory.confirmDelete}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmDeleteId(item.id)}
-                      className="ml-auto p-1.5 rounded text-gray-500 hover:text-red-400 cursor-pointer"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  )}
+                  </Button>
+                  <div className="ml-auto">
+                    <Menu
+                      label={t.common.more}
+                      direction="up"
+                      items={[
+                        {
+                          label: isBlind ? t.armory.copyToPersonal : t.armory.copyToBlindbox,
+                          icon: ArrowRightLeft,
+                          onSelect: () => onCopyToCategory(item, otherCategory),
+                        },
+                        { label: t.armory.duplicate, icon: Files, onSelect: () => onDuplicate(item) },
+                        {
+                          label: t.common.copyShareLink,
+                          icon: Link2,
+                          onSelect: () =>
+                            copyAndToast(buildShareLink(encodeLoadoutShareCode(item)), t.common.linkCopied, t.common.copyFailed, onToast),
+                        },
+                        {
+                          label: t.builder.copyShareCode,
+                          icon: Copy,
+                          onSelect: () => copyAndToast(encodeLoadoutShareCode(item), t.common.copied, t.common.copyFailed, onToast),
+                        },
+                        { label: t.builder.exportPng, icon: Download, onSelect: () => exportLoadoutCardPng(item, lang) },
+                        { label: t.common.delete, icon: Trash2, danger: true, onSelect: () => onDelete(item.id) },
+                      ]}
+                    />
+                  </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

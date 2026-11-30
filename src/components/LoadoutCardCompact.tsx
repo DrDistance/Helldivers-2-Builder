@@ -1,3 +1,4 @@
+import { Lock } from 'lucide-react';
 import {
   armorById,
   boosterById,
@@ -98,10 +99,10 @@ export function LoadoutCardCompact({
               className={`rounded border p-2 flex flex-col items-center text-center gap-1 ${
                 isUnowned
                   ? 'border-amber-500/70 bg-amber-950/20'
-                  : 'border-[#2A3442] bg-[#0B0E11]/70'
+                  : 'border-hd-border bg-hd-bg/70'
               }`}
             >
-              <span className="text-[10px] uppercase tracking-wider text-gray-400">
+              <span className="text-[11px] uppercase tracking-wider text-gray-400">
                 {g.label}
               </span>
               <ItemIcon
@@ -116,7 +117,7 @@ export function LoadoutCardCompact({
               {g.sub && (
                 <span
                   title={g.subTitle}
-                  className="inline-flex items-center gap-1 text-[10px] text-[#FFE800] max-w-full"
+                  className="inline-flex items-center gap-1 text-[11px] text-hd-yellow max-w-full"
                 >
                   {g.subIcon && (
                     <ItemIcon
@@ -133,9 +134,10 @@ export function LoadoutCardCompact({
                 <button
                   type="button"
                   onClick={() => onReplaceUnowned?.(g.slot)}
-                  className="mt-0.5 px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 text-[10px] cursor-pointer"
+                  className="mt-0.5 px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 text-[11px] cursor-pointer"
                 >
-                  🔒 {onReplaceUnowned ? t.poison.replaceUnowned : t.common.unowned}
+                  <Lock className="inline w-3 h-3 mr-0.5 -mt-px" />
+                  {onReplaceUnowned ? t.poison.replaceUnowned : t.common.unowned}
                 </button>
               )}
             </div>
@@ -150,10 +152,10 @@ export function LoadoutCardCompact({
           const isUnowned = unownedSet.has(slot);
           const borderAccent =
             st?.permitType === 'offensive'
-              ? 'border-[#E84A3C]/50'
+              ? 'border-hd-red/50'
               : st?.permitType === 'defensive'
-                ? 'border-[#3FB950]/50'
-                : 'border-[#38BDF8]/50';
+                ? 'border-hd-green/50'
+                : 'border-hd-blue/50';
 
           return (
             <div
@@ -161,7 +163,7 @@ export function LoadoutCardCompact({
               className={`rounded border p-2 flex items-center gap-2 ${
                 isUnowned
                   ? 'border-amber-500/70 bg-amber-950/20'
-                  : `${st ? borderAccent : 'border-[#2A3442]'} bg-[#0B0E11]/80`
+                  : `${st ? borderAccent : 'border-hd-border'} bg-hd-bg/80`
               }`}
             >
               <ItemIcon
@@ -179,9 +181,10 @@ export function LoadoutCardCompact({
                   <button
                     type="button"
                     onClick={() => onReplaceUnowned?.(slot)}
-                    className="mt-1 px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 text-[10px] cursor-pointer block"
+                    className="mt-1 px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 text-[11px] cursor-pointer block"
                   >
-                    🔒 {onReplaceUnowned ? t.poison.replaceUnowned : t.common.unowned}
+                    <Lock className="inline w-3 h-3 mr-0.5 -mt-px" />
+                  {onReplaceUnowned ? t.poison.replaceUnowned : t.common.unowned}
                   </button>
                 )}
               </div>
