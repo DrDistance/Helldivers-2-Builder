@@ -3,15 +3,29 @@ import rawOverrides from './ratings-override.json';
 import rawZh from './zh-CN.json';
 import type { Lang } from '../i18n/ui';
 
+export type CombatFront = 'terminids' | 'automatons' | 'illuminate';
+
 export type RadarAxisKey =
   | 'crowdClear'
   | 'antiTank'
   | 'demolition'
   | 'control'
   | 'sustain'
-  | 'mobility';
+  | 'selfDefense';
 
 export type RadarScores = Record<RadarAxisKey, number>;
+export type FrontRadarMap = Record<CombatFront, RadarScores>;
+
+export interface SimBenchmark {
+  enemyZh: string;
+  enemyEn: string;
+  shots: number | null;
+  ttkS: number | null;
+  noteZh: string;
+  noteEn: string;
+}
+
+export type FrontSimMap = Record<CombatFront, SimBenchmark[]>;
 
 export interface ItemSource {
   type: string;
@@ -77,9 +91,10 @@ export interface WeaponCapabilities {
   demolition: boolean;
   crowdControl: boolean;
   elements: string[];
-  baseRadar: RadarScores;
+  baseRadarByFront: FrontRadarMap;
+  radarByFront: FrontRadarMap;
+  simBenchmarksByFront: FrontSimMap;
   baseChaos: number;
-  radar: RadarScores;
   chaos: number;
 }
 
@@ -113,9 +128,10 @@ export interface StratagemCapabilities {
   demolition: boolean;
   crowdControl: boolean;
   elements: string[];
-  baseRadar: RadarScores;
+  baseRadarByFront: FrontRadarMap;
+  radarByFront: FrontRadarMap;
+  simBenchmarksByFront: FrontSimMap;
   baseChaos: number;
-  radar: RadarScores;
   chaos: number;
 }
 
@@ -168,32 +184,55 @@ interface ZhEntry {
 
 type ZhMap = Record<string, Record<string, ZhEntry>>;
 
-type RatingOverrideEntry = Partial<RadarScores> & { chaos?: number };
+type RatingOverrideEntry = {
+  all?: Partial<RadarScores>;
+  terminids?: Partial<RadarScores>;
+  automatons?: Partial<RadarScores>;
+  illuminate?: Partial<RadarScores>;
+  chaos?: number;
+};
 const overrides = rawOverrides as {
   weapons?: Record<string, RatingOverrideEntry>;
   stratagems?: Record<string, RatingOverrideEntry>;
 };
 
+const COMBAT_FRONTS: CombatFront[] = ['terminids', 'automatons', 'illuminate'];
+
+function mergeRadar(base: RadarScores, ovAll?: Partial<RadarScores>, ovFront?: Partial<RadarScores>): RadarScores {
+  return {
+    crowdClear: ovFront?.crowdClear ?? ovAll?.crowdClear ?? base.crowdClear,
+    antiTank: ovFront?.antiTank ?? ovAll?.antiTank ?? base.antiTank,
+    demolition: ovFront?.demolition ?? ovAll?.demolition ?? base.demolition,
+    control: ovFront?.control ?? ovAll?.control ?? base.control,
+    sustain: ovFront?.sustain ?? ovAll?.sustain ?? base.sustain,
+    selfDefense: ovFront?.selfDefense ?? ovAll?.selfDefense ?? base.selfDefense,
+  };
+}
+
 function resolveRatings<
-  T extends { id: string; capabilities: { baseRadar: RadarScores; baseChaos: number; radar?: RadarScores; chaos?: number } }
+  T extends {
+    id: string;
+    capabilities: {
+      baseRadarByFront: FrontRadarMap;
+      baseChaos: number;
+      radarByFront?: FrontRadarMap;
+      chaos?: number;
+    };
+  }
 >(items: T[], overrideMap: Record<string, RatingOverrideEntry> | undefined): T[] {
   return items.map((item) => {
     const ov = overrideMap?.[item.id];
-    const base = item.capabilities.baseRadar;
-    const radar: RadarScores = {
-      crowdClear: ov?.crowdClear ?? base.crowdClear,
-      antiTank: ov?.antiTank ?? base.antiTank,
-      demolition: ov?.demolition ?? base.demolition,
-      control: ov?.control ?? base.control,
-      sustain: ov?.sustain ?? base.sustain,
-      mobility: ov?.mobility ?? base.mobility,
-    };
+    const base = item.capabilities.baseRadarByFront;
+    const radarByFront = {} as FrontRadarMap;
+    for (const f of COMBAT_FRONTS) {
+      radarByFront[f] = mergeRadar(base[f], ov?.all, ov?.[f]);
+    }
     const chaos = ov?.chaos ?? item.capabilities.baseChaos;
     return {
       ...item,
       capabilities: {
         ...item.capabilities,
-        radar,
+        radarByFront,
         chaos,
       },
     };

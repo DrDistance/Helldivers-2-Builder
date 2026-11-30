@@ -13,6 +13,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from combat_sim import simulate_stratagem_all_fronts, simulate_weapon_all_fronts
+
 BASE_URL = "https://helldivers-api.dionatha.com.br"
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "src" / "data"
@@ -88,6 +90,25 @@ NO_NEST_DEMO_IDS = {
     "eagle-cluster-bomb",
     "orbital-airburst-strike",
     "rs-422-railgun",
+    "arc-3-arc-thrower",
+    "ax-arc-3-k-9",
+    "md-6-anti-personnel-minefield",
+    "md-i4-incendiary-mines",
+    "md-17-anti-tank-mines",
+    "md-8-gas-mines",
+}
+
+MEME_ZERO_COMBAT_IDS = {
+    "orbital-confetti",
+    "eagle-fly-by",
+    "cqc-1-one-true-flag",
+}
+
+MINEFIELD_IDS = {
+    "md-6-anti-personnel-minefield",
+    "md-i4-incendiary-mines",
+    "md-17-anti-tank-mines",
+    "md-8-gas-mines",
 }
 
 
@@ -222,7 +243,14 @@ def detect_elements(item: dict) -> list[str]:
         for atk in (item.get("attacks") or [])
     )
     elements: list[str] = []
-    if "incendiary" in traits or "fire" in traits or "fire" in atk_types or "flame" in text or "napalm" in text or "thermite" in text:
+    if "beam" not in traits and (
+        "incendiary" in traits
+        or "fire" in traits
+        or "fire" in atk_types
+        or "flame" in text
+        or "napalm" in text
+        or "thermite" in text
+    ):
         elements.append("fire")
     if "caustic" in traits or "gas" in traits or "gas" in atk_types or "sterilizer" in text:
         elements.append("gas")
@@ -313,8 +341,6 @@ def compute_weapon_radar_and_chaos(item: dict, pen: str, demo: dict, elements: l
 
     dps_list = firearm.get("dps") or []
     dps = max((float(x) for x in dps_list if isinstance(x, (int, float))), default=0.0)
-    rpm_list = firearm.get("fireRateRpm") or []
-    rpm = max((float(x) for x in rpm_list if isinstance(x, (int, float))), default=0.0)
     cap = float(firearm.get("capacity") or throwable.get("capacity") or 1)
     spare = float(firearm.get("spareMagazines") or 0)
     ergo = float(firearm.get("ergonomics") or 55.0)
@@ -323,85 +349,98 @@ def compute_weapon_radar_and_chaos(item: dict, pen: str, demo: dict, elements: l
 
     # 1. crowdClear
     if cat == "throwable":
-        cc = 1.5
-        if has_aoe:
-            cc = 4.5 + min(3.5, max_radius * 0.45)
-        if "fire" in elements or "gas" in elements:
-            cc += 1.5
-        if "stun" in traits or "smoke" in item.get("id", ""):
-            cc = min(cc, 2.5)
+        if "stun" in traits or "smoke" in item.get("id", "") or "knife" in item.get("id", "") or "thermite" in item.get("id", ""):
+            cc = 1.2
+        elif has_aoe:
+            cc = min(6.5, 3.0 + min(2.5, max_radius * 0.35) + (0.8 if ("fire" in elements or "gas" in elements) else 0.0))
+        else:
+            cc = 1.5
     else:
-        cc = 2.5 + min(4.5, dps / 240.0)
+        cc = 1.2 + min(4.2, dps / 280.0)
+        if pen_rank == PEN_ORDER["medium"]:
+            cc += 0.9
+        elif pen_rank >= PEN_ORDER["heavy"]:
+            cc += 1.3
         if has_aoe:
-            cc += min(2.5, max_radius * 0.4)
+            cc += min(2.2, max_radius * 0.35)
         if "fire" in elements or "arc" in elements or "gas" in elements:
-            cc += 1.5
+            cc += 1.2
+        if cat == "primary" and 0 < dps < 450 and not has_aoe and pen_rank <= PEN_ORDER["light"]:
+            cc = min(cc, 3.8)
         if cat == "secondary":
-            cc *= 0.62
-        if "melee" in traits:
-            cc = max(cc, 4.0)
+            cc *= 0.52
+            if "melee" in traits:
+                cc = min(cc, 3.2)
+            if "stimulative" in traits:
+                cc = 0.5
 
     # 2. antiTank
     if pen_rank >= PEN_ORDER["anti_tank_i"]:
         at = 7.5 + min(2.5, (pen_rank - PEN_ORDER["anti_tank_i"]) * 0.8 + max_std / 2000.0)
     elif pen_rank == PEN_ORDER["heavy"]:
-        at = 4.8 + min(1.8, max_std / 450.0)
+        at = 4.5 + min(1.5, max_std / 450.0) if cat != "throwable" else 3.2
     elif pen_rank == PEN_ORDER["medium"]:
-        at = 2.6 + min(1.4, dps / 900.0)
+        at = 1.8 + min(1.5, dps / 900.0) if cat != "throwable" else 1.5
     else:
-        at = 1.0 + min(1.0, dps / 1200.0)
+        at = 0.5 + min(1.0, dps / 1100.0) if cat != "throwable" else 0.5
 
     # 3. demolition
     dm_val = demo["maxDemolition"]
     if dm_val >= 40:
-        dm = 8.5 + min(1.5, (dm_val - 40) / 20.0)
+        dm = 8.0 if cat != "throwable" else 7.5
     elif demo["hasExplosive20Demo"]:
-        dm = 7.2
-    elif dm_val >= 20:
-        dm = 5.5
+        dm = 7.0 if cat != "throwable" else 6.0
     elif demo["hasAp5Direct"]:
-        dm = 5.0
+        dm = 4.5
     else:
-        dm = 1.0 + min(1.5, dm_val / 15.0)
+        dm = 1.0 if cat != "throwable" else 0.8
 
     # 4. control
-    ctrl = 2.0 + min(3.5, max_stagger / 12.0)
+    ctrl = 1.5 + min(2.5, max_stagger / 16.0)
     if "stun" in traits:
-        ctrl += 4.2
+        ctrl += 3.5
     if "gas" in elements:
-        ctrl += 3.8
+        ctrl += 3.5
     if "arc" in elements:
-        ctrl += 2.5
+        ctrl += 2.2
     if "stimulative" in traits:
         ctrl += 5.0
     if "smoke" in item.get("id", ""):
-        ctrl += 4.5
+        ctrl += 4.0
 
     # 5. sustain
     if cat == "throwable":
-        sus = 3.5 + min(3.5, cap * 0.7)
-    elif "heat" in traits:
-        sus = 8.5
-    elif reload_kind == "rounds":
-        sus = 3.5 + min(3.5, spare / 20.0) + max(0.0, (2.5 - reload_s) * 0.6)
+        sus = 2.0 + min(3.5, cap * 0.65)
+    elif cat == "secondary":
+        if "heat" in traits:
+            sus = 7.5
+        elif cap <= 2 and spare <= 2:
+            sus = 1.5
+        elif "melee" in traits:
+            sus = 5.0
+        else:
+            sus = 2.0 + min(3.0, spare * 0.35) + min(1.0, cap / 20.0)
     else:
-        sus = 3.0 + min(3.5, spare * 0.45) + min(2.0, cap / 25.0) - max(0.0, (reload_s - 3.0) * 0.5)
-    if cat == "secondary" and cap <= 2 and spare <= 2:
-        sus = min(sus, 2.0)
+        if "heat" in traits:
+            sus = 7.8
+        elif reload_kind == "rounds":
+            sus = 2.2 + min(3.0, spare / 25.0) + max(0.0, (2.2 - reload_s) * 0.5)
+        else:
+            sus = 2.0 + min(3.2, spare * 0.35) + min(1.5, cap / 35.0) - max(0.0, (reload_s - 2.2) * 0.65)
 
-    # 6. mobility
+    # 6. selfDefense
     if cat == "throwable":
-        mob = 7.0
+        mob = 4.5
+    elif cat == "secondary":
+        mob = 3.5 + min(2.5, ergo / 30.0)
     else:
-        mob = 3.5 + min(3.5, ergo / 22.0)
+        mob = 2.5 + min(3.0, ergo / 25.0)
         if "one-handed" in traits:
-            mob += 2.2
+            mob += 1.4
         if "suppressed" in traits:
-            mob += 0.8
-        if "melee" in traits:
-            mob += 1.0
-        if rpm >= 500 and ergo >= 55:
             mob += 0.5
+        if has_aoe and max_radius >= 5.0:
+            mob -= 1.0
 
     # chaos
     chaos = 0.0
@@ -422,12 +461,38 @@ def compute_weapon_radar_and_chaos(item: dict, pen: str, demo: dict, elements: l
         "demolition": clamp(dm),
         "control": clamp(ctrl),
         "sustain": clamp(sus),
-        "mobility": clamp(mob),
+        "selfDefense": clamp(mob),
     }
     return radar, clamp(chaos)
 
 
 def compute_stratagem_radar_and_chaos(item: dict, pen: str, demo: dict, elements: list[str]) -> tuple[dict, float]:
+    item_id = item.get("id") or ""
+    if item_id in MEME_ZERO_COMBAT_IDS:
+        return (
+            {
+                "crowdClear": 0.5,
+                "antiTank": 0.5,
+                "demolition": 0.5,
+                "control": 0.5,
+                "sustain": 3.0,
+                "selfDefense": 3.0,
+            },
+            0.0,
+        )
+    if item_id == "fx-12-shield-generator-relay":
+        return (
+            {
+                "crowdClear": 0.5,
+                "antiTank": 0.5,
+                "demolition": 0.5,
+                "control": 8.5,
+                "sustain": 6.0,
+                "selfDefense": 3.0,
+            },
+            0.0,
+        )
+
     kind = item.get("kind") or ""
     permit = item.get("permitType") or ""
     traits = set(item.get("traitIds") or [])
@@ -435,56 +500,73 @@ def compute_stratagem_radar_and_chaos(item: dict, pen: str, demo: dict, elements
     max_std, max_radius, max_stagger, has_aoe = _attack_stats(item)
     cd = float(item.get("cooldownS") or 120.0)
     uses = item.get("uses")
-    text = f"{item.get('id', '')} {item.get('name', '')}".lower()
+    text = f"{item_id} {item.get('name', '')}".lower()
 
     # 1. crowdClear
     if kind in ("eagle", "orbital"):
-        cc = 5.0 + min(3.5, max_radius * 0.25)
-        if "fire" in elements or "gas" in elements or "cluster" in text or "airburst" in text or "gatling" in text:
-            cc += 2.0
-        if "smoke" in text or "ems" in text:
-            cc = 1.5
-    elif kind == "sentry":
-        cc = 6.0 if "anti-personnel" in traits or "gatling" in text or "machine-gun" in text or "flame" in text or "tesla" in text else 4.5
-        if "ems" in text:
+        if item_id in ("orbital-precision-strike", "orbital-railcannon-strike"):
             cc = 2.0
+        elif "smoke" in text or "ems" in text:
+            cc = 0.5
+        else:
+            cc = 4.5 + min(3.2, max_radius * 0.22)
+            if "fire" in elements or "gas" in elements or "cluster" in text or "airburst" in text or "gatling" in text:
+                cc += 1.8
+    elif kind == "sentry":
+        cc = 6.2 if "anti-personnel" in traits or "gatling" in text or "machine-gun" in text or "flame" in text or "tesla" in text else 4.2
+        if "ems" in text:
+            cc = 0.5
     elif kind == "support_weapon":
-        cc = 4.0 + (2.5 if pen_rank <= PEN_ORDER["medium"] else 0.0) + (2.0 if "fire" in elements or "arc" in elements or "gas" in elements else 0.0)
-        if has_aoe and max_radius >= 4.0:
-            cc += 2.0
+        if item_id == "tx-41-sterilizer":
+            cc = 2.0
+        elif "flam" in item_id or "cremator" in item_id or "airburst" in item_id or "gl-21" in item_id:
+            cc = 8.0
+        elif "mg-" in item_id or "stalwart" in item_id or "maxigun" in item_id:
+            cc = 7.5
+        elif pen_rank >= PEN_ORDER["anti_tank_i"] and not has_aoe:
+            cc = 2.2
+        else:
+            cc = 4.5
     elif kind == "backpack":
-        cc = 6.0 if "guard-dog" in text or "rover" in text or "hot-dog" in text or "k-9" in text else 1.5
+        cc = 6.0 if "guard-dog" in text or "rover" in text or "hot-dog" in text or "k-9" in text else 1.0
         if "hellbomb" in text:
             cc = 8.0
     elif kind in ("emplacement", "vehicle"):
-        cc = 6.5
+        cc = 6.0
     else:
-        cc = 3.0
+        cc = 2.5
 
     # 2. antiTank
-    if pen_rank >= PEN_ORDER["anti_tank_i"]:
+    if "flam" in item_id or "cremator" in item_id:
+        at = 4.8
+    elif pen_rank >= PEN_ORDER["anti_tank_i"]:
         at = 7.2 + min(2.8, (pen_rank - PEN_ORDER["anti_tank_i"]) * 0.7 + max_std / 3000.0)
     elif pen_rank == PEN_ORDER["heavy"]:
-        at = 5.2 + min(1.5, max_std / 600.0)
+        at = 5.0 + min(1.5, max_std / 600.0)
     elif pen_rank == PEN_ORDER["medium"]:
-        at = 2.8
+        at = 2.5
     else:
-        at = 1.0
+        at = 0.8
     if "smoke" in text or "ems" in text:
         at = 0.5
 
     # 3. demolition
-    dm_val = demo["maxDemolition"]
-    if dm_val >= 50:
-        dm = 9.0 + min(1.0, (dm_val - 50) / 10.0)
-    elif dm_val >= 40:
-        dm = 8.2
-    elif demo["hasExplosive20Demo"]:
-        dm = 7.0
-    elif demo["hasAp5Direct"]:
-        dm = 5.5
+    if item_id in MINEFIELD_IDS:
+        dm = 1.0
+    elif item_id == "orbital-railcannon-strike":
+        dm = 3.5
     else:
-        dm = 1.2
+        dm_val = demo["maxDemolition"]
+        if dm_val >= 50:
+            dm = 9.0 + min(1.0, (dm_val - 50) / 10.0)
+        elif dm_val >= 40:
+            dm = 8.2
+        elif demo["hasExplosive20Demo"]:
+            dm = 7.0
+        elif demo["hasAp5Direct"]:
+            dm = 5.2
+        else:
+            dm = 1.0
 
     # 4. control
     ctrl = 2.0 + min(3.0, max_stagger / 20.0)
@@ -495,7 +577,7 @@ def compute_stratagem_radar_and_chaos(item: dict, pen: str, demo: dict, elements
     if "smoke" in text or "shield" in text:
         ctrl += 5.5
     if kind == "sentry":
-        ctrl += 2.5
+        ctrl += 2.2
 
     # 5. sustain
     if uses is not None and str(uses).isdigit() and int(uses) <= 3 and kind != "eagle":
@@ -505,25 +587,27 @@ def compute_stratagem_radar_and_chaos(item: dict, pen: str, demo: dict, elements
     elif "heat" in traits or kind == "backpack":
         sus = 8.0
     elif cd <= 90:
-        sus = 7.8
+        sus = 7.5
     elif cd <= 180:
         sus = 6.0
     else:
         sus = 4.5
 
-    # 6. mobility
-    if "jump" in text or "hover" in text or "warp" in text or "frv" in text or kind == "vehicle":
-        mob = 9.5
-    elif kind == "eagle":
-        mob = 7.8
-    elif "stationary-reload" in traits:
-        mob = 4.0
-    elif kind == "emplacement":
+    # 6. selfDefense
+    if "jump" in text or "hover" in text or "warp" in text or "frv" in text:
+        mob = 9.2
+    elif item_id.startswith("exo-"):
+        mob = 3.5
+    elif item_id in MINEFIELD_IDS or kind == "emplacement":
         mob = 2.5
+    elif kind == "eagle":
+        mob = 7.5
+    elif "stationary-reload" in traits:
+        mob = 3.5
     elif permit == "offensive" and cd <= 100:
-        mob = 7.2
+        mob = 6.8
     else:
-        mob = 5.5
+        mob = 5.2
 
     # chaos
     chaos = 0.0
@@ -550,7 +634,7 @@ def compute_stratagem_radar_and_chaos(item: dict, pen: str, demo: dict, elements
         "demolition": clamp(dm),
         "control": clamp(ctrl),
         "sustain": clamp(sus),
-        "mobility": clamp(mob),
+        "selfDefense": clamp(mob),
     }
     return radar, clamp(chaos)
 
@@ -561,7 +645,6 @@ def compute_weapon_capabilities(item: dict) -> dict:
     traits = set(item.get("traitIds") or [])
     elements = detect_elements(item)
     demo = compute_demolition_metrics(item, pen)
-    radar, chaos = compute_weapon_radar_and_chaos(item, pen, demo, elements)
 
     anti_tank = demo["hasAp5Direct"] or "anti-tank" in traits
     heavy_pen = anti_tank or pen == "heavy" or "heavy-armor-penetrating" in traits
@@ -579,22 +662,32 @@ def compute_weapon_capabilities(item: dict) -> dict:
         demo["hasExplosive20Demo"] = False
         demo["maxDemolition"] = 0
         demo["ap5ExplosiveDamage"] = 0
-        radar["antiTank"] = 0.5
-        radar["demolition"] = 0.5
     elif item_id in NON_AT_CHAFF_OR_GAS_IDS:
         anti_tank = False
         demo["hasAp5Direct"] = False
         demo["ap5ExplosiveDamage"] = 0
-        radar["antiTank"] = min(radar["antiTank"], 3.5)
 
     if item_id in NO_NEST_DEMO_IDS:
         demo["hasExplosive20Demo"] = False
         demo["maxDemolition"] = min(demo["maxDemolition"], 10)
         demolition = False
 
+    radar_by_front, benchmarks_by_front, chaos = simulate_weapon_all_fronts(
+        item, attack_penetration, demo, elements
+    )
+    if item_id in NON_COMBAT_UTILITY_IDS:
+        for f in radar_by_front:
+            radar_by_front[f]["antiTank"] = 0.5
+            radar_by_front[f]["demolition"] = 0.5
+    elif item_id in NON_AT_CHAFF_OR_GAS_IDS:
+        for f in radar_by_front:
+            radar_by_front[f]["antiTank"] = min(radar_by_front[f]["antiTank"], 3.5)
+
+    max_cc = max(r["crowdClear"] for r in radar_by_front.values())
+    max_ctrl = max(r["control"] for r in radar_by_front.values())
     crowd_control = (
-        radar["crowdClear"] >= 5.5
-        or radar["control"] >= 5.5
+        max_cc >= 5.5
+        or max_ctrl >= 5.5
         or "stun" in traits
         or "incendiary" in traits
         or "caustic" in traits
@@ -611,7 +704,8 @@ def compute_weapon_capabilities(item: dict) -> dict:
         "demolition": demolition,
         "crowdControl": crowd_control,
         "elements": elements,
-        "baseRadar": radar,
+        "baseRadarByFront": radar_by_front,
+        "simBenchmarksByFront": benchmarks_by_front,
         "baseChaos": chaos,
     }
 
@@ -622,7 +716,6 @@ def compute_stratagem_capabilities(item: dict) -> dict:
     traits = set(item.get("traitIds") or [])
     elements = detect_elements(item)
     demo = compute_demolition_metrics(item, pen)
-    radar, chaos = compute_stratagem_radar_and_chaos(item, pen, demo, elements)
 
     kind = item.get("kind") or ""
     permit = item.get("permitType") or ""
@@ -645,22 +738,32 @@ def compute_stratagem_capabilities(item: dict) -> dict:
         demo["hasExplosive20Demo"] = False
         demo["maxDemolition"] = 0
         demo["ap5ExplosiveDamage"] = 0
-        radar["antiTank"] = 0.5
-        radar["demolition"] = 0.5
     elif item_id in NON_AT_CHAFF_OR_GAS_IDS:
         anti_tank = False
         demo["hasAp5Direct"] = False
         demo["ap5ExplosiveDamage"] = 0
-        radar["antiTank"] = min(radar["antiTank"], 3.5)
 
     if item_id in NO_NEST_DEMO_IDS:
         demo["hasExplosive20Demo"] = False
         demo["maxDemolition"] = min(demo["maxDemolition"], 10)
         demolition = demo["hasAp5Direct"]
 
+    radar_by_front, benchmarks_by_front, chaos = simulate_stratagem_all_fronts(
+        item, attack_penetration, demo, elements
+    )
+    if item_id in NON_COMBAT_UTILITY_IDS:
+        for f in radar_by_front:
+            radar_by_front[f]["antiTank"] = 0.5
+            radar_by_front[f]["demolition"] = 0.5
+    elif item_id in NON_AT_CHAFF_OR_GAS_IDS:
+        for f in radar_by_front:
+            radar_by_front[f]["antiTank"] = min(radar_by_front[f]["antiTank"], 3.5)
+
+    max_cc = max(r["crowdClear"] for r in radar_by_front.values())
+    max_ctrl = max(r["control"] for r in radar_by_front.values())
     crowd_control = (
-        radar["crowdClear"] >= 5.5
-        or radar["control"] >= 5.5
+        max_cc >= 5.5
+        or max_ctrl >= 5.5
         or "stun" in traits
         or "incendiary" in traits
         or "caustic" in traits
@@ -681,7 +784,8 @@ def compute_stratagem_capabilities(item: dict) -> dict:
         "demolition": demolition,
         "crowdControl": crowd_control,
         "elements": elements,
-        "baseRadar": radar,
+        "baseRadarByFront": radar_by_front,
+        "simBenchmarksByFront": benchmarks_by_front,
         "baseChaos": chaos,
     }
 

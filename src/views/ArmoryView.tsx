@@ -442,9 +442,11 @@ export function ArmoryView({
                         <span className="px-2 py-0.5 rounded bg-[#0B0E11] border border-[#2A3442] text-[11px] text-gray-300">
                           {t.fronts[item.front]}
                         </span>
-                        <span className="px-1.5 py-0.5 rounded bg-[#0B0E11] border border-[#2A3442] text-[11px] font-tactical font-bold text-[#FFE800]">
-                          {t.analyzer.tierLabels[itemAnalysis.tier]}
-                        </span>
+                        {itemAnalysis.tier && (
+                          <span className="px-1.5 py-0.5 rounded bg-[#0B0E11] border border-[#2A3442] text-[11px] font-tactical font-bold text-[#FFE800]">
+                            {t.analyzer.tierLabels[itemAnalysis.tier]}
+                          </span>
+                        )}
                         {toxicity !== null && (
                           <span className="px-2 py-0.5 rounded bg-[#FF5533]/20 border border-[#FF5533]/60 text-[11px] font-mono-tech text-amber-200">
                             ☣️ {t.armory.toxicityBadge} {toxicity}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Lock, Search, X } from 'lucide-react';
+import { Flame, Lock, Radar, Search, X } from 'lucide-react';
 import {
   catalog,
   getItemEffect,
@@ -12,15 +12,19 @@ import {
   secondaryWeapons,
   stratagemById,
   throwableWeapons,
+  weaponById,
   type ArmorItem,
   type BoosterItem,
+  type CombatFront,
   type StratagemItem,
   type WeaponItem,
 } from '../data/catalog';
 import { UI_TEXT, type Lang } from '../i18n/ui';
-import type { WarbondProfile } from '../types/loadout';
+import type { FrontTag, WarbondProfile } from '../types/loadout';
+import { getItemDisplayTier } from '../utils/analyzer';
 import { isItemUnlocked } from '../utils/storage';
 import { ItemIcon } from './ItemIcon';
+import { RadarChart } from './RadarChart';
 import { StratagemArrows } from './StratagemArrows';
 
 export type PickerTarget =
@@ -36,6 +40,8 @@ interface EquipmentPickerModalProps {
   lang: Lang;
   profile: WarbondProfile;
   equippedStratagemIds: (string | null)[];
+  activeFront?: FrontTag;
+  currentSelectedId?: string | null;
   respectGameRules: boolean;
   onSelect: (id: string | null) => void;
   onClose: () => void;
@@ -46,6 +52,8 @@ export function EquipmentPickerModal({
   lang,
   profile,
   equippedStratagemIds,
+  activeFront = 'any',
+  currentSelectedId,
   respectGameRules,
   onSelect,
   onClose,
@@ -58,6 +66,12 @@ export function EquipmentPickerModal({
   const [weightFilter, setWeightFilter] = useState<string>('all');
   const [passiveFilter, setPassiveFilter] = useState<string>('all');
   const [hoveredPassiveId, setHoveredPassiveId] = useState<string | null>(null);
+  const [inspectedId, setInspectedId] = useState<string | null>(currentSelectedId ?? null);
+  const [sidebarFront, setSidebarFront] = useState<CombatFront | null>(
+    activeFront === 'terminids' || activeFront === 'automatons' || activeFront === 'illuminate'
+      ? activeFront
+      : null
+  );
 
   const slotTitle =
     target.type === 'stratagem'
@@ -156,13 +170,38 @@ export function EquipmentPickerModal({
     { id: 'defensive', label: lang === 'zh' ? '防御/炮台' : 'Defensive' },
   ];
 
+  const hasRadarSidebar =
+    target.type === 'primary' ||
+    target.type === 'secondary' ||
+    target.type === 'throwable' ||
+    target.type === 'stratagem';
+
+  const inspectedItem = useMemo(() => {
+    if (!hasRadarSidebar) return null;
+    if (target.type === 'stratagem') {
+      return (
+        (inspectedId ? stratagemById.get(inspectedId) : undefined) ??
+        filteredStratagems[0] ??
+        null
+      );
+    }
+    return (
+      (inspectedId ? weaponById.get(inspectedId) : undefined) ??
+      filteredWeapons[0] ??
+      null
+    );
+  }, [hasRadarSidebar, target.type, inspectedId, filteredStratagems, filteredWeapons]);
+
+  const penLabel = (pen: string) =>
+    (t.analyzer.penNames as Record<string, string>)[pen] || pen;
+
   return (
     <div
       className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl max-h-[88vh] flex flex-col rounded-lg border border-[#FFE800]/60 bg-[#13181F] shadow-2xl overflow-hidden"
+        className={`w-full ${hasRadarSidebar ? 'max-w-5xl' : 'max-w-4xl'} max-h-[88vh] flex flex-col rounded-lg border border-[#FFE800]/60 bg-[#13181F] shadow-2xl overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -379,8 +418,9 @@ export function EquipmentPickerModal({
           )}
         </div>
 
-        {/* Grid Results */}
-        <div className="flex-1 overflow-y-auto p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        {/* Grid Results + Optional Single-Item 6D Radar Sidebar */}
+        <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+          <div className="flex-1 overflow-y-auto p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 content-start">
           {target.type !== 'stratagem' &&
             target.type !== 'armor' &&
             target.type !== 'booster' &&
@@ -391,11 +431,15 @@ export function EquipmentPickerModal({
                 <button
                   key={w.id}
                   type="button"
+                  onMouseEnter={() => setInspectedId(w.id)}
+                  onFocus={() => setInspectedId(w.id)}
                   onClick={() => {
                     onSelect(w.id);
                     onClose();
                   }}
-                  className="text-left rounded-lg border border-[#2A3442] bg-[#0B0E11]/80 hover:border-[#FFE800] p-2.5 flex items-center gap-3 transition-colors cursor-pointer"
+                  className={`text-left rounded-lg border bg-[#0B0E11]/80 hover:border-[#FFE800] p-2.5 flex items-center gap-3 transition-colors cursor-pointer ${
+                    inspectedItem?.id === w.id ? 'border-[#FFE800]/70' : 'border-[#2A3442]'
+                  }`}
                 >
                   <ItemIcon
                     localIcon={w.localIcon}
@@ -411,8 +455,17 @@ export function EquipmentPickerModal({
                       {!unlocked && <Lock className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
                     </div>
                     {sub && <div className="text-[11px] text-gray-400 truncate">{sub}</div>}
-                    <div className="text-[11px] text-gray-500 mt-0.5 truncate">
-                      {w.source.label}
+                    <div className="flex items-center gap-1.5 text-[10px] text-gray-400 mt-0.5 truncate">
+                      <span className="px-1 rounded bg-[#1B222C] text-gray-300">
+                        {penLabel(w.capabilities.maxPenetration)}
+                      </span>
+                      {w.capabilities.chaos >= 5.0 && (
+                        <span className="inline-flex items-center gap-0.5 text-amber-300">
+                          <Flame className="w-2.5 h-2.5" />
+                          {w.capabilities.chaos.toFixed(1)}
+                        </span>
+                      )}
+                      <span className="truncate text-gray-500">{w.source.label}</span>
                     </div>
                   </div>
                 </button>
@@ -439,6 +492,8 @@ export function EquipmentPickerModal({
                   key={s.id}
                   type="button"
                   disabled={disabled}
+                  onMouseEnter={() => setInspectedId(s.id)}
+                  onFocus={() => setInspectedId(s.id)}
                   title={
                     isDup
                       ? t.picker.dupStratagem
@@ -450,7 +505,9 @@ export function EquipmentPickerModal({
                     onSelect(s.id);
                     onClose();
                   }}
-                  className={`text-left rounded-lg border border-[#2A3442] border-l-4 ${accent} bg-[#0B0E11]/80 p-2.5 flex items-center gap-3 transition-colors ${
+                  className={`text-left rounded-lg border border-l-4 ${accent} bg-[#0B0E11]/80 p-2.5 flex items-center gap-3 transition-colors ${
+                    inspectedItem?.id === s.id ? 'border-[#FFE800]/70' : 'border-[#2A3442]'
+                  } ${
                     disabled
                       ? 'opacity-40 cursor-not-allowed'
                       : 'hover:border-[#FFE800] cursor-pointer'
@@ -571,6 +628,146 @@ export function EquipmentPickerModal({
               {t.picker.noResults}
             </div>
           ) : null}
+          </div>
+
+          {hasRadarSidebar && inspectedItem && (
+            <div className="lg:w-72 border-t lg:border-t-0 lg:border-l border-[#2A3442] bg-[#0B0E11]/90 p-3.5 flex flex-col items-center gap-2.5 overflow-y-auto shrink-0">
+              <div className="w-full flex items-center justify-between text-xs font-tactical uppercase tracking-wider text-[#FFE800]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Radar className="w-3.5 h-3.5" />
+                  {t.analyzer.inspectSingleTitle}
+                </span>
+              </div>
+
+              <div className="w-full flex items-center gap-2.5">
+                <ItemIcon
+                  localIcon={inspectedItem.localIcon}
+                  remoteIcon={inspectedItem.remoteIcon}
+                  alt={inspectedItem.name}
+                  className="w-11 h-11 shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-semibold text-white truncate">
+                    {getItemName(
+                      target.type === 'stratagem' ? 'stratagems' : 'weapons',
+                      inspectedItem,
+                      lang
+                    )}
+                  </div>
+                  <div className="text-[11px] text-gray-400 truncate">
+                    {inspectedItem.name}
+                  </div>
+                </div>
+              </div>
+
+              {/* 3-Front Switcher */}
+              <div className="w-full grid grid-cols-3 gap-1">
+                {(
+                  [
+                    { id: 'terminids', label: lang === 'zh' ? '🪲 虫族' : '🪲 Bugs' },
+                    { id: 'automatons', label: lang === 'zh' ? '🤖 机器人' : '🤖 Bots' },
+                    { id: 'illuminate', label: lang === 'zh' ? '🛸 光能' : '🛸 Illum' },
+                  ] as const
+                ).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setSidebarFront(f.id)}
+                    className={`px-1.5 py-1 rounded text-[11px] font-medium cursor-pointer border ${
+                      sidebarFront === f.id
+                        ? 'bg-[#FFE800]/20 border-[#FFE800] text-[#FFE800]'
+                        : 'bg-[#13181F] border-[#2A3442] text-gray-400 hover:text-gray-200'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+
+              {sidebarFront ? (
+                <>
+                  <RadarChart
+                    radar={inspectedItem.capabilities.radarByFront[sidebarFront]}
+                    tier={getItemDisplayTier(
+                      inspectedItem.capabilities.radarByFront[sidebarFront],
+                      inspectedItem.capabilities.chaos
+                    )}
+                    lang={lang}
+                    size={196}
+                    compact
+                  />
+
+                  {inspectedItem.capabilities.simBenchmarksByFront[sidebarFront].length > 0 && (
+                    <div className="w-full rounded bg-[#13181F] border border-[#2A3442] p-2 space-y-1">
+                      <div className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+                        {t.analyzer.simBenchmarksTitle}
+                      </div>
+                      {inspectedItem.capabilities.simBenchmarksByFront[sidebarFront].map((bm, i) => (
+                        <div key={i} className="flex items-center justify-between text-[11px] gap-1">
+                          <span className="text-gray-300 truncate">
+                            {lang === 'zh' ? bm.enemyZh : bm.enemyEn}
+                            <span className="text-gray-500 ml-1">
+                              ({lang === 'zh' ? bm.noteZh : bm.noteEn})
+                            </span>
+                          </span>
+                          <span className="font-mono-tech text-[#FFE800] shrink-0">
+                            {bm.shots !== null && bm.ttkS !== null
+                              ? `${bm.shots}${lang === 'zh' ? '发' : 'x'} / ${bm.ttkS}s`
+                              : lang === 'zh'
+                                ? '无效'
+                                : 'N/A'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="w-full rounded border border-dashed border-[#364254] bg-[#13181F]/60 p-4 text-center text-xs text-gray-400">
+                  {t.analyzer.selectFrontForRadarTitle}
+                </div>
+              )}
+
+              <div className="w-full space-y-1.5 text-xs">
+                <div className="flex items-center justify-between font-mono-tech">
+                  <span className="text-gray-400">{t.analyzer.itemChaosLabel}</span>
+                  <span className="text-amber-300 font-bold">
+                    {inspectedItem.capabilities.chaos.toFixed(1)} / 10
+                  </span>
+                </div>
+                <div className="w-full h-1.5 bg-[#13181F] rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-[#FF7B00]"
+                    style={{ width: `${Math.min(100, inspectedItem.capabilities.chaos * 10)}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="w-full flex flex-wrap gap-1.5 text-[11px]">
+                <span className="px-2 py-0.5 rounded bg-[#13181F] border border-[#2A3442] text-gray-200">
+                  {t.analyzer.penLabel}: {penLabel(inspectedItem.capabilities.maxPenetration)}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-[#13181F] border border-[#2A3442] text-gray-200">
+                  {t.analyzer.demoForceLabel}: {inspectedItem.capabilities.maxDemolition}
+                </span>
+                {inspectedItem.capabilities.hasExplosive20Demo && (
+                  <span className="px-2 py-0.5 rounded bg-[#3FB950]/15 border border-[#3FB950]/40 text-[#3FB950]">
+                    {t.analyzer.demoBugHole}
+                  </span>
+                )}
+                {inspectedItem.capabilities.ap5ExplosiveDamage >= 500 && (
+                  <span className="px-2 py-0.5 rounded bg-[#38BDF8]/15 border border-[#38BDF8]/40 text-[#38BDF8]">
+                    {t.analyzer.demoIllumExp}
+                  </span>
+                )}
+                {inspectedItem.capabilities.bypassesJammer && (
+                  <span className="px-2 py-0.5 rounded bg-[#FF5533]/20 border border-[#FF5533]/50 text-amber-200">
+                    {t.analyzer.demoJammer}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

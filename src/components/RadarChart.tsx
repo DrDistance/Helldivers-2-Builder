@@ -15,9 +15,9 @@ const AXES: Array<{ key: RadarAxisKey; zh: string; en: string }> = [
   { key: 'crowdClear', zh: '清杂', en: 'Crowd' },
   { key: 'antiTank', zh: '反甲', en: 'AT' },
   { key: 'demolition', zh: '拆迁', en: 'Demo' },
-  { key: 'control', zh: '控防', en: 'Ctrl' },
+  { key: 'control', zh: '控场', en: 'Control' },
   { key: 'sustain', zh: '续航', en: 'Sustain' },
-  { key: 'mobility', zh: '机动', en: 'Mobil' },
+  { key: 'selfDefense', zh: '防身', en: 'Defense' },
 ];
 
 const TIER_COLORS: Record<LoadoutTier, { stroke: string; fill: string }> = {

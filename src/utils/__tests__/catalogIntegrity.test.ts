@@ -87,24 +87,46 @@ describe('catalog & localization integrity', () => {
     }
   });
 
-  it('has valid 0-10 baseRadar and chaos on all weapons/stratagems and accurate demolition metrics', () => {
-    const axes = ['crowdClear', 'antiTank', 'demolition', 'control', 'sustain', 'mobility'] as const;
+  it('has valid 0-10 baseRadarByFront and chaos on all weapons/stratagems and accurate demolition metrics', () => {
+    const fronts = ['terminids', 'automatons', 'illuminate'] as const;
+    const axes = ['crowdClear', 'antiTank', 'demolition', 'control', 'sustain', 'selfDefense'] as const;
     for (const w of catalog.weapons) {
       expect(w.capabilities.baseChaos).toBeGreaterThanOrEqual(0);
       expect(w.capabilities.baseChaos).toBeLessThanOrEqual(10);
-      for (const ax of axes) {
-        expect(w.capabilities.baseRadar[ax]).toBeGreaterThanOrEqual(0);
-        expect(w.capabilities.baseRadar[ax]).toBeLessThanOrEqual(10);
+      for (const f of fronts) {
+        for (const ax of axes) {
+          expect(w.capabilities.baseRadarByFront[f][ax]).toBeGreaterThanOrEqual(0);
+          expect(w.capabilities.baseRadarByFront[f][ax]).toBeLessThanOrEqual(10);
+        }
       }
     }
     for (const s of catalog.stratagems) {
       expect(s.capabilities.baseChaos).toBeGreaterThanOrEqual(0);
       expect(s.capabilities.baseChaos).toBeLessThanOrEqual(10);
-      for (const ax of axes) {
-        expect(s.capabilities.baseRadar[ax]).toBeGreaterThanOrEqual(0);
-        expect(s.capabilities.baseRadar[ax]).toBeLessThanOrEqual(10);
+      for (const f of fronts) {
+        for (const ax of axes) {
+          expect(s.capabilities.baseRadarByFront[f][ax]).toBeGreaterThanOrEqual(0);
+          expect(s.capabilities.baseRadarByFront[f][ax]).toBeLessThanOrEqual(10);
+        }
       }
     }
+
+    // Physics simulation sanity checks
+    const lib = weaponById.get('ar-23-liberator')!;
+    const pen = weaponById.get('ar-23p-liberator-penetrator')!;
+    const conc = weaponById.get('ar-23c-liberator-concussive')!;
+    expect(lib.capabilities.radarByFront.terminids.crowdClear).toBeGreaterThan(
+      pen.capabilities.radarByFront.terminids.crowdClear
+    );
+    expect(pen.capabilities.radarByFront.terminids.crowdClear).toBeGreaterThan(
+      conc.capabilities.radarByFront.terminids.crowdClear
+    );
+    expect(conc.capabilities.radarByFront.terminids.crowdClear).toBeLessThanOrEqual(3.0);
+    expect(weaponById.get('p-35-re-educator')!.capabilities.radarByFront.terminids.crowdClear).toBeLessThanOrEqual(2.5);
+    expect(stratagemById.get('flam-40-flamethrower')!.capabilities.radarByFront.terminids.crowdClear).toBeGreaterThan(
+      stratagemById.get('flam-40-flamethrower')!.capabilities.radarByFront.automatons.crowdClear + 2.5
+    );
+    expect(stratagemById.get('las-99-quasar-cannon')!.capabilities.radarByFront.terminids.antiTank).toBeGreaterThanOrEqual(7.5);
 
     expect(weaponById.get('gp-20-ultimatum')?.capabilities.maxDemolition).toBe(40);
     expect(weaponById.get('gp-20-ultimatum')?.capabilities.ap5ExplosiveDamage).toBeGreaterThanOrEqual(1500);
@@ -123,6 +145,14 @@ describe('catalog & localization integrity', () => {
     }
     for (const sid of Object.keys(ratingsOverride.stratagems)) {
       expect(stratagemById.has(sid), `Unknown override stratagem: ${sid}`).toBe(true);
+    }
+    const overrideWeapons = ratingsOverride.weapons as Record<string, unknown>;
+    const overrideStrats = ratingsOverride.stratagems as Record<string, unknown>;
+    for (const w of catalog.weapons) {
+      expect(Boolean(overrideWeapons[w.id]), `Missing audited override for weapon: ${w.id}`).toBe(true);
+    }
+    for (const s of catalog.stratagems) {
+      expect(Boolean(overrideStrats[s.id]), `Missing audited override for stratagem: ${s.id}`).toBe(true);
     }
   });
 });

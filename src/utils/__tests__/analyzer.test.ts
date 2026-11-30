@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createBlindBoxPresets, createStarterPresets } from '../../data/starterPresets';
+import { stratagemById, weaponById } from '../../data/catalog';
 import { analyzeLoadout } from '../analyzer';
-import { getDefaultAnalyzerConfig } from '../storage';
+import { randomizeLoadout } from '../randomizer';
+import { createAllUnlockedProfile, getDefaultAnalyzerConfig } from '../storage';
 import type { Loadout } from '../../types/loadout';
 
 describe('analyzer', () => {
@@ -136,6 +138,32 @@ describe('analyzer', () => {
     expect(hellbombRes.synergies).toContain('jammer_bypass');
   });
 
+  it('gates 6D radar and combat tier behind selecting a specific front (except chaos luan override)', () => {
+    const anyFrontKit: Loadout = {
+      id: 'any-front',
+      name: 'Any Front',
+      front: 'any',
+      tags: [],
+      primaryId: 'ar-23-liberator',
+      secondaryId: 'p-2-peacemaker',
+      throwableId: 'g-12-high-explosive',
+      armorId: 'b-01-tactical',
+      stratagemIds: ['eagle-500kg-bomb', 'orbital-precision-strike', 'mg-43-machine-gun', 'b-1-supply-pack'],
+      boosterId: 'hellpod-space-optimization',
+      createdAt: 1,
+      updatedAt: 1,
+    };
+    const anyRes = analyzeLoadout(anyFrontKit);
+    expect(anyRes.frontSelected).toBeNull();
+    expect(anyRes.radar).toBeNull();
+    expect(anyRes.tier).toBeNull();
+
+    const bugRes = analyzeLoadout({ ...anyFrontKit, front: 'terminids' });
+    expect(bugRes.frontSelected).toBe('terminids');
+    expect(bugRes.radar).not.toBeNull();
+    expect(bugRes.tier).not.toBeNull();
+  });
+
   it('grades chaos blind-box as luan, starter meta as shen/hang, and weak kit as lao', () => {
     const chaosPreset = createBlindBoxPresets()[0];
     const chaosRes = analyzeLoadout(chaosPreset);
@@ -167,5 +195,171 @@ describe('analyzer', () => {
     };
     const prisonRes = analyzeLoadout(prisonKit);
     expect(prisonRes.tier).toBe('lao');
+  });
+
+  it('never grades Concussive Liberator + Re-Educator + Arc Thrower as shen or hang, and keeps classic random shen < 25%', () => {
+    const userPrisonWith500: Loadout = {
+      id: 'user-prison-500',
+      name: 'User Prison + 500kg',
+      front: 'terminids',
+      tags: [],
+      primaryId: 'ar-23c-liberator-concussive',
+      secondaryId: 'p-35-re-educator',
+      throwableId: 'g-12-high-explosive',
+      armorId: 'b-01-tactical',
+      stratagemIds: ['arc-3-arc-thrower', 'eagle-500kg-bomb', 'a-mg-43-machine-gun-sentry', 'b-1-supply-pack'],
+      boosterId: 'hellpod-space-optimization',
+      createdAt: 1,
+      updatedAt: 1,
+    };
+    const res1 = analyzeLoadout(userPrisonWith500);
+    expect(['yong', 'lao']).toContain(res1.tier);
+    expect(res1.warnings).toContain('weak_primary');
+    expect(res1.warnings).toContain('weak_stratagem');
+
+    const userPrisonNo500: Loadout = {
+      ...userPrisonWith500,
+      stratagemIds: ['arc-3-arc-thrower', 'orbital-smoke-strike', 'a-m-23-ems-mortar-sentry', 'b-1-supply-pack'],
+    };
+    expect(analyzeLoadout(userPrisonNo500).tier).toBe('lao');
+
+    expect(weaponById.get('las-5-scythe')?.capabilities.elements).not.toContain('fire');
+
+    const profile = createAllUnlockedProfile();
+    let shenCount = 0;
+    for (let i = 0; i < 60; i++) {
+      const rolled = randomizeLoadout(userPrisonWith500, new Set(), profile, true, 'classic');
+      if (analyzeLoadout(rolled).tier === 'shen') shenCount++;
+    }
+    expect(shenCount).toBeLessThan(15);
+  });
+
+  it('enforces weakest-link bottleneck, anti-fake-AT, expendable compatibility, starter shen, and unbiased tactical spread', () => {
+    const single500Bug: Loadout = {
+      id: 'weakest-link-at',
+      name: 'Single 500kg AT',
+      front: 'terminids',
+      tags: [],
+      primaryId: 'sg-225ie-breaker-incendiary',
+      secondaryId: 'p-2-peacemaker',
+      throwableId: 'g-4-gas',
+      armorId: 'b-01-tactical',
+      stratagemIds: ['eagle-500kg-bomb', 'a-g-16-gatling-sentry', 'eagle-cluster-bomb', 'b-1-supply-pack'],
+      boosterId: 'hellpod-space-optimization',
+      createdAt: 1,
+      updatedAt: 1,
+    };
+    const weakAtRes = analyzeLoadout(single500Bug);
+    expect(['yong', 'lao']).toContain(weakAtRes.tier);
+    expect(weakAtRes.combatScore!).toBeLessThanOrEqual(65);
+
+    const fixedAtRes = analyzeLoadout({
+      ...single500Bug,
+      stratagemIds: ['eagle-500kg-bomb', 'a-g-16-gatling-sentry', 'eat-17-expendable-anti-tank', 'b-1-supply-pack'],
+    });
+    expect(['hang', 'shen']).toContain(fixedAtRes.tier);
+
+    const fakeAtKit: Loadout = {
+      id: 'fake-at-kit',
+      name: 'Fake AT',
+      front: 'terminids',
+      tags: [],
+      primaryId: 'm7s-smg',
+      secondaryId: 'p-11-stim-pistol',
+      throwableId: 'g-16-impact',
+      armorId: 'b-01-tactical',
+      stratagemIds: ['m-105-stalwart', 'm-104-incinerator-frv', 'eagle-gas-airstrike', 'sh-20-ballistic-shield-backpack'],
+      boosterId: null,
+      createdAt: 1,
+      updatedAt: 1,
+    };
+    const fakeAtRes = analyzeLoadout(fakeAtKit);
+    expect(fakeAtRes.tier).toBe('lao');
+    expect(fakeAtRes.combatScore!).toBeLessThan(45);
+
+    const permPlusExp = analyzeLoadout({
+      ...single500Bug,
+      stratagemIds: ['mg-43-machine-gun', 'eat-17-expendable-anti-tank', 'eagle-500kg-bomb', 'b-1-supply-pack'],
+    });
+    expect(permPlusExp.warnings).not.toContain('multiple_support_weapons');
+
+    const starters = createStarterPresets().map((p) => analyzeLoadout(p));
+    expect(starters[0].tier).toBe('shen');
+    expect(starters[0].combatScore!).toBeGreaterThanOrEqual(85);
+    expect(starters[2].tier).toBe('shen');
+    expect(starters[2].combatScore!).toBeGreaterThanOrEqual(85);
+    expect(['shen', 'hang']).toContain(starters[1].tier);
+    expect(starters[1].combatScore!).toBeGreaterThanOrEqual(80);
+
+    const profile = createAllUnlockedProfile();
+    const base: Loadout = { ...single500Bug, stratagemIds: [null, null, null, null] };
+    const tiersSeen = new Set<string>();
+    const scores: number[] = [];
+    let hangCount = 0;
+    for (let i = 0; i < 80; i++) {
+      const rolled = randomizeLoadout(base, new Set(), profile, true, 'tactical');
+      const res = analyzeLoadout(rolled);
+      tiersSeen.add(res.tier!);
+      scores.push(res.combatScore!);
+      if (res.tier === 'hang') hangCount++;
+    }
+    const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
+    const std = Math.sqrt(scores.reduce((a, b) => a + (b - mean) ** 2, 0) / scores.length);
+    expect(hangCount / 80).toBeLessThan(0.65);
+    expect(tiersSeen.size).toBeGreaterThanOrEqual(3);
+    expect(std).toBeGreaterThanOrEqual(10);
+  });
+
+  it('slashes trash melee weapons (<1.0) while exempting cqc-20-breaching-hammer', () => {
+    const saber = weaponById.get('cqc-2-saber')!;
+    const hammer = stratagemById.get('cqc-20-breaching-hammer')!;
+    expect(saber.capabilities.radarByFront.terminids.crowdClear).toBeLessThan(1.0);
+    expect(saber.capabilities.radarByFront.terminids.selfDefense).toBeLessThan(1.0);
+    expect(hammer.capabilities.radarByFront.terminids.antiTank).toBeGreaterThanOrEqual(7.0);
+    expect(hammer.capabilities.radarByFront.terminids.demolition).toBeGreaterThanOrEqual(6.5);
+  });
+
+  it('slashes tx-41-sterilizer and meme stratagems and caps loadout score', () => {
+    const base = createStarterPresets()[0];
+    const loadout: Loadout = {
+      ...base,
+      front: 'terminids',
+      stratagemIds: ['tx-41-sterilizer', 'eagle-500kg-bomb', 'orbital-napalm-barrage', 'ax-las-5-guard-dog-rover'],
+    };
+    const res = analyzeLoadout(loadout);
+    expect(res.combatScore).toBeLessThanOrEqual(65);
+    expect(res.combatBreakdown.some((b) => b.key === 'meme_strat')).toBe(true);
+  });
+
+  it('keeps ar-23c-liberator-concussive low on selfDefense and far below g-4-gas/s-11-speargun on control', () => {
+    const conc = weaponById.get('ar-23c-liberator-concussive')!;
+    const gas = weaponById.get('g-4-gas')!;
+    const spear = stratagemById.get('s-11-speargun')!;
+    expect(conc.capabilities.radarByFront.terminids.selfDefense).toBeLessThanOrEqual(1.5);
+    expect(conc.capabilities.radarByFront.terminids.control).toBeLessThan(4.0);
+    expect(gas.capabilities.radarByFront.terminids.control).toBeGreaterThanOrEqual(8.5);
+    expect(spear.capabilities.radarByFront.terminids.control).toBeGreaterThanOrEqual(8.0);
+  });
+
+  it('penalizes self-blast primary without close-range peel (eruptor + gp + rr) vs fixed eruptor loadout', () => {
+    const base = createStarterPresets()[0];
+    const trap: Loadout = {
+      ...base,
+      front: 'terminids',
+      armorId: 'b-01-tactical',
+      boosterId: 'hellpod-space-optimization',
+      primaryId: 'r-36-eruptor',
+      secondaryId: 'gp-31-grenade-pistol',
+      stratagemIds: ['gr-8-recoilless-rifle', 'eagle-500kg-bomb', 'orbital-gatling-barrage', 'a-mg-43-machine-gun-sentry'],
+    };
+    const fixed: Loadout = {
+      ...trap,
+      secondaryId: 'p-19-redeemer',
+      stratagemIds: ['las-99-quasar-cannon', 'sh-32-shield-generator-pack', 'eagle-500kg-bomb', 'orbital-gatling-barrage'],
+    };
+    const trapRes = analyzeLoadout(trap);
+    const fixedRes = analyzeLoadout(fixed);
+    expect(trapRes.radar!.selfDefense).toBeLessThan(6.0);
+    expect(fixedRes.radar!.selfDefense).toBeGreaterThan(trapRes.radar!.selfDefense + 1.5);
   });
 });

@@ -124,21 +124,18 @@ export function randomizeLoadout(
         .filter((s): s is NonNullable<typeof s> => Boolean(s));
       const supportCount = strats.filter((s) => s.kind === 'support_weapon').length;
       const backpackCount = strats.filter((s) => s.capabilities.usesBackpack).length;
-      const hasOffensive = strats.some((s) => s.permitType === 'offensive');
-      const analysis = analyzeLoadout(candidate, analyzerConfig);
+      const analysis = analyzeLoadout(
+        candidate.front === 'any' ? { ...candidate, front: 'terminids' } : candidate,
+        analyzerConfig
+      );
 
       let score = 0;
       if (supportCount <= 1) score += 2;
-      if (supportCount === 1) score += 1;
       if (backpackCount <= 1) score += 2;
-      if (hasOffensive) score += 1;
       if (analysis.capabilities.hasAntiTank) score += 2;
       if (analysis.capabilities.hasDemolition) score += 2;
-      if (analysis.radar.crowdClear >= 5.5) score += 1;
-      if (analysis.tier === 'shen' || analysis.tier === 'hang') score += 2;
-      if (analysis.tier === 'luan') score -= 2;
 
-      if (score >= 13) return candidate;
+      if (score >= 8) return candidate;
       if (score > bestScore) {
         bestScore = score;
         bestCandidate = candidate;

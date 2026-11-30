@@ -76,6 +76,7 @@ export function BuilderView({
   const [pickerTarget, setPickerTarget] = useState<PickerTarget | null>(null);
   const [showImportBox, setShowImportBox] = useState(false);
   const [importText, setImportText] = useState('');
+  const [inspectedSlot, setInspectedSlot] = useState<SlotKey | 'whole'>('whole');
 
   const toggleLock = (slot: SlotKey) => {
     setLockedSlots((prev) => {
@@ -446,6 +447,9 @@ export function BuilderView({
             lang={lang}
             config={analyzerConfig}
             onChangeConfig={onChangeAnalyzerConfig}
+            inspectedSlot={inspectedSlot}
+            onChangeInspectedSlot={setInspectedSlot}
+            onSelectFront={(f) => onChange({ ...loadout, front: f, updatedAt: Date.now() })}
           />
         </div>
 
@@ -573,6 +577,20 @@ export function BuilderView({
           lang={lang}
           profile={profile}
           equippedStratagemIds={loadout.stratagemIds}
+          activeFront={loadout.front}
+          currentSelectedId={
+            pickerTarget.type === 'primary'
+              ? loadout.primaryId
+              : pickerTarget.type === 'secondary'
+                ? loadout.secondaryId
+                : pickerTarget.type === 'throwable'
+                  ? loadout.throwableId
+                  : pickerTarget.type === 'armor'
+                    ? loadout.armorId
+                    : pickerTarget.type === 'booster'
+                      ? loadout.boosterId
+                      : loadout.stratagemIds[pickerTarget.slotIndex]
+          }
           respectGameRules={respectRules}
           onSelect={(id) => {
             if (pickerTarget.type === 'primary') onChange({ ...loadout, primaryId: id, updatedAt: Date.now() });

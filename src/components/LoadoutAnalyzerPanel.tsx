@@ -10,10 +10,19 @@ import {
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react';
+import {
+  getItemName,
+  stratagemById,
+  weaponById,
+  type CombatFront,
+  type FrontRadarMap,
+  type FrontSimMap,
+} from '../data/catalog';
 import { UI_TEXT, type Lang } from '../i18n/ui';
-import type { Loadout } from '../types/loadout';
+import type { Loadout, SlotKey } from '../types/loadout';
 import {
   analyzeLoadout,
+  getItemDisplayTier,
   type LoadoutTier,
   type SynergyCode,
   type WarningCode,
@@ -31,6 +40,9 @@ interface LoadoutAnalyzerPanelProps {
   compact?: boolean;
   config?: AnalyzerConfig;
   onChangeConfig?: (next: AnalyzerConfig) => void;
+  inspectedSlot?: SlotKey | 'whole';
+  onChangeInspectedSlot?: (slot: SlotKey | 'whole') => void;
+  onSelectFront?: (front: CombatFront) => void;
 }
 
 const SYNERGY_LABELS: Record<Lang, Record<SynergyCode, string>> = {
@@ -76,12 +88,65 @@ export function LoadoutAnalyzerPanel({
   compact = false,
   config,
   onChangeConfig,
+  inspectedSlot: controlledSlot,
+  onChangeInspectedSlot,
+  onSelectFront,
 }: LoadoutAnalyzerPanelProps) {
   const t = UI_TEXT[lang];
   const activeConfig = config ?? getDefaultAnalyzerConfig();
-  const analysis = analyzeLoadout(loadout, activeConfig);
+  const [previewFront, setPreviewFront] = useState<CombatFront | null>(null);
+  const effectiveLoadout =
+    loadout.front === 'any' && previewFront ? { ...loadout, front: previewFront } : loadout;
+  const analysis = analyzeLoadout(effectiveLoadout, activeConfig);
   const [showBreakdown, setShowBreakdown] = useState(false);
   const [showCustomize, setShowCustomize] = useState(false);
+  const [internalSlot, setInternalSlot] = useState<SlotKey | 'whole'>('whole');
+  const activeSlot = controlledSlot ?? internalSlot;
+  const setActiveSlot = (s: SlotKey | 'whole') => {
+    if (onChangeInspectedSlot) onChangeInspectedSlot(s);
+    else setInternalSlot(s);
+  };
+
+  const inspectableChips: Array<{
+    slot: SlotKey;
+    label: string;
+    item: {
+      id: string;
+      name: string;
+      capabilities: {
+        radarByFront: FrontRadarMap;
+        simBenchmarksByFront: FrontSimMap;
+        chaos: number;
+        maxPenetration: string;
+        maxDemolition: number;
+        hasExplosive20Demo: boolean;
+        ap5ExplosiveDamage: number;
+        bypassesJammer: boolean;
+      };
+    };
+    isStrat: boolean;
+  }> = [];
+
+  const primary = loadout.primaryId ? weaponById.get(loadout.primaryId) : undefined;
+  const secondary = loadout.secondaryId ? weaponById.get(loadout.secondaryId) : undefined;
+  const throwable = loadout.throwableId ? weaponById.get(loadout.throwableId) : undefined;
+  if (primary) inspectableChips.push({ slot: 'primary', label: t.slots.primary, item: primary, isStrat: false });
+  if (secondary) inspectableChips.push({ slot: 'secondary', label: t.slots.secondary, item: secondary, isStrat: false });
+  if (throwable) inspectableChips.push({ slot: 'throwable', label: t.slots.throwable, item: throwable, isStrat: false });
+  loadout.stratagemIds.forEach((id, idx) => {
+    const st = id ? stratagemById.get(id) : undefined;
+    if (st) {
+      inspectableChips.push({
+        slot: `stratagem${idx}` as SlotKey,
+        label: `#${idx + 1}`,
+        item: st,
+        isStrat: true,
+      });
+    }
+  });
+
+  const inspectedChip =
+    activeSlot !== 'whole' ? inspectableChips.find((c) => c.slot === activeSlot) : undefined;
 
   const warnText: Record<WarningCode, string> = {
     duplicate_stratagem: t.analyzer.warnDuplicateStratagem,
@@ -89,6 +154,8 @@ export function LoadoutAnalyzerPanel({
     backpack_conflict: t.analyzer.warnBackpackConflict,
     multiple_support_weapons: t.analyzer.warnMultipleSupportWeapons,
     shield_no_one_handed: t.analyzer.warnShieldNoOneHanded,
+    weak_primary: t.analyzer.warnWeakPrimary,
+    weak_stratagem: t.analyzer.warnWeakStratagem,
     no_anti_tank: t.analyzer.warnNoAntiTank,
     no_demolition: t.analyzer.warnNoDemolition,
     low_crowd_clear: t.analyzer.warnLowCrowdClear,
@@ -139,33 +206,120 @@ export function LoadoutAnalyzerPanel({
         </h3>
 
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono-tech text-gray-400">
-            {t.analyzer.combatScore}: <strong className="text-white">{analysis.combatScore}</strong>
-          </span>
-          <div
-            title={t.analyzer.tierDesc[analysis.tier]}
-            className={`px-2.5 py-0.5 rounded border-2 font-tactical font-black text-sm tracking-wider ${TIER_BADGE_STYLES[analysis.tier]}`}
-          >
-            {t.analyzer.tierLabels[analysis.tier]}
-            {analysis.tier === 'luan' && (
-              <span className="ml-1.5 text-[10px] font-normal opacity-90">
-                ({t.analyzer.baseTierPrefix}:{t.analyzer.tierLabels[analysis.combatTier]})
-              </span>
-            )}
-          </div>
+          {analysis.combatScore !== null && (
+            <span className="text-[11px] font-mono-tech text-gray-400">
+              {t.analyzer.combatScore}: <strong className="text-white">{analysis.combatScore}</strong>
+            </span>
+          )}
+          {analysis.tier && (
+            <div
+              title={t.analyzer.tierDesc[analysis.tier]}
+              className={`px-2.5 py-0.5 rounded border-2 font-tactical font-black text-sm tracking-wider ${TIER_BADGE_STYLES[analysis.tier]}`}
+            >
+              {t.analyzer.tierLabels[analysis.tier]}
+              {analysis.tier === 'luan' && analysis.combatTier && (
+                <span className="ml-1.5 text-[10px] font-normal opacity-90">
+                  ({t.analyzer.baseTierPrefix}:{t.analyzer.tierLabels[analysis.combatTier]})
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
+      {/* Single-Item vs Whole-Loadout Radar Switcher */}
+      {!compact && analysis.frontSelected && inspectableChips.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setActiveSlot('whole')}
+            className={`px-2 py-1 rounded text-[11px] font-medium cursor-pointer border ${
+              !inspectedChip
+                ? 'bg-[#FFE800]/20 border-[#FFE800] text-[#FFE800]'
+                : 'bg-[#0B0E11] border-[#2A3442] text-gray-400 hover:text-gray-200'
+            }`}
+          >
+            {t.analyzer.viewWholeLoadout}
+          </button>
+          {inspectableChips.map((c) => {
+            const active = inspectedChip?.slot === c.slot;
+            return (
+              <button
+                key={c.slot}
+                type="button"
+                onClick={() => setActiveSlot(active ? 'whole' : c.slot)}
+                className={`px-2 py-1 rounded text-[11px] cursor-pointer border truncate max-w-[140px] ${
+                  active
+                    ? 'bg-[#38BDF8]/20 border-[#38BDF8] text-[#38BDF8] font-semibold'
+                    : 'bg-[#0B0E11] border-[#2A3442] text-gray-400 hover:text-gray-200'
+                }`}
+              >
+                {c.label}: {getItemName(c.isStrat ? 'stratagems' : 'weapons', c.item, lang)}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Radar + Metrics Grid */}
       <div className={`flex ${compact ? 'flex-row items-center gap-3' : 'flex-col sm:flex-row items-center gap-4'}`}>
-        <RadarChart
-          radar={analysis.radar}
-          reference={analysis.referenceRadar}
-          tier={analysis.tier}
-          lang={lang}
-          size={compact ? 168 : 228}
-          compact={compact}
-        />
+        {analysis.frontSelected && analysis.radar ? (
+          <RadarChart
+            radar={
+              inspectedChip
+                ? inspectedChip.item.capabilities.radarByFront[analysis.frontSelected]
+                : analysis.radar
+            }
+            reference={inspectedChip ? analysis.radar : (analysis.referenceRadar ?? undefined)}
+            tier={
+              inspectedChip
+                ? getItemDisplayTier(
+                    inspectedChip.item.capabilities.radarByFront[analysis.frontSelected],
+                    inspectedChip.item.capabilities.chaos
+                  )
+                : (analysis.tier ?? 'yong')
+            }
+            lang={lang}
+            size={compact ? 168 : 228}
+            compact={compact}
+          />
+        ) : (
+          <div
+            className={`rounded-lg border border-dashed border-[#364254] bg-[#0B0E11]/80 p-3 flex flex-col items-center justify-center text-center gap-2 shrink-0 ${
+              compact ? 'w-[168px] min-h-[140px]' : 'w-[228px] min-h-[200px]'
+            }`}
+          >
+            <div className="text-xs font-semibold text-[#FFE800]">
+              {t.analyzer.selectFrontForRadarTitle}
+            </div>
+            {!compact && (
+              <p className="text-[11px] text-gray-400 leading-snug">
+                {t.analyzer.selectFrontForRadarDesc}
+              </p>
+            )}
+            <div className="flex flex-col w-full gap-1.5 pt-1">
+              {(
+                [
+                  { id: 'terminids', icon: '🪲' },
+                  { id: 'automatons', icon: '🤖' },
+                  { id: 'illuminate', icon: '🛸' },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => {
+                    if (onSelectFront) onSelectFront(f.id);
+                    else setPreviewFront(f.id);
+                  }}
+                  className="w-full px-2 py-1 rounded bg-[#13181F] border border-[#2A3442] hover:border-[#FFE800] text-xs text-gray-200 cursor-pointer"
+                >
+                  {f.icon} {t.fronts[f.id]}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="flex-1 w-full space-y-2.5">
           {/* Toxicity Bar */}
@@ -255,6 +409,36 @@ export function LoadoutAnalyzerPanel({
         </div>
       </div>
 
+      {/* Single-Item Simulated Benchmarks */}
+      {!compact &&
+        inspectedChip &&
+        analysis.frontSelected &&
+        inspectedChip.item.capabilities.simBenchmarksByFront[analysis.frontSelected].length > 0 && (
+          <div className="rounded bg-[#0B0E11] border border-[#2A3442] px-3 py-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+            <span className="text-[11px] font-semibold text-gray-400">
+              {t.analyzer.simBenchmarksTitle}:
+            </span>
+            {inspectedChip.item.capabilities.simBenchmarksByFront[analysis.frontSelected].map(
+              (bm, i) => (
+                <span key={i} className="text-gray-300">
+                  {lang === 'zh' ? bm.enemyZh : bm.enemyEn}
+                  <span className="text-gray-500 ml-0.5">
+                    ({lang === 'zh' ? bm.noteZh : bm.noteEn})
+                  </span>
+                  :{' '}
+                  <strong className="font-mono-tech text-[#FFE800]">
+                    {bm.shots !== null && bm.ttkS !== null
+                      ? `${bm.shots}${lang === 'zh' ? '发' : 'x'}/${bm.ttkS}s`
+                      : lang === 'zh'
+                        ? '无效'
+                        : 'N/A'}
+                  </strong>
+                </span>
+              )
+            )}
+          </div>
+        )}
+
       {/* Synergies */}
       {!compact && analysis.synergies.length > 0 && (
         <div className="space-y-1">
@@ -310,7 +494,43 @@ export function LoadoutAnalyzerPanel({
           </div>
 
           {showBreakdown && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-3 rounded bg-[#0B0E11] border border-[#2A3442] text-xs">
+            <div
+              className={`grid grid-cols-1 ${
+                analysis.combatScore !== null ? 'md:grid-cols-3' : 'md:grid-cols-2'
+              } gap-3 p-3 rounded bg-[#0B0E11] border border-[#2A3442] text-xs`}
+            >
+              {analysis.combatScore !== null && (
+                <div className="space-y-1">
+                  <div className="font-semibold text-gray-300 mb-1">
+                    {t.analyzer.combatScore} ({analysis.combatScore})
+                  </div>
+                  {analysis.combatBreakdown.length === 0 ? (
+                    <div className="text-gray-500">—</div>
+                  ) : (
+                    analysis.combatBreakdown.map((item) => (
+                      <div key={item.key} className="flex justify-between gap-2 text-gray-300">
+                        <span>{lang === 'zh' ? item.labelZh : item.labelEn}</span>
+                        <span
+                          className={`font-mono-tech ${
+                            item.key === 'base_power'
+                              ? 'text-[#FFE800]'
+                              : item.delta > 0
+                                ? 'text-[#3FB950]'
+                                : 'text-[#F85149]'
+                          }`}
+                        >
+                          {item.key === 'base_power'
+                            ? item.delta
+                            : item.delta > 0
+                              ? `+${item.delta}`
+                              : item.delta}
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+
               <div className="space-y-1">
                 <div className="font-semibold text-gray-300 mb-1">
                   {t.analyzer.toxicity} ({analysis.toxicityScore})

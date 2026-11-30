@@ -4,11 +4,16 @@ import {
   passiveById,
   stratagemById,
   weaponById,
+  type CombatFront,
   type RadarAxisKey,
   type RadarScores,
 } from '../data/catalog';
 import type { FrontTag, Loadout } from '../types/loadout';
 import { getDefaultAnalyzerConfig, type AnalyzerConfig } from './storage';
+
+export function isCombatFront(front: FrontTag): front is CombatFront {
+  return front === 'terminids' || front === 'automatons' || front === 'illuminate';
+}
 
 export type WarningCode =
   | 'duplicate_stratagem'
@@ -16,6 +21,8 @@ export type WarningCode =
   | 'backpack_conflict'
   | 'multiple_support_weapons'
   | 'shield_no_one_handed'
+  | 'weak_primary'
+  | 'weak_stratagem'
   | 'no_anti_tank'
   | 'no_demolition'
   | 'low_crowd_clear'
@@ -56,6 +63,7 @@ export interface DemolitionReport {
 }
 
 export interface LoadoutAnalysis {
+  frontSelected: CombatFront | null;
   capabilities: {
     hasAntiTank: boolean;
     hasHeavyPen: boolean;
@@ -67,12 +75,13 @@ export interface LoadoutAnalysis {
   synergies: SynergyCode[];
   toxicityScore: number;
   chaosScore: number;
-  combatScore: number;
-  tier: LoadoutTier;
-  combatTier: Exclude<LoadoutTier, 'luan'>;
-  radar: RadarScores;
-  referenceRadar: RadarScores;
+  combatScore: number | null;
+  tier: LoadoutTier | null;
+  combatTier: Exclude<LoadoutTier, 'luan'> | null;
+  radar: RadarScores | null;
+  referenceRadar: RadarScores | null;
   demolitionReport: DemolitionReport;
+  combatBreakdown: ScoreBreakdownItem[];
   toxicityBreakdown: ScoreBreakdownItem[];
   chaosBreakdown: ScoreBreakdownItem[];
 }
@@ -84,7 +93,7 @@ export const FRONT_REFERENCE_RADAR: Record<FrontTag, RadarScores> = {
     demolition: 6.8,
     control: 5.5,
     sustain: 6.5,
-    mobility: 6.5,
+    selfDefense: 6.5,
   },
   terminids: {
     crowdClear: 7.8,
@@ -92,7 +101,7 @@ export const FRONT_REFERENCE_RADAR: Record<FrontTag, RadarScores> = {
     demolition: 7.2,
     control: 6.0,
     sustain: 6.8,
-    mobility: 7.2,
+    selfDefense: 7.2,
   },
   automatons: {
     crowdClear: 5.8,
@@ -100,7 +109,7 @@ export const FRONT_REFERENCE_RADAR: Record<FrontTag, RadarScores> = {
     demolition: 7.2,
     control: 6.5,
     sustain: 6.2,
-    mobility: 6.0,
+    selfDefense: 6.0,
   },
   illuminate: {
     crowdClear: 7.8,
@@ -108,18 +117,9 @@ export const FRONT_REFERENCE_RADAR: Record<FrontTag, RadarScores> = {
     demolition: 6.8,
     control: 6.5,
     sustain: 6.8,
-    mobility: 7.0,
+    selfDefense: 7.0,
   },
 };
-
-const RADAR_AXES: RadarAxisKey[] = [
-  'crowdClear',
-  'antiTank',
-  'demolition',
-  'control',
-  'sustain',
-  'mobility',
-];
 
 function clamp(val: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, val));
@@ -129,15 +129,80 @@ function round1(val: number): number {
   return Math.round(clamp(val, 0, 10) * 10) / 10;
 }
 
-function aggregateAxis(values: number[]): number {
+export function getItemDisplayTier(radar: RadarScores, chaos: number): LoadoutTier {
+  if (chaos >= 7.0) return 'luan';
+  const vals = Object.values(radar);
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const primaryPeak = Math.max(
+    radar.crowdClear,
+    radar.antiTank,
+    radar.demolition,
+    radar.control,
+    radar.sustain >= 9.0 ? radar.sustain : 0,
+    radar.selfDefense >= 8.5 ? radar.selfDefense : 0
+  );
+  const score = primaryPeak * 0.72 + avg * 0.28;
+  if (score >= 7.5) return 'shen';
+  if (score >= 6.0) return 'hang';
+  if (score >= 4.4) return 'yong';
+  return 'lao';
+}
+
+const SELF_BURN_IDS = new Set([
+  'flam-66-torcher',
+  'p-72-crisper',
+  'flam-40-flamethrower',
+  'b-flam-80-cremator',
+  'las-17-double-edge-sickle',
+  'ax-flam-75-hot-dog',
+  'g-8-immolation',
+  'smg-flam-34-stoker',
+]);
+
+const SELF_GAS_IDS = new Set(['tx-41-sterilizer', 'ax-tx-13-dog-breath']);
+
+const SELF_ARC_IDS = new Set([
+  'arc-3-arc-thrower',
+  'ax-arc-3-k-9',
+  'a-arc-3-tesla-tower',
+  'gl-52-de-escalator',
+  'g-31-arc',
+]);
+
+const GUARD_DOG_IDS = new Set([
+  'ax-ar-23-guard-dog',
+  'ax-las-5-rover',
+  'ax-flam-75-hot-dog',
+  'ax-arc-3-k-9',
+]);
+
+const DEDICATED_AT_EXTRA_IDS = new Set([
+  'e-at-12-anti-tank-emplacement',
+  'td-220-bastion-mk-xvi',
+]);
+
+function aggregateWeighted(values: number[], weights: number[]): number {
   if (values.length === 0) return 0;
   const sorted = [...values].sort((a, b) => b - a);
-  const weights = [0.72, 0.24, 0.12, 0.06, 0.03];
   let sum = 0;
   for (let i = 0; i < sorted.length && i < weights.length; i++) {
     sum += sorted[i] * weights[i];
   }
-  return round1(sum);
+  return sum;
+}
+
+function weightedPowerMean(
+  pairs: Array<[number, number]>,
+  p: number,
+  floor: number
+): number {
+  let wSum = 0;
+  let acc = 0;
+  for (const [val, w] of pairs) {
+    wSum += w;
+    acc += w * Math.pow(Math.max(floor, val), p);
+  }
+  return Math.pow(acc / wSum, 1 / p);
 }
 
 export function analyzeLoadout(
@@ -158,6 +223,7 @@ export function analyzeLoadout(
   const weapons = [primary, secondary, throwable].filter(
     (w): w is NonNullable<typeof w> => Boolean(w)
   );
+  const allItemIds = new Set([...weapons.map((w) => w.id), ...strats.map((s) => s.id)]);
 
   // Elements
   const elementSet = new Set<string>();
@@ -181,6 +247,8 @@ export function analyzeLoadout(
   const maxAp5ExplosiveDamage = allCaps.reduce((m, c) => Math.max(m, c.ap5ExplosiveDamage), 0);
 
   const front = loadout.front || 'any';
+  const evalFront: CombatFront = isCombatFront(front) ? front : 'terminids';
+  const frontSelected: CombatFront | null = isCombatFront(front) ? front : null;
   const frontSatisfied =
     front === 'automatons' || front === 'illuminate'
       ? hasBugHoleClosing || hasAp5Outpost
@@ -202,108 +270,218 @@ export function analyzeLoadout(
   const hasDuplicateStratagem = new Set(stratIds).size < stratIds.length;
   const exosuitCount = strats.filter((s) => s.capabilities.isExosuit).length;
   const backpackCount = strats.filter((s) => s.capabilities.usesBackpack).length;
-  const supportWeaponCount = strats.filter((s) => s.kind === 'support_weapon').length;
+  const nonExpSupportCount = strats.filter(
+    (s) => s.kind === 'support_weapon' && !s.traitIds.includes('expendable')
+  ).length;
   const hasShield = strats.some(
     (s) => s.id === 'sh-20-ballistic-shield-backpack' || s.id === 'sh-51-directional-shield'
   );
   const hasOneHandedWeapon = weapons.some((w) => w.traitIds.includes('one-handed'));
 
-  // Aggregate 6D Radar (discount conflicting 2nd+ backpacks/support weapons)
-  const axisBuckets: Record<RadarAxisKey, number[]> = {
-    crowdClear: [],
-    antiTank: [],
-    demolition: [],
-    control: [],
-    sustain: [],
-    mobility: [],
-  };
-
-  for (const w of weapons) {
-    for (const ax of RADAR_AXES) {
-      axisBuckets[ax].push(w.capabilities.radar[ax]);
-    }
-  }
-
+  // Stratagem conflict factors (only 2nd+ backpack or 2nd+ permanent support weapon)
+  const stratFactors: number[] = [];
   let seenBackpack = false;
-  let seenSupport = false;
+  let seenNonExpSupport = false;
   for (const s of strats) {
     let factor = 1.0;
     if (s.capabilities.usesBackpack) {
-      if (seenBackpack) factor *= 0.35;
+      if (seenBackpack) factor *= 0.30;
       seenBackpack = true;
     }
-    if (s.kind === 'support_weapon') {
-      if (seenSupport) factor *= 0.35;
-      seenSupport = true;
+    if (s.kind === 'support_weapon' && !s.traitIds.includes('expendable')) {
+      if (seenNonExpSupport) factor *= 0.30;
+      seenNonExpSupport = true;
     }
-    for (const ax of RADAR_AXES) {
-      axisBuckets[ax].push(s.capabilities.radar[ax] * factor);
+    stratFactors.push(factor);
+  }
+
+  // 1. Crowd Clear: personal always-available chassis + full depth
+  const chassisCCVals: number[] = [];
+  if (primary) chassisCCVals.push(primary.capabilities.radarByFront[evalFront].crowdClear);
+  if (secondary) chassisCCVals.push(secondary.capabilities.radarByFront[evalFront].crowdClear * 0.80);
+  strats.forEach((s, idx) => {
+    const isPermSupport = s.kind === 'support_weapon' && !s.traitIds.includes('expendable');
+    if (isPermSupport || GUARD_DOG_IDS.has(s.id)) {
+      chassisCCVals.push(s.capabilities.radarByFront[evalFront].crowdClear * stratFactors[idx]);
     }
+  });
+  chassisCCVals.sort((a, b) => b - a);
+  const chassisCC = clamp((chassisCCVals[0] ?? 0) + (chassisCCVals[1] ?? 0) * 0.10, 0, 10);
+
+  const allCC = [
+    ...weapons.map((w) => w.capabilities.radarByFront[evalFront].crowdClear),
+    ...strats.map((s, idx) => s.capabilities.radarByFront[evalFront].crowdClear * stratFactors[idx]),
+  ];
+  const depthCC = aggregateWeighted(allCC, [0.56, 0.30, 0.14]);
+  const crowdClearScore = round1(Math.min(depthCC, chassisCC + 2.4) * 0.48 + chassisCC * 0.52);
+
+  // 2. Anti-Tank: dedicated AT backbone vs cooldown/backup redundancy
+  const allAT = [
+    ...weapons.map((w) => w.capabilities.radarByFront[evalFront].antiTank),
+    ...strats.map((s, idx) => s.capabilities.radarByFront[evalFront].antiTank * stratFactors[idx]),
+  ];
+  const maxItemAT = Math.max(0, ...allAT);
+  const hasDedicatedAT = strats.some((s, idx) => {
+    const at = s.capabilities.radarByFront[evalFront].antiTank * stratFactors[idx];
+    const isATPlatform = s.kind === 'support_weapon' || DEDICATED_AT_EXTRA_IDS.has(s.id);
+    return isATPlatform && at >= (evalFront === 'illuminate' ? 6.8 : 7.2);
+  });
+  const antiTankScore = round1(
+    aggregateWeighted(allAT, hasDedicatedAT ? [0.66, 0.24, 0.10] : [0.48, 0.34, 0.18])
+  );
+
+  // 3. Demolition: depth + front rules
+  const allDM = [
+    ...weapons.map((w) => w.capabilities.radarByFront[evalFront].demolition),
+    ...strats.map((s, idx) => s.capabilities.radarByFront[evalFront].demolition * stratFactors[idx]),
+  ];
+  let demolitionScore = round1(aggregateWeighted(allDM, [0.58, 0.28, 0.14]));
+  if ((front === 'terminids' || front === 'any') && !hasBugHoleClosing) {
+    demolitionScore = Math.min(demolitionScore, 2.2);
+  } else if ((front === 'automatons' || front === 'illuminate') && !frontSatisfied) {
+    demolitionScore = Math.min(demolitionScore, 2.2);
+  }
+  if (front === 'illuminate' && hasIlluminateExplosiveAdv) {
+    demolitionScore = round1(demolitionScore + 0.8);
+  }
+  if (hasHeavySideObjDemo) {
+    demolitionScore = round1(demolitionScore + 0.5);
+  }
+  if (front === 'automatons' && hasJammerBypass) {
+    demolitionScore = round1(demolitionScore + 0.8);
+  }
+
+  // 4. Control & Survival
+  const pid = passive?.id || '';
+  const bid = booster?.id || '';
+  const allCtrl = [
+    ...weapons.map((w) => w.capabilities.radarByFront[evalFront].control),
+    ...strats.map((s, idx) => s.capabilities.radarByFront[evalFront].control * stratFactors[idx]),
+  ];
+  let controlBonus = 0;
+  if (armor) {
+    controlBonus += clamp((armor.armorRating - 100) / 50, -0.5, 1.0);
+  }
+  if (pid === 'democracy-protects' || pid === 'extra-padding' || pid === 'fortified') {
+    controlBonus += 0.8;
+  }
+  if (bid === 'vitality-enhancement') controlBonus += 0.7;
+  const controlScore = round1(aggregateWeighted(allCtrl, [0.55, 0.30, 0.15]) + controlBonus);
+
+  // 5. Bottleneck Sustain
+  const primarySustain = primary?.capabilities.radarByFront[evalFront].sustain ?? 2.5;
+  const supportStrat = strats.find((s) => s.kind === 'support_weapon');
+  const avgStratSustain =
+    strats.length > 0
+      ? strats.reduce((sum, s) => sum + s.capabilities.radarByFront[evalFront].sustain, 0) / strats.length
+      : 3.0;
+  const workhorseStratSustain = supportStrat
+    ? supportStrat.capabilities.radarByFront[evalFront].sustain
+    : avgStratSustain;
+
+  let sustainScore =
+    primarySustain * 0.44 + workhorseStratSustain * 0.34 + avgStratSustain * 0.22;
+
+  const hasSupplyPack = strats.some((s) => s.id === 'b-1-supply-pack');
+  if (hasSupplyPack) sustainScore += 2.3;
+  if (strats.some((s) => s.id === 'm-103-supply-frv')) sustainScore += 1.0;
+  if (pid === 'siege-ready') sustainScore += 1.2;
+  if (pid === 'med-kit' || pid === 'engineering-kit') sustainScore += 0.6;
+  if (pid === 'peak-physique') sustainScore += 0.4;
+  if (bid === 'hellpod-space-optimization') sustainScore += 1.0;
+  if (bid === 'experimental-infusion') sustainScore += 0.5;
+
+  if (
+    primarySustain < 4.5 &&
+    !hasSupplyPack &&
+    pid !== 'siege-ready' &&
+    bid !== 'hellpod-space-optimization'
+  ) {
+    sustainScore -= (4.5 - primarySustain) * 0.65;
+  }
+  const lowSusStrats = strats.filter(
+    (s) => s.capabilities.radarByFront[evalFront].sustain <= 4.0
+  ).length;
+  if (lowSusStrats >= 2) sustainScore -= (lowSusStrats - 1) * 0.75;
+  if (backpackCount > 1 || nonExpSupportCount > 1) sustainScore -= 0.7;
+
+  // 6. Bottleneck Self-Defense (close-range peel, armor/pack/secondary safety, self-blast & stationary exposure)
+  const SELF_BLAST_PRIMARY_IDS = new Set([
+    'r-36-eruptor',
+    'cb-9-exploding-crossbow',
+    'plas-101-purifier',
+    'plas-1-scorcher',
+  ]);
+  const DEFENSIVE_PACK_IDS = new Set([
+    'sh-32-shield-generator-pack',
+    'sh-20-ballistic-shield-backpack',
+    'ax-las-5-guard-dog-rover',
+    'ax-ar-23-guard-dog',
+    'ax-tx-13-guard-dog-dog-breath',
+    'ax-arc-3-guard-dog-k-9',
+    'lift-850-jump-pack',
+    'lift-860-hover-pack',
+    'lift-182-warp-pack',
+  ]);
+
+  const primarySd = primary ? primary.capabilities.radarByFront[evalFront].selfDefense : 2.0;
+  const secondarySd = secondary ? secondary.capabilities.radarByFront[evalFront].selfDefense : 1.0;
+  const throwableSd = throwable ? throwable.capabilities.radarByFront[evalFront].selfDefense : 1.0;
+
+  let selfDefenseScore = Math.max(primarySd, secondarySd * 0.92);
+  if (secondarySd >= 5.0) {
+    selfDefenseScore += (secondarySd - 4.0) * 0.28;
+  }
+  if (throwableSd >= 5.0) {
+    selfDefenseScore += (throwableSd - 4.5) * 0.18;
+  }
+
+  let armorPackBonus = 0;
+  if (armor) {
+    if (armor.weight === 'light') armorPackBonus += 0.45;
+    else if (armor.weight === 'heavy') armorPackBonus -= 0.35;
+  }
+  const hasDefensivePack = strats.some((s) => DEFENSIVE_PACK_IDS.has(s.id));
+  if (hasDefensivePack) armorPackBonus += 1.1;
+  if (bid === 'experimental-infusion') armorPackBonus += 0.5;
+  if (bid === 'stamina-enhancement') armorPackBonus += 0.35;
+  if (bid === 'muscle-enhancement') armorPackBonus += 0.25;
+  if (pid === 'democracy-protects' || pid === 'fortified' || pid === 'med-kit') {
+    armorPackBonus += 0.35;
+  }
+  selfDefenseScore += clamp(armorPackBonus, -0.8, 2.0);
+
+  if (primary && SELF_BLAST_PRIMARY_IDS.has(primary.id)) {
+    if (secondarySd < 4.5 && !hasDefensivePack) {
+      selfDefenseScore -= 2.2;
+    }
+  }
+  const stationaryCount =
+    strats.filter((s) => s.traitIds.includes('stationary-reload')).length +
+    strats.filter((s) => s.capabilities.isExosuit || s.kind === 'emplacement').length;
+  if (stationaryCount > 0 && !hasDefensivePack) {
+    selfDefenseScore -= Math.min(1.5, stationaryCount * 0.55);
   }
 
   const radar: RadarScores = {
-    crowdClear: aggregateAxis(axisBuckets.crowdClear),
-    antiTank: aggregateAxis(axisBuckets.antiTank),
-    demolition: aggregateAxis(axisBuckets.demolition),
-    control: aggregateAxis(axisBuckets.control),
-    sustain: aggregateAxis(axisBuckets.sustain),
-    mobility: aggregateAxis(axisBuckets.mobility),
+    crowdClear: crowdClearScore,
+    antiTank: antiTankScore,
+    demolition: demolitionScore,
+    control: controlScore,
+    sustain: round1(sustainScore),
+    selfDefense: round1(selfDefenseScore),
   };
 
-  // Armor & Booster adjustments to Control / Sustain / Mobility
-  const pid = passive?.id || '';
-  const bid = booster?.id || '';
-
-  if (armor) {
-    const mobFromArmor = clamp((armor.speed - 450) / 35 + (armor.staminaRegen - 75) / 25, -1.0, 2.2);
-    const ctrlFromArmor = clamp((armor.armorRating - 100) / 40, -0.5, 1.5);
-    radar.mobility = round1(radar.mobility + mobFromArmor);
-    radar.control = round1(radar.control + ctrlFromArmor);
-  }
-  if (pid === 'med-kit' || pid === 'siege-ready' || pid === 'engineering-kit') {
-    radar.sustain = round1(radar.sustain + 1.0);
-  }
-  if (pid === 'democracy-protects' || pid === 'extra-padding' || pid === 'fortified') {
-    radar.control = round1(radar.control + 0.9);
-  }
-  if (pid === 'scout' || pid === 'peak-physique' || pid === 'servo-assisted') {
-    radar.mobility = round1(radar.mobility + 0.8);
-  }
-  if (bid === 'hellpod-space-optimization' || bid === 'experimental-infusion') {
-    radar.sustain = round1(radar.sustain + 1.0);
-  }
-  if (bid === 'stamina-enhancement' || bid === 'muscle-enhancement' || bid === 'dead-sprint') {
-    radar.mobility = round1(radar.mobility + 1.1);
-  }
-  if (bid === 'vitality-enhancement') {
-    radar.control = round1(radar.control + 0.9);
-  }
-
-  // Front-specific demolition radar adjustments
-  if ((front === 'terminids' || front === 'any') && !hasBugHoleClosing) {
-    radar.demolition = Math.min(radar.demolition, 3.0);
-  } else if ((front === 'automatons' || front === 'illuminate') && hasAp5Outpost) {
-    radar.demolition = Math.max(radar.demolition, 5.5);
-  }
-  if (front === 'illuminate' && hasIlluminateExplosiveAdv) {
-    radar.demolition = round1(radar.demolition + 1.2);
-  }
-  if (hasHeavySideObjDemo) {
-    radar.demolition = round1(radar.demolition + 0.8);
-  }
-  if (front === 'automatons' && hasJammerBypass) {
-    radar.demolition = round1(radar.demolition + 1.2);
-  }
-
   const hasAntiTank =
-    weapons.some((w) => w.capabilities.antiTank) ||
-    strats.some((s) => s.capabilities.antiTank);
+    evalFront === 'illuminate'
+      ? radar.antiTank >= 4.8 && maxItemAT >= 5.5
+      : radar.antiTank >= 5.0 && maxItemAT >= 6.0;
   const hasHeavyPen =
     hasAntiTank ||
     weapons.some((w) => w.capabilities.heavyPen) ||
     strats.some((s) => s.capabilities.heavyPen);
   const hasDemolition = frontSatisfied;
-  const hasCrowdControl = radar.crowdClear >= 5.5 || radar.control >= 6.0;
+  const hasCrowdControl = radar.crowdClear >= 5.8 || radar.control >= 6.2;
 
   // Synergies
   const synergies: SynergyCode[] = [];
@@ -338,8 +516,10 @@ export function analyzeLoadout(
     synergies.push('fire_double_edge');
   }
   if (
-    strats.some((s) => s.id === 'b-1-supply-pack') &&
+    hasSupplyPack &&
     (primary?.id === 'r-36-eruptor' ||
+      primary?.id === 'plas-1-scorcher' ||
+      primary?.id === 'sg-225ie-breaker-incendiary' ||
       secondary?.id === 'gp-20-ultimatum' ||
       strats.some((s) => s.kind === 'support_weapon' && !s.capabilities.usesBackpack))
   ) {
@@ -357,7 +537,7 @@ export function analyzeLoadout(
   let chaosRaw = 0;
 
   for (const w of weapons) {
-    if (w.capabilities.chaos >= 2.0) {
+    if (w.capabilities.chaos >= 2.2) {
       const pts = Math.round(w.capabilities.chaos * 2.6);
       chaosRaw += pts;
       chaosBreakdown.push({
@@ -369,7 +549,7 @@ export function analyzeLoadout(
     }
   }
   for (const s of strats) {
-    if (s.capabilities.chaos >= 2.0) {
+    if (s.capabilities.chaos >= 2.2) {
       const pts = Math.round(s.capabilities.chaos * 3.0);
       chaosRaw += pts;
       chaosBreakdown.push({
@@ -433,16 +613,58 @@ export function analyzeLoadout(
 
   const chaosScore = clamp(Math.round(chaosRaw), 0, 100);
 
+  // Core-slot weak-gear evaluation
+  const prRadar = primary?.capabilities.radarByFront[evalFront];
+  const primaryPower = prRadar
+    ? Math.max(prRadar.crowdClear, prRadar.antiTank, prRadar.demolition) * 0.62 +
+      ((prRadar.crowdClear + prRadar.control + prRadar.sustain + prRadar.selfDefense) / 4) * 0.38
+    : 0;
+  const hasWeakPrimary = Boolean(primary && primaryPower < 5.0);
+
+  let weakStratCount = 0;
+  let memeStratCount = 0;
+  let offFrontStratCount = 0;
+  let nonLethalStratCount = 0;
+  for (const s of strats) {
+    const r = s.capabilities.radarByFront[evalFront];
+    const dims = [
+      r.crowdClear,
+      r.antiTank,
+      r.demolition,
+      r.control,
+      r.sustain * 0.85,
+      r.selfDefense * 0.85,
+    ].sort((a, b) => b - a);
+    const stratEff = dims[0] * 0.65 + dims[1] * 0.35;
+    if (dims[0] <= 2.5) {
+      memeStratCount++;
+    } else if (
+      s.kind === 'support_weapon' &&
+      Math.max(r.crowdClear, r.antiTank, r.demolition) <= 5.5
+    ) {
+      weakStratCount++;
+    } else if (stratEff < 4.8) {
+      offFrontStratCount++;
+    }
+    if (r.crowdClear < 3.5 && r.antiTank < 3.5 && r.demolition < 3.5) {
+      nonLethalStratCount++;
+    }
+  }
+  const hasWeakStratagem =
+    memeStratCount > 0 || weakStratCount > 0 || offFrontStratCount > 0;
+
   // Warnings
   const warnings: WarningCode[] = [];
   if (hasDuplicateStratagem) warnings.push('duplicate_stratagem');
   if (exosuitCount > 1) warnings.push('multiple_exosuits');
   if (backpackCount > 1) warnings.push('backpack_conflict');
-  if (supportWeaponCount > 1) warnings.push('multiple_support_weapons');
+  if (nonExpSupportCount > 1) warnings.push('multiple_support_weapons');
   if (hasShield && !hasOneHandedWeapon) warnings.push('shield_no_one_handed');
+  if (hasWeakPrimary) warnings.push('weak_primary');
+  if (hasWeakStratagem) warnings.push('weak_stratagem');
   if (!hasAntiTank) warnings.push('no_anti_tank');
   if (!hasDemolition) warnings.push('no_demolition');
-  if (radar.crowdClear < 4.5) warnings.push('low_crowd_clear');
+  if (radar.crowdClear < 5.0) warnings.push('low_crowd_clear');
   if (chaosScore >= config.chaosStampThreshold) warnings.push('high_chaos_tk');
   if (!primary || !secondary || !throwable || !armor || strats.length < 4) {
     warnings.push('incomplete');
@@ -474,31 +696,49 @@ export function analyzeLoadout(
       config.weightNoDemolition
     );
   }
-  if (radar.crowdClear < 4.5) {
+  if (radar.crowdClear < 5.0) {
     addTox('low_cc', '对群清杂能力不足', 'Low crowd-clear capability', config.weightLowCrowdClear);
   }
-
-  const avgRadar =
-    (radar.crowdClear +
-      radar.antiTank +
-      radar.demolition +
-      radar.control +
-      radar.sustain +
-      radar.mobility) /
-    6;
-  if (avgRadar < 4.5) {
-    const weakPen = Math.round((4.5 - avgRadar) * 8);
-    addTox('low_avg', '整体武器强度偏低', 'Low overall combat rating', weakPen);
+  if (hasWeakPrimary && primary) {
+    const wpPen = Math.round((5.0 - primaryPower) * 8 + 6);
+    addTox('weak_primary', '主武器实战强度偏弱', 'Weak primary weapon', wpPen);
+  }
+  if (memeStratCount > 0) {
+    addTox(
+      'meme_strat',
+      `整活/无效战备 (${memeStratCount} 个)`,
+      `Meme/low-impact stratagem (${memeStratCount})`,
+      memeStratCount * 16
+    );
+  }
+  if (weakStratCount > 0) {
+    addTox('weak_support', '支援武器输出/功能偏弱', 'Weak support weapon', weakStratCount * 10);
+  }
+  if (offFrontStratCount > 0) {
+    addTox(
+      'off_front_strat',
+      `战线适配度偏低战备 (${offFrontStratCount} 个)`,
+      `Off-front stratagem (${offFrontStratCount})`,
+      offFrontStratCount * 7
+    );
+  }
+  if (nonLethalStratCount >= 3) {
+    addTox(
+      'non_lethal_stack',
+      '战备槽过多非杀伤功能件',
+      'Too many non-lethal utility stratagems',
+      (nonLethalStratCount - 2) * 10
+    );
   }
 
   if (backpackCount > 1) {
     addTox('backpack_conflict', '双背包槽位冲突', 'Backpack slot conflict', config.weightSlotConflict);
   }
-  if (supportWeaponCount > 1) {
+  if (nonExpSupportCount > 1) {
     addTox(
       'support_conflict',
-      '多把支援武器冲突',
-      'Multiple support weapons',
+      '多把常驻支援武器冲突',
+      'Multiple permanent support weapons',
       Math.round(config.weightSlotConflict * 0.75)
     );
   }
@@ -517,72 +757,271 @@ export function analyzeLoadout(
     addTox('shield_no_1h', '持盾但无单手武器', 'Shield without one-handed weapon', 8);
   }
 
-  if (elementSet.has('fire') && pid !== 'inflammable' && pid !== 'acclimated') {
+  const hasSelfBurnRisk = [...allItemIds].some((id) => SELF_BURN_IDS.has(id));
+  const hasSelfArcRisk = [...allItemIds].some((id) => SELF_ARC_IDS.has(id));
+  const hasSelfGasRisk = [...allItemIds].some((id) => SELF_GAS_IDS.has(id));
+
+  if (hasSelfBurnRisk && pid !== 'inflammable' && pid !== 'acclimated') {
     addTox('risk_fire', '无防火甲自燃风险', 'Unmitigated fire self-risk', config.weightElementRisk);
   }
-  if (elementSet.has('arc') && pid !== 'electrical-conduit' && pid !== 'acclimated') {
-    addTox('risk_arc', '无防电甲电弧风险', 'Unmitigated arc risk', config.weightElementRisk);
+  if (hasSelfArcRisk && pid !== 'electrical-conduit' && pid !== 'acclimated') {
+    addTox(
+      'risk_arc',
+      '无防电甲电弧风险',
+      'Unmitigated arc risk',
+      Math.round(config.weightElementRisk * 0.8)
+    );
   }
-  if (elementSet.has('gas') && pid !== 'advanced-filtration' && pid !== 'acclimated') {
-    addTox('risk_gas', '无防毒甲瓦斯风险', 'Unmitigated gas risk', config.weightElementRisk);
+  if (hasSelfGasRisk && pid !== 'advanced-filtration' && pid !== 'acclimated') {
+    addTox(
+      'risk_gas',
+      '无防毒甲瓦斯风险',
+      'Unmitigated gas risk',
+      Math.round(config.weightElementRisk * 0.8)
+    );
   }
 
-  if (chaosScore >= 25 && config.weightChaosIntoToxicity > 0) {
-    const chaosTox = Math.round(chaosScore * config.weightChaosIntoToxicity);
+  if (chaosScore >= 40 && config.weightChaosIntoToxicity > 0) {
+    const chaosTox = Math.round((chaosScore - 28) * config.weightChaosIntoToxicity);
     addTox('chaos_tox', '高混乱度折算', 'Chaos/TK factor', chaosTox);
   }
 
   if (synergies.length > 0) {
-    const synBonus = -Math.min(18, synergies.length * 6);
+    const synBonus = -Math.min(16, synergies.length * 5);
     addTox('synergy_bonus', `联动加成 (${synergies.length} 项)`, `Synergy bonus (${synergies.length})`, synBonus);
   }
 
   const toxicityScore = clamp(Math.round(toxicityRaw), 0, 100);
 
-  // Combat Score & 5-Tier Stamp (神 / 夯 / 庸 / 牢 / 乱)
-  const combatRaw =
-    avgRadar * 10.5 -
-    (hasAntiTank ? 0 : 14) -
-    (hasDemolition ? 0 : 12) -
-    (radar.crowdClear < 4.5 ? 10 : 0) -
-    (backpackCount > 1 ? 10 : 0) -
-    (exosuitCount > 1 ? 10 : 0) -
-    (hasDuplicateStratagem ? 12 : 0) +
-    Math.min(8, synergies.length * 2.5);
+  // Weakest-Link Combat Score (0-100) & 5-Tier Stamp (神 / 夯 / 庸 / 牢 / 乱)
+  const coreWeights: Array<[number, number]> =
+    evalFront === 'automatons'
+      ? [
+          [radar.crowdClear, 0.28],
+          [radar.antiTank, 0.44],
+          [radar.demolition, 0.28],
+        ]
+      : evalFront === 'illuminate'
+        ? [
+            [radar.crowdClear, 0.44],
+            [radar.antiTank, 0.28],
+            [radar.demolition, 0.28],
+          ]
+        : [
+            [radar.crowdClear, 0.40],
+            [radar.antiTank, 0.34],
+            [radar.demolition, 0.26],
+          ];
+
+  const tacWeights: Array<[number, number]> =
+    evalFront === 'automatons'
+      ? [
+          [radar.control, 0.36],
+          [radar.sustain, 0.32],
+          [radar.selfDefense, 0.32],
+        ]
+      : evalFront === 'illuminate'
+        ? [
+            [radar.control, 0.30],
+            [radar.sustain, 0.34],
+            [radar.selfDefense, 0.36],
+          ]
+        : [
+            [radar.control, 0.26],
+            [radar.sustain, 0.34],
+            [radar.selfDefense, 0.40],
+          ];
+
+  const corePower = weightedPowerMean(coreWeights, -1.5, 0.5);
+  const tacPower = weightedPowerMean(tacWeights, -1.0, 0.8);
+
+  const combatBreakdown: ScoreBreakdownItem[] = [];
+  let combatRaw = 0;
+  const addCombat = (key: string, labelZh: string, labelEn: string, delta: number) => {
+    if (delta === 0) return;
+    combatRaw += delta;
+    combatBreakdown.push({ key, labelZh, labelEn, delta });
+  };
+
+  const baseScore = Math.round((corePower * 0.72 + tacPower * 0.28 - 0.8) * 11.8);
+  addCombat('base_power', '基础短板战力 (核心/韧性)', 'Base weakest-link power', baseScore);
+
+  const coreAxes: Array<{ key: RadarAxisKey; zh: string; en: string; val: number }> = [
+    { key: 'crowdClear', zh: '清杂', en: 'Crowd Clear', val: radar.crowdClear },
+    { key: 'antiTank', zh: '反重甲', en: 'Anti-Tank', val: radar.antiTank },
+    { key: 'demolition', zh: '拆迁', en: 'Demolition', val: radar.demolition },
+  ];
+  coreAxes.sort((a, b) => a.val - b.val);
+  const minCoreAxis = coreAxes[0];
+  const coreMin = minCoreAxis.val;
+  const tacMin = Math.min(radar.control, radar.sustain, radar.selfDefense);
+  const survMin = Math.min(radar.selfDefense, radar.sustain);
+
+  if (coreMin < 6.5) {
+    const drag = -Math.round(Math.min(26, Math.pow(6.5 - coreMin, 1.2) * 4.8));
+    addCombat(
+      'core_drag',
+      `核心短板拖累 (${minCoreAxis.zh} ${coreMin})`,
+      `Core bottleneck (${minCoreAxis.en} ${coreMin})`,
+      drag
+    );
+  }
+  if (tacMin < 4.2) {
+    const tDrag = -Math.round(Math.min(10, (4.2 - tacMin) * 3.0));
+    addCombat('tac_drag', '防身/续航/控场短板', 'Tactical defense/sustain/control bottleneck', tDrag);
+  }
+  if (secondary) {
+    const sr = secondary.capabilities.radarByFront[evalFront];
+    const secPeak = Math.max(sr.crowdClear, sr.antiTank, sr.demolition, sr.selfDefense, sr.control);
+    if (secPeak < 2.2) {
+      addCombat('dead_secondary', '副武器槽位废品', 'Ineffective secondary slot', -8);
+    }
+  }
+  if (throwable) {
+    const tr = throwable.capabilities.radarByFront[evalFront];
+    const thrPeak = Math.max(tr.crowdClear, tr.antiTank, tr.demolition, tr.selfDefense, tr.control);
+    if (thrPeak < 2.2) {
+      addCombat('dead_throwable', '投掷物槽位废品', 'Ineffective throwable slot', -7);
+    }
+  }
+  if (!hasAntiTank) addCombat('no_at', '缺少有效反重甲', 'No Anti-Tank', -8);
+  if (!hasDemolition) addCombat('no_demo', '缺少战线拆迁', 'No Demolition', -8);
+  if (radar.crowdClear < 5.0) addCombat('low_cc', '对群清杂不足', 'Low Crowd Clear', -6);
+  if (primary && primaryPower < 5.8) {
+    addCombat(
+      'weak_primary',
+      '主武器强度不足',
+      'Weak primary weapon',
+      -Math.round((5.8 - primaryPower) * 4.2)
+    );
+  }
+  if (memeStratCount > 0) {
+    addCombat('meme_strat', `整活战备 (${memeStratCount} 个)`, `Meme stratagem (${memeStratCount})`, -memeStratCount * 14);
+  }
+  if (weakStratCount > 0) {
+    addCombat('weak_support', '支援武器偏弱', 'Weak support weapon', -weakStratCount * 9);
+  }
+  if (offFrontStratCount > 0) {
+    addCombat('off_front_strat', `战线不适配战备 (${offFrontStratCount} 个)`, `Off-front stratagem (${offFrontStratCount})`, -offFrontStratCount * 6);
+  }
+  if (nonLethalStratCount >= 3) {
+    addCombat(
+      'non_lethal_stack',
+      '过多非杀伤功能战备',
+      'Too many non-lethal stratagems',
+      -(nonLethalStratCount - 2) * 9
+    );
+  }
+  if (backpackCount > 1) addCombat('backpack_conflict', '双背包冲突', 'Backpack conflict', -14);
+  if (nonExpSupportCount > 1) addCombat('support_conflict', '多把常驻支援武器冲突', 'Support weapon conflict', -10);
+  if (exosuitCount > 1) addCombat('exosuit_conflict', '多台机甲冲突', 'Multiple exosuits', -16);
+  if (hasDuplicateStratagem) addCombat('dup_strat', '重复战略配备', 'Duplicate stratagem', -16);
+  if (hasShield && !hasOneHandedWeapon) addCombat('shield_no_1h', '持盾无单手武器', 'Shield without 1H weapon', -8);
+
+  const isIncomplete = warnings.includes('incomplete');
+  if (isIncomplete) addCombat('incomplete', '槽位未填满', 'Incomplete loadout', -20);
+  if (synergies.length > 0) {
+    addCombat('synergy_bonus', `联动加成 (${synergies.length} 项)`, `Synergy bonus (${synergies.length})`, Math.min(6, synergies.length * 2));
+  }
+
+  // Liebig's Law bottleneck ceiling when a core axis or survivability is severely lacking
+  if (coreMin < 6.0) {
+    const ceiling = Math.round(42 + coreMin * 4.2);
+    if (combatRaw > ceiling) {
+      const capDelta = Math.round(ceiling - combatRaw);
+      addCombat(
+        'bottleneck_cap',
+        `木桶短板上限 (${minCoreAxis.zh} ${coreMin})`,
+        `Bottleneck cap (${minCoreAxis.en} ${coreMin})`,
+        capDelta
+      );
+      combatRaw = ceiling;
+    }
+  }
+  if (survMin < 3.8) {
+    const survCeiling = Math.round(38 + survMin * 5.2);
+    if (combatRaw > survCeiling) {
+      addCombat(
+        'surv_ceiling',
+        '防身/续航上限压制',
+        'Survivability score ceiling',
+        Math.round(survCeiling - combatRaw)
+      );
+      combatRaw = survCeiling;
+    }
+  }
+  if (memeStratCount > 0) {
+    const memeCeiling = Math.max(30, 74 - memeStratCount * 14);
+    if (combatRaw > memeCeiling) {
+      addCombat(
+        'meme_ceiling',
+        '废品战备上限压制',
+        'Dead-slot stratagem ceiling',
+        Math.round(memeCeiling - combatRaw)
+      );
+      combatRaw = memeCeiling;
+    }
+  }
 
   const combatScore = clamp(Math.round(combatRaw), 0, 100);
 
   const hasHardSlotConflict =
     backpackCount > 1 || exosuitCount > 1 || hasDuplicateStratagem;
-  const isIncomplete = warnings.includes('incomplete');
+
+  const atShenGate = evalFront === 'illuminate' ? 6.8 : 7.4;
+  const atHangGate = evalFront === 'illuminate' ? 5.6 : 6.0;
 
   let combatTier: Exclude<LoadoutTier, 'luan'> = 'lao';
   if (!hasAntiTank && !hasDemolition) {
     combatTier = 'lao';
   } else if (
-    combatScore >= 75 &&
+    combatScore >= 82 &&
+    toxicityScore <= 18 &&
+    hasAntiTank &&
+    hasDemolition &&
+    !hasHardSlotConflict &&
+    nonExpSupportCount <= 1 &&
+    !hasWeakPrimary &&
+    !hasWeakStratagem &&
+    !isIncomplete &&
+    radar.crowdClear >= 7.2 &&
+    radar.antiTank >= atShenGate &&
+    radar.demolition >= 7.0 &&
+    tacMin >= 4.2
+  ) {
+    combatTier = 'shen';
+  } else if (
+    combatScore >= 66 &&
+    toxicityScore < 35 &&
     hasAntiTank &&
     hasDemolition &&
     !hasHardSlotConflict &&
     !isIncomplete &&
-    Math.min(radar.crowdClear, radar.antiTank, radar.demolition) >= 5.5
-  ) {
-    combatTier = 'shen';
-  } else if (
-    combatScore >= 60 &&
-    toxicityScore < 42 &&
-    (hasAntiTank || hasDemolition) &&
-    !hasHardSlotConflict
+    !hasWeakPrimary &&
+    memeStratCount === 0 &&
+    radar.crowdClear >= 5.8 &&
+    radar.antiTank >= atHangGate &&
+    radar.demolition >= 5.2
   ) {
     combatTier = 'hang';
-  } else if (combatScore >= 42 && toxicityScore < 65) {
+  } else if (
+    combatScore >= 44 &&
+    toxicityScore < 62 &&
+    (hasAntiTank || hasDemolition) &&
+    !isIncomplete
+  ) {
     combatTier = 'yong';
   }
 
-  const tier: LoadoutTier =
-    chaosScore >= config.chaosStampThreshold ? 'luan' : combatTier;
+  const tier: LoadoutTier | null =
+    chaosScore >= config.chaosStampThreshold
+      ? 'luan'
+      : frontSelected
+        ? combatTier
+        : null;
 
   return {
+    frontSelected,
     capabilities: {
       hasAntiTank,
       hasHeavyPen,
@@ -594,12 +1033,13 @@ export function analyzeLoadout(
     synergies,
     toxicityScore,
     chaosScore,
-    combatScore,
+    combatScore: frontSelected ? combatScore : null,
     tier,
-    combatTier,
-    radar,
-    referenceRadar: FRONT_REFERENCE_RADAR[front],
+    combatTier: frontSelected ? combatTier : null,
+    radar: frontSelected ? radar : null,
+    referenceRadar: frontSelected ? FRONT_REFERENCE_RADAR[frontSelected] : null,
     demolitionReport,
+    combatBreakdown: frontSelected ? combatBreakdown : [],
     toxicityBreakdown,
     chaosBreakdown,
   };
