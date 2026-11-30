@@ -42,7 +42,44 @@ export type SynergyCode =
   | 'jammer_bypass'
   | 'illuminate_explosive_adv';
 
-export type LoadoutTier = 'shen' | 'hang' | 'yong' | 'lao' | 'luan';
+export type LoadoutTier = 'shen' | 'hang' | 'zhong' | 'yong' | 'lao' | 'luan';
+
+export const SMOKE_IDS = new Set([
+  'g-3-smoke',
+  'g-89-smokescreen',
+  'eagle-smoke-strike',
+  'orbital-smoke-strike',
+]);
+
+export const PRISON_WEAPON_IDS = new Set([
+  'sg-8s-slugger',
+  'g-7-pineapple',
+  'g-109-urchin',
+  'las-16-sickle',
+  'plas-39-accelerator-rifle',
+  'ar-23c-liberator-concussive',
+  'r-2124-constitution',
+  'p-35-re-educator',
+  'p-2-peacemaker',
+  'k-2-throwing-knife',
+  'cqc-2-saber',
+  'cqc-42-machete',
+  'cqc-5-combat-hatchet',
+  'cqc-73-entrenchment-tool',
+  'cqc-19-stun-lance',
+  'cqc-30-stun-baton',
+]);
+
+export const PRISON_STRATAGEM_IDS = new Set([
+  'a-las-98-laser-sentry',
+  'md-6-anti-personnel-minefield',
+  'sh-51-directional-shield',
+  'tx-41-sterilizer',
+  'cqc-1-one-true-flag',
+  'cqc-9-defoliation-tool',
+  'eagle-fly-by',
+  'orbital-confetti',
+]);
 
 export interface ScoreBreakdownItem {
   key: string;
@@ -142,9 +179,10 @@ export function getItemDisplayTier(radar: RadarScores, chaos: number): LoadoutTi
     radar.selfDefense >= 8.5 ? radar.selfDefense : 0
   );
   const score = primaryPeak * 0.72 + avg * 0.28;
-  if (score >= 7.5) return 'shen';
-  if (score >= 6.0) return 'hang';
-  if (score >= 4.4) return 'yong';
+  if (score >= 8.0) return 'shen';
+  if (score >= 6.6) return 'hang';
+  if (score >= 5.2) return 'zhong';
+  if (score >= 3.6) return 'yong';
   return 'lao';
 }
 
@@ -619,7 +657,10 @@ export function analyzeLoadout(
     ? Math.max(prRadar.crowdClear, prRadar.antiTank, prRadar.demolition) * 0.62 +
       ((prRadar.crowdClear + prRadar.control + prRadar.sustain + prRadar.selfDefense) / 4) * 0.38
     : 0;
-  const hasWeakPrimary = Boolean(primary && primaryPower < 5.0);
+  const hasDeadPrimary = Boolean(
+    primary && (PRISON_WEAPON_IDS.has(primary.id) || primaryPower < 3.2)
+  );
+  const hasWeakPrimary = Boolean(primary && primaryPower < 5.2);
 
   let weakStratCount = 0;
   let memeStratCount = 0;
@@ -627,6 +668,7 @@ export function analyzeLoadout(
   let nonLethalStratCount = 0;
   for (const s of strats) {
     const r = s.capabilities.radarByFront[evalFront];
+    const isSmoke = SMOKE_IDS.has(s.id);
     const dims = [
       r.crowdClear,
       r.antiTank,
@@ -636,14 +678,14 @@ export function analyzeLoadout(
       r.selfDefense * 0.85,
     ].sort((a, b) => b - a);
     const stratEff = dims[0] * 0.65 + dims[1] * 0.35;
-    if (dims[0] <= 2.5) {
+    if (PRISON_STRATAGEM_IDS.has(s.id) || (!isSmoke && dims[0] <= 2.8)) {
       memeStratCount++;
     } else if (
       s.kind === 'support_weapon' &&
       Math.max(r.crowdClear, r.antiTank, r.demolition) <= 5.5
     ) {
       weakStratCount++;
-    } else if (stratEff < 4.8) {
+    } else if (!isSmoke && stratEff < 4.8) {
       offFrontStratCount++;
     }
     if (r.crowdClear < 3.5 && r.antiTank < 3.5 && r.demolition < 3.5) {
@@ -857,8 +899,8 @@ export function analyzeLoadout(
   const tacMin = Math.min(radar.control, radar.sustain, radar.selfDefense);
   const survMin = Math.min(radar.selfDefense, radar.sustain);
 
-  if (coreMin < 6.5) {
-    const drag = -Math.round(Math.min(26, Math.pow(6.5 - coreMin, 1.2) * 4.8));
+  if (coreMin < 7.0) {
+    const drag = -Math.round(Math.min(34, Math.pow(7.0 - coreMin, 1.25) * 5.4));
     addCombat(
       'core_drag',
       `核心短板拖累 (${minCoreAxis.zh} ${coreMin})`,
@@ -866,43 +908,55 @@ export function analyzeLoadout(
       drag
     );
   }
-  if (tacMin < 4.2) {
-    const tDrag = -Math.round(Math.min(10, (4.2 - tacMin) * 3.0));
+  if (tacMin < 5.0) {
+    const tDrag = -Math.round(Math.min(18, (5.0 - tacMin) * 4.0));
     addCombat('tac_drag', '防身/续航/控场短板', 'Tactical defense/sustain/control bottleneck', tDrag);
   }
+
+  let hasDeadSecondary = false;
   if (secondary) {
     const sr = secondary.capabilities.radarByFront[evalFront];
     const secPeak = Math.max(sr.crowdClear, sr.antiTank, sr.demolition, sr.selfDefense, sr.control);
-    if (secPeak < 2.2) {
-      addCombat('dead_secondary', '副武器槽位废品', 'Ineffective secondary slot', -8);
+    if (secondary.id === 'p-11-stim-pistol') {
+      addCombat('non_combat_secondary', '非战斗辅助副武器', 'Non-combat utility secondary', -8);
+    } else if (!SMOKE_IDS.has(secondary.id) && (PRISON_WEAPON_IDS.has(secondary.id) || secPeak < 2.2)) {
+      hasDeadSecondary = true;
+      addCombat('dead_secondary', '副武器槽位废品', 'Ineffective secondary slot', -14);
     }
   }
+
+  let hasDeadThrowable = false;
   if (throwable) {
     const tr = throwable.capabilities.radarByFront[evalFront];
     const thrPeak = Math.max(tr.crowdClear, tr.antiTank, tr.demolition, tr.selfDefense, tr.control);
-    if (thrPeak < 2.2) {
-      addCombat('dead_throwable', '投掷物槽位废品', 'Ineffective throwable slot', -7);
+    if (!SMOKE_IDS.has(throwable.id) && (PRISON_WEAPON_IDS.has(throwable.id) || thrPeak < 2.2)) {
+      hasDeadThrowable = true;
+      addCombat('dead_throwable', '投掷物槽位废品', 'Ineffective throwable slot', -12);
     }
   }
-  if (!hasAntiTank) addCombat('no_at', '缺少有效反重甲', 'No Anti-Tank', -8);
-  if (!hasDemolition) addCombat('no_demo', '缺少战线拆迁', 'No Demolition', -8);
-  if (radar.crowdClear < 5.0) addCombat('low_cc', '对群清杂不足', 'Low Crowd Clear', -6);
-  if (primary && primaryPower < 5.8) {
+
+  if (!hasAntiTank) addCombat('no_at', '缺少有效反重甲', 'No Anti-Tank', -14);
+  if (!hasDemolition) addCombat('no_demo', '缺少战线拆迁', 'No Demolition', -14);
+  if (radar.crowdClear < 5.2) addCombat('low_cc', '对群清杂不足', 'Low Crowd Clear', -11);
+
+  if (hasDeadPrimary) {
+    addCombat('dead_primary', '主武器坐牢/废品占位', 'Prison/dead primary slot', -22);
+  } else if (primary && primaryPower < 5.6) {
     addCombat(
       'weak_primary',
       '主武器强度不足',
       'Weak primary weapon',
-      -Math.round((5.8 - primaryPower) * 4.2)
+      -Math.round((5.6 - primaryPower) * 5.0)
     );
   }
   if (memeStratCount > 0) {
-    addCombat('meme_strat', `整活战备 (${memeStratCount} 个)`, `Meme stratagem (${memeStratCount})`, -memeStratCount * 14);
+    addCombat('meme_strat', `废品/牢九门战备 (${memeStratCount} 个)`, `Dead-slot stratagem (${memeStratCount})`, -memeStratCount * 14);
   }
   if (weakStratCount > 0) {
-    addCombat('weak_support', '支援武器偏弱', 'Weak support weapon', -weakStratCount * 9);
+    addCombat('weak_support', '支援武器偏弱', 'Weak support weapon', -weakStratCount * 11);
   }
   if (offFrontStratCount > 0) {
-    addCombat('off_front_strat', `战线不适配战备 (${offFrontStratCount} 个)`, `Off-front stratagem (${offFrontStratCount})`, -offFrontStratCount * 6);
+    addCombat('off_front_strat', `战线不适配战备 (${offFrontStratCount} 个)`, `Off-front stratagem (${offFrontStratCount})`, -offFrontStratCount * 9);
   }
   if (nonLethalStratCount >= 3) {
     addCombat(
@@ -925,8 +979,8 @@ export function analyzeLoadout(
   }
 
   // Liebig's Law bottleneck ceiling when a core axis or survivability is severely lacking
-  if (coreMin < 6.0) {
-    const ceiling = Math.round(42 + coreMin * 4.2);
+  if (coreMin < 6.4) {
+    const ceiling = Math.round(38 + coreMin * 4.8);
     if (combatRaw > ceiling) {
       const capDelta = Math.round(ceiling - combatRaw);
       addCombat(
@@ -938,8 +992,8 @@ export function analyzeLoadout(
       combatRaw = ceiling;
     }
   }
-  if (survMin < 3.8) {
-    const survCeiling = Math.round(38 + survMin * 5.2);
+  if (survMin < 4.8) {
+    const survCeiling = Math.round(34 + survMin * 6.5);
     if (combatRaw > survCeiling) {
       addCombat(
         'surv_ceiling',
@@ -951,7 +1005,7 @@ export function analyzeLoadout(
     }
   }
   if (memeStratCount > 0) {
-    const memeCeiling = Math.max(30, 74 - memeStratCount * 14);
+    const memeCeiling = Math.max(32, 74 - memeStratCount * 12);
     if (combatRaw > memeCeiling) {
       addCombat(
         'meme_ceiling',
@@ -968,44 +1022,74 @@ export function analyzeLoadout(
   const hasHardSlotConflict =
     backpackCount > 1 || exosuitCount > 1 || hasDuplicateStratagem;
 
-  const atShenGate = evalFront === 'illuminate' ? 6.8 : 7.4;
-  const atHangGate = evalFront === 'illuminate' ? 5.6 : 6.0;
+  const atShenGate = evalFront === 'illuminate' ? 7.0 : 7.8;
+  const atHangGate = evalFront === 'illuminate' ? 6.0 : 6.8;
+  const atZhongGate = evalFront === 'illuminate' ? 5.2 : 5.8;
 
   let combatTier: Exclude<LoadoutTier, 'luan'> = 'lao';
   if (!hasAntiTank && !hasDemolition) {
     combatTier = 'lao';
   } else if (
-    combatScore >= 82 &&
+    combatScore >= 85 &&
     toxicityScore <= 18 &&
     hasAntiTank &&
     hasDemolition &&
     !hasHardSlotConflict &&
     nonExpSupportCount <= 1 &&
+    !hasDeadPrimary &&
     !hasWeakPrimary &&
+    !hasDeadSecondary &&
+    !hasDeadThrowable &&
     !hasWeakStratagem &&
     !isIncomplete &&
-    radar.crowdClear >= 7.2 &&
+    radar.crowdClear >= 7.6 &&
     radar.antiTank >= atShenGate &&
-    radar.demolition >= 7.0 &&
-    tacMin >= 4.2
+    radar.demolition >= 7.4 &&
+    radar.selfDefense >= 6.4 &&
+    radar.sustain >= 6.2 &&
+    radar.control >= 4.2
   ) {
     combatTier = 'shen';
   } else if (
-    combatScore >= 66 &&
-    toxicityScore < 35 &&
+    combatScore >= 72 &&
+    toxicityScore < 32 &&
+    hasAntiTank &&
+    hasDemolition &&
+    !hasHardSlotConflict &&
+    nonExpSupportCount <= 1 &&
+    !isIncomplete &&
+    !hasDeadPrimary &&
+    !hasWeakPrimary &&
+    !hasDeadSecondary &&
+    !hasDeadThrowable &&
+    memeStratCount === 0 &&
+    offFrontStratCount === 0 &&
+    radar.crowdClear >= 6.6 &&
+    radar.antiTank >= atHangGate &&
+    radar.demolition >= 6.2 &&
+    radar.selfDefense >= 5.2 &&
+    radar.sustain >= 5.0 &&
+    radar.control >= 3.2
+  ) {
+    combatTier = 'hang';
+  } else if (
+    combatScore >= 58 &&
+    toxicityScore < 46 &&
     hasAntiTank &&
     hasDemolition &&
     !hasHardSlotConflict &&
     !isIncomplete &&
-    !hasWeakPrimary &&
+    !hasDeadPrimary &&
     memeStratCount === 0 &&
-    radar.crowdClear >= 5.8 &&
-    radar.antiTank >= atHangGate &&
-    radar.demolition >= 5.2
+    radar.crowdClear >= 5.5 &&
+    radar.antiTank >= atZhongGate &&
+    radar.demolition >= 5.2 &&
+    radar.selfDefense >= 4.2 &&
+    radar.sustain >= 4.2
   ) {
-    combatTier = 'hang';
+    combatTier = 'zhong';
   } else if (
-    combatScore >= 44 &&
+    combatScore >= 42 &&
     toxicityScore < 62 &&
     (hasAntiTank || hasDemolition) &&
     !isIncomplete

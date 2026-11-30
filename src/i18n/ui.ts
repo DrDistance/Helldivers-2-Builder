@@ -134,6 +134,7 @@ export const UI_TEXT = {
       tierLabels: {
         shen: '神',
         hang: '夯',
+        zhong: '中',
         yong: '庸',
         lao: '牢',
         luan: '乱',
@@ -141,6 +142,7 @@ export const UI_TEXT = {
       tierDesc: {
         shen: '六边形战神，无明显短板',
         hang: '扎实可靠，高难实战优选',
+        zhong: '均衡可用，不突出但无明显短板',
         yong: '中规中矩，存在局部短板',
         lao: '坐牢警告，短板或冲突严重',
         luan: '混乱度爆表，友伤/整活拉满',
@@ -416,13 +418,15 @@ export const UI_TEXT = {
       tierLabels: {
         shen: 'S',
         hang: 'A',
-        yong: 'B',
+        zhong: 'B',
+        yong: 'C',
         lao: 'F',
         luan: 'CHAOS',
       },
       tierDesc: {
         shen: 'Meta God-tier, zero weak spots',
         hang: 'Solid & reliable for high diffs',
+        zhong: 'Balanced & serviceable, no major flaws',
         yong: 'Average, has minor gaps',
         lao: 'Prison tier, severe gaps/conflicts',
         luan: 'Extreme chaos & friendly-fire',

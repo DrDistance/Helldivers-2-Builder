@@ -2,27 +2,27 @@
   "weapons": {
     "ar-23-liberator": {
       "terminids": {
-        "crowdClear": 6.6,
-        "antiTank": 1.4,
-        "demolition": 1,
-        "control": 2.5,
-        "sustain": 6.8,
-        "selfDefense": 5.8
+        "crowdClear": 5.8,
+        "antiTank": 1.2,
+        "demolition": 0.5,
+        "control": 2.4,
+        "sustain": 6,
+        "selfDefense": 5.6
       },
       "automatons": {
-        "crowdClear": 6,
-        "antiTank": 1.6,
-        "demolition": 1,
-        "control": 2.5,
-        "sustain": 6.8,
-        "selfDefense": 5.8
+        "crowdClear": 5.2,
+        "antiTank": 1.4,
+        "demolition": 0.5,
+        "control": 2.4,
+        "sustain": 5.8,
+        "selfDefense": 5
       },
       "illuminate": {
-        "crowdClear": 6.8,
+        "crowdClear": 6,
         "antiTank": 1.2,
-        "demolition": 1,
-        "control": 2.5,
-        "sustain": 6.8,
+        "demolition": 0.5,
+        "control": 2.4,
+        "sustain": 6,
         "selfDefense": 5.8
       },
       "chaos": 0
@@ -83,28 +83,28 @@
     },
     "ar-23p-liberator-penetrator": {
       "terminids": {
-        "crowdClear": 6.2,
-        "antiTank": 2.2,
-        "demolition": 1,
+        "crowdClear": 5.4,
+        "antiTank": 2,
+        "demolition": 0.6,
         "control": 2.6,
-        "sustain": 6.6,
-        "selfDefense": 5.6
+        "sustain": 5.8,
+        "selfDefense": 5.2
       },
       "automatons": {
-        "crowdClear": 7.2,
+        "crowdClear": 6.8,
         "antiTank": 2.8,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 6.6,
-        "selfDefense": 5.6
+        "demolition": 0.8,
+        "control": 2.8,
+        "sustain": 6.2,
+        "selfDefense": 5.8
       },
       "illuminate": {
-        "crowdClear": 7.2,
-        "antiTank": 3.4,
-        "demolition": 1,
+        "crowdClear": 6.8,
+        "antiTank": 3.2,
+        "demolition": 0.8,
         "control": 2.6,
-        "sustain": 6.6,
-        "selfDefense": 5.6
+        "sustain": 6.2,
+        "selfDefense": 5.8
       },
       "chaos": 0
     },
@@ -580,487 +580,487 @@
     },
     "sg-8-punisher": {
       "terminids": {
-        "crowdClear": 6.8,
-        "antiTank": 1.2,
-        "demolition": 1,
-        "control": 6,
-        "sustain": 6.2,
-        "selfDefense": 5.6
+        "crowdClear": 7,
+        "antiTank": 1,
+        "demolition": 0.5,
+        "control": 6.4,
+        "sustain": 6.6,
+        "selfDefense": 7.4
       },
       "automatons": {
-        "crowdClear": 3.8,
-        "antiTank": 0.8,
-        "demolition": 1,
-        "control": 5.2,
-        "sustain": 6.2,
-        "selfDefense": 5.6
+        "crowdClear": 2.8,
+        "antiTank": 0.6,
+        "demolition": 0.4,
+        "control": 4.2,
+        "sustain": 5.4,
+        "selfDefense": 3.4
       },
       "illuminate": {
         "crowdClear": 6.4,
         "antiTank": 1,
-        "demolition": 1,
+        "demolition": 0.5,
         "control": 5.8,
         "sustain": 6.2,
-        "selfDefense": 5.6
+        "selfDefense": 6.6
       },
       "chaos": 0
     },
     "sg-8s-slugger": {
       "terminids": {
-        "crowdClear": 5.6,
-        "antiTank": 2,
-        "demolition": 1,
-        "control": 6.2,
-        "sustain": 6.2,
-        "selfDefense": 5.6
+        "crowdClear": 2,
+        "antiTank": 1,
+        "demolition": 0.6,
+        "control": 2.4,
+        "sustain": 2.6,
+        "selfDefense": 1.6
       },
       "automatons": {
-        "crowdClear": 6.2,
-        "antiTank": 2.4,
-        "demolition": 1,
-        "control": 6.2,
-        "sustain": 6.2,
-        "selfDefense": 5.6
+        "crowdClear": 2.6,
+        "antiTank": 1.4,
+        "demolition": 0.6,
+        "control": 2.4,
+        "sustain": 2.6,
+        "selfDefense": 2
       },
       "illuminate": {
-        "crowdClear": 5.4,
-        "antiTank": 2.6,
-        "demolition": 1,
-        "control": 5.8,
-        "sustain": 6.2,
-        "selfDefense": 5.6
+        "crowdClear": 1.8,
+        "antiTank": 1,
+        "demolition": 0.6,
+        "control": 2,
+        "sustain": 2.6,
+        "selfDefense": 1.6
       },
       "chaos": 0
     },
     "sg-20-halt": {
       "terminids": {
-        "crowdClear": 6.6,
-        "antiTank": 2,
-        "demolition": 1,
-        "control": 7.4,
-        "sustain": 5.8,
-        "selfDefense": 5.6
+        "crowdClear": 6.8,
+        "antiTank": 1.8,
+        "demolition": 0.6,
+        "control": 7.6,
+        "sustain": 6.2,
+        "selfDefense": 7.2
       },
       "automatons": {
-        "crowdClear": 5,
-        "antiTank": 2,
-        "demolition": 1,
-        "control": 6.6,
-        "sustain": 5.8,
-        "selfDefense": 5.6
+        "crowdClear": 4.2,
+        "antiTank": 1.8,
+        "demolition": 0.6,
+        "control": 6.2,
+        "sustain": 5.6,
+        "selfDefense": 4.2
       },
       "illuminate": {
         "crowdClear": 6.4,
-        "antiTank": 2.6,
-        "demolition": 1,
+        "antiTank": 2.2,
+        "demolition": 0.6,
         "control": 7.2,
-        "sustain": 5.8,
-        "selfDefense": 5.6
+        "sustain": 6,
+        "selfDefense": 6.4
       },
       "chaos": 0
     },
     "sg-225-breaker": {
       "terminids": {
-        "crowdClear": 7.6,
-        "antiTank": 1.4,
-        "demolition": 1,
-        "control": 3.2,
-        "sustain": 4.8,
-        "selfDefense": 5.8
+        "crowdClear": 7.8,
+        "antiTank": 1.2,
+        "demolition": 0.5,
+        "control": 3,
+        "sustain": 5.8,
+        "selfDefense": 7.6
       },
       "automatons": {
-        "crowdClear": 4.2,
-        "antiTank": 1,
-        "demolition": 1,
-        "control": 2.8,
-        "sustain": 4.8,
-        "selfDefense": 5.8
+        "crowdClear": 3.4,
+        "antiTank": 0.8,
+        "demolition": 0.5,
+        "control": 2.4,
+        "sustain": 5,
+        "selfDefense": 3.6
       },
       "illuminate": {
-        "crowdClear": 7.8,
-        "antiTank": 1.4,
-        "demolition": 1,
-        "control": 3.2,
-        "sustain": 4.8,
-        "selfDefense": 5.8
+        "crowdClear": 7.6,
+        "antiTank": 1.2,
+        "demolition": 0.5,
+        "control": 3,
+        "sustain": 5.8,
+        "selfDefense": 7
       },
       "chaos": 0
     },
     "sg-225ie-breaker-incendiary": {
       "terminids": {
-        "crowdClear": 9,
-        "antiTank": 1.8,
-        "demolition": 1,
-        "control": 3,
-        "sustain": 4.4,
-        "selfDefense": 5.8
+        "crowdClear": 9.2,
+        "antiTank": 1.6,
+        "demolition": 0.6,
+        "control": 2.8,
+        "sustain": 6.4,
+        "selfDefense": 8.2
       },
       "automatons": {
-        "crowdClear": 3.4,
-        "antiTank": 1.2,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 4.4,
-        "selfDefense": 5.8
+        "crowdClear": 2.6,
+        "antiTank": 0.8,
+        "demolition": 0.5,
+        "control": 2,
+        "sustain": 5,
+        "selfDefense": 2.8
       },
       "illuminate": {
         "crowdClear": 8.4,
-        "antiTank": 1.8,
-        "demolition": 1,
-        "control": 3,
-        "sustain": 4.4,
-        "selfDefense": 5.8
+        "antiTank": 1.6,
+        "demolition": 0.6,
+        "control": 2.8,
+        "sustain": 6.2,
+        "selfDefense": 7.4
       },
       "chaos": 1.2
     },
     "sg-225sp-breaker-spray-pray": {
       "terminids": {
-        "crowdClear": 7.4,
-        "antiTank": 1,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 6,
-        "selfDefense": 5.8
-      },
-      "automatons": {
-        "crowdClear": 3,
+        "crowdClear": 5.4,
         "antiTank": 0.6,
-        "demolition": 1,
+        "demolition": 0.4,
         "control": 2.2,
         "sustain": 6,
-        "selfDefense": 5.8
+        "selfDefense": 5.4
+      },
+      "automatons": {
+        "crowdClear": 1.8,
+        "antiTank": 0.4,
+        "demolition": 0.3,
+        "control": 1.6,
+        "sustain": 4.6,
+        "selfDefense": 2.2
       },
       "illuminate": {
-        "crowdClear": 7.6,
-        "antiTank": 1,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 6,
-        "selfDefense": 5.8
+        "crowdClear": 5.6,
+        "antiTank": 0.6,
+        "demolition": 0.4,
+        "control": 2.2,
+        "sustain": 5.8,
+        "selfDefense": 5.2
       },
       "chaos": 0
     },
     "sg-451-cookout": {
       "terminids": {
-        "crowdClear": 8.8,
-        "antiTank": 1.6,
-        "demolition": 1,
-        "control": 7,
-        "sustain": 6.2,
-        "selfDefense": 5.6
+        "crowdClear": 9,
+        "antiTank": 1.4,
+        "demolition": 0.6,
+        "control": 7.4,
+        "sustain": 7.2,
+        "selfDefense": 8.6
       },
       "automatons": {
-        "crowdClear": 3.8,
-        "antiTank": 1,
-        "demolition": 1,
-        "control": 5.4,
-        "sustain": 6.2,
-        "selfDefense": 5.6
+        "crowdClear": 2.8,
+        "antiTank": 0.8,
+        "demolition": 0.5,
+        "control": 4.4,
+        "sustain": 5.6,
+        "selfDefense": 3.4
       },
       "illuminate": {
         "crowdClear": 8,
-        "antiTank": 1.6,
-        "demolition": 1,
-        "control": 6.4,
-        "sustain": 6.2,
-        "selfDefense": 5.6
+        "antiTank": 1.4,
+        "demolition": 0.6,
+        "control": 6.6,
+        "sustain": 6.8,
+        "selfDefense": 7.4
       },
       "chaos": 1
     },
     "sg-97-sweeper": {
       "terminids": {
         "crowdClear": 6.8,
-        "antiTank": 2.2,
-        "demolition": 1,
-        "control": 5,
-        "sustain": 5.4,
-        "selfDefense": 5.4
+        "antiTank": 1.8,
+        "demolition": 0.6,
+        "control": 4.8,
+        "sustain": 5.8,
+        "selfDefense": 6.8
       },
       "automatons": {
-        "crowdClear": 4.8,
-        "antiTank": 2.2,
-        "demolition": 1,
-        "control": 4.6,
-        "sustain": 5.4,
-        "selfDefense": 5.4
+        "crowdClear": 4,
+        "antiTank": 1.8,
+        "demolition": 0.6,
+        "control": 4,
+        "sustain": 5.2,
+        "selfDefense": 4
       },
       "illuminate": {
         "crowdClear": 6.6,
-        "antiTank": 2.8,
-        "demolition": 1,
-        "control": 4.8,
-        "sustain": 5.4,
-        "selfDefense": 5.4
+        "antiTank": 2.2,
+        "demolition": 0.6,
+        "control": 4.6,
+        "sustain": 5.6,
+        "selfDefense": 6.2
       },
       "chaos": 0
     },
     "m90a-shotgun": {
       "terminids": {
         "crowdClear": 6.4,
-        "antiTank": 1.4,
-        "demolition": 1,
+        "antiTank": 1.2,
+        "demolition": 0.5,
         "control": 5.6,
-        "sustain": 5.2,
-        "selfDefense": 5.4
+        "sustain": 5.8,
+        "selfDefense": 6.6
       },
       "automatons": {
-        "crowdClear": 3.6,
-        "antiTank": 0.8,
-        "demolition": 1,
-        "control": 4.8,
-        "sustain": 5.2,
-        "selfDefense": 5.4
+        "crowdClear": 2.6,
+        "antiTank": 0.6,
+        "demolition": 0.4,
+        "control": 4,
+        "sustain": 4.8,
+        "selfDefense": 3
       },
       "illuminate": {
-        "crowdClear": 6,
-        "antiTank": 1.2,
-        "demolition": 1,
-        "control": 5.2,
-        "sustain": 5.2,
-        "selfDefense": 5.4
+        "crowdClear": 5.8,
+        "antiTank": 1,
+        "demolition": 0.5,
+        "control": 5,
+        "sustain": 5.4,
+        "selfDefense": 5.8
       },
       "chaos": 0
     },
     "dbs-2-double-freedom": {
       "terminids": {
-        "crowdClear": 4.8,
-        "antiTank": 2,
-        "demolition": 1,
-        "control": 5.4,
-        "sustain": 4,
-        "selfDefense": 5.6
+        "crowdClear": 3.8,
+        "antiTank": 1.4,
+        "demolition": 0.5,
+        "control": 4.6,
+        "sustain": 4.2,
+        "selfDefense": 4.2
       },
       "automatons": {
-        "crowdClear": 3.4,
-        "antiTank": 1.6,
-        "demolition": 1,
-        "control": 4.8,
-        "sustain": 4,
-        "selfDefense": 5.6
+        "crowdClear": 2.2,
+        "antiTank": 1,
+        "demolition": 0.4,
+        "control": 3.6,
+        "sustain": 3.8,
+        "selfDefense": 2.6
       },
       "illuminate": {
-        "crowdClear": 4.8,
-        "antiTank": 2.2,
-        "demolition": 1,
-        "control": 5,
+        "crowdClear": 3.8,
+        "antiTank": 1.4,
+        "demolition": 0.5,
+        "control": 4.2,
         "sustain": 4,
-        "selfDefense": 5.6
+        "selfDefense": 4
       },
       "chaos": 0
     },
     "r-63-diligence": {
       "terminids": {
-        "crowdClear": 5.2,
-        "antiTank": 1.4,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 6.4,
-        "selfDefense": 5.8
+        "crowdClear": 3,
+        "antiTank": 1,
+        "demolition": 0.5,
+        "control": 2.2,
+        "sustain": 5.2,
+        "selfDefense": 2.4
       },
       "automatons": {
         "crowdClear": 7.6,
-        "antiTank": 2.2,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 6.4,
+        "antiTank": 2.4,
+        "demolition": 0.5,
+        "control": 2.8,
+        "sustain": 6.8,
         "selfDefense": 5.8
       },
       "illuminate": {
-        "crowdClear": 5.8,
+        "crowdClear": 4.4,
         "antiTank": 1.4,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 6.4,
-        "selfDefense": 5.8
+        "demolition": 0.5,
+        "control": 2.4,
+        "sustain": 5.8,
+        "selfDefense": 3.8
       },
       "chaos": 0
     },
     "r-63cs-diligence-counter-sniper": {
       "terminids": {
-        "crowdClear": 5.4,
-        "antiTank": 2.2,
-        "demolition": 1,
-        "control": 3.2,
-        "sustain": 5.6,
-        "selfDefense": 5
+        "crowdClear": 2.8,
+        "antiTank": 1.4,
+        "demolition": 0.6,
+        "control": 2.4,
+        "sustain": 4.6,
+        "selfDefense": 2
       },
       "automatons": {
-        "crowdClear": 8.6,
-        "antiTank": 3.4,
-        "demolition": 1,
+        "crowdClear": 8.4,
+        "antiTank": 3.8,
+        "demolition": 0.8,
         "control": 3.4,
-        "sustain": 5.6,
-        "selfDefense": 5
+        "sustain": 6.2,
+        "selfDefense": 5.4
       },
       "illuminate": {
-        "crowdClear": 6.2,
-        "antiTank": 3.8,
-        "demolition": 1,
-        "control": 3.2,
-        "sustain": 5.6,
-        "selfDefense": 5
+        "crowdClear": 4.8,
+        "antiTank": 3.2,
+        "demolition": 0.6,
+        "control": 2.8,
+        "sustain": 5.2,
+        "selfDefense": 3.4
       },
       "chaos": 0
     },
     "r-2-amendment": {
       "terminids": {
-        "crowdClear": 5.6,
-        "antiTank": 1.4,
-        "demolition": 1,
-        "control": 3,
-        "sustain": 6.2,
-        "selfDefense": 5.6
+        "crowdClear": 3.6,
+        "antiTank": 1.2,
+        "demolition": 0.5,
+        "control": 2.4,
+        "sustain": 5,
+        "selfDefense": 2.8
       },
       "automatons": {
         "crowdClear": 7.4,
-        "antiTank": 2.2,
-        "demolition": 1,
+        "antiTank": 2.4,
+        "demolition": 0.5,
         "control": 3,
-        "sustain": 6.2,
+        "sustain": 6.4,
         "selfDefense": 5.6
       },
       "illuminate": {
-        "crowdClear": 6,
+        "crowdClear": 4.8,
         "antiTank": 1.6,
-        "demolition": 1,
-        "control": 3,
-        "sustain": 6.2,
-        "selfDefense": 5.6
+        "demolition": 0.5,
+        "control": 2.6,
+        "sustain": 5.6,
+        "selfDefense": 4
       },
       "chaos": 0
     },
     "r-4-hyena": {
       "terminids": {
-        "crowdClear": 6.2,
-        "antiTank": 2.2,
-        "demolition": 1,
-        "control": 3,
-        "sustain": 5,
-        "selfDefense": 4.8
+        "crowdClear": 3.8,
+        "antiTank": 1.6,
+        "demolition": 0.6,
+        "control": 2.6,
+        "sustain": 4.8,
+        "selfDefense": 2.8
       },
       "automatons": {
         "crowdClear": 7.6,
-        "antiTank": 3.2,
-        "demolition": 1,
-        "control": 3,
-        "sustain": 5,
-        "selfDefense": 4.8
+        "antiTank": 3.4,
+        "demolition": 0.8,
+        "control": 3.2,
+        "sustain": 6,
+        "selfDefense": 5.2
       },
       "illuminate": {
-        "crowdClear": 6.6,
-        "antiTank": 3.6,
-        "demolition": 1,
-        "control": 3,
-        "sustain": 5,
-        "selfDefense": 4.8
+        "crowdClear": 5.4,
+        "antiTank": 3.2,
+        "demolition": 0.6,
+        "control": 2.8,
+        "sustain": 5.2,
+        "selfDefense": 3.8
       },
       "chaos": 1
     },
     "r-6-deadeye": {
       "terminids": {
-        "crowdClear": 5.4,
-        "antiTank": 2.2,
-        "demolition": 1,
-        "control": 5.6,
-        "sustain": 5.8,
-        "selfDefense": 5.4
+        "crowdClear": 3.4,
+        "antiTank": 1.6,
+        "demolition": 0.6,
+        "control": 4.2,
+        "sustain": 4.4,
+        "selfDefense": 2.8
       },
       "automatons": {
         "crowdClear": 8,
-        "antiTank": 3.2,
-        "demolition": 1,
-        "control": 5.6,
-        "sustain": 5.8,
-        "selfDefense": 5.4
+        "antiTank": 3.6,
+        "demolition": 0.8,
+        "control": 5.4,
+        "sustain": 5.6,
+        "selfDefense": 5.6
       },
       "illuminate": {
-        "crowdClear": 6,
-        "antiTank": 3.6,
-        "demolition": 1,
-        "control": 5.4,
-        "sustain": 5.8,
-        "selfDefense": 5.4
+        "crowdClear": 5.2,
+        "antiTank": 3.2,
+        "demolition": 0.6,
+        "control": 4.8,
+        "sustain": 4.8,
+        "selfDefense": 4
       },
       "chaos": 0
     },
     "r-72-censor": {
       "terminids": {
-        "crowdClear": 5,
-        "antiTank": 1.4,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 6.4,
-        "selfDefense": 6.4
+        "crowdClear": 2.8,
+        "antiTank": 1,
+        "demolition": 0.5,
+        "control": 2.2,
+        "sustain": 5.4,
+        "selfDefense": 2.6
       },
       "automatons": {
-        "crowdClear": 7,
-        "antiTank": 2,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 6.4,
-        "selfDefense": 6.4
+        "crowdClear": 6.8,
+        "antiTank": 2.2,
+        "demolition": 0.5,
+        "control": 2.8,
+        "sustain": 6.6,
+        "selfDefense": 5.6
       },
       "illuminate": {
-        "crowdClear": 5.4,
+        "crowdClear": 4.2,
         "antiTank": 1.4,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 6.4,
-        "selfDefense": 6.4
+        "demolition": 0.5,
+        "control": 2.4,
+        "sustain": 5.8,
+        "selfDefense": 3.8
       },
       "chaos": 0
     },
     "r-40-k-hot-shot-marksman-rifle": {
       "terminids": {
-        "crowdClear": 5.8,
-        "antiTank": 2.4,
-        "demolition": 1,
-        "control": 3.2,
-        "sustain": 5.6,
-        "selfDefense": 4.8
+        "crowdClear": 3.2,
+        "antiTank": 1.8,
+        "demolition": 0.6,
+        "control": 2.8,
+        "sustain": 4.6,
+        "selfDefense": 2.4
       },
       "automatons": {
         "crowdClear": 8.2,
-        "antiTank": 3.6,
-        "demolition": 1,
+        "antiTank": 3.8,
+        "demolition": 0.8,
         "control": 3.4,
-        "sustain": 5.6,
-        "selfDefense": 4.8
+        "sustain": 5.8,
+        "selfDefense": 5
       },
       "illuminate": {
-        "crowdClear": 6.6,
-        "antiTank": 4.2,
-        "demolition": 1,
-        "control": 3.2,
-        "sustain": 5.6,
-        "selfDefense": 4.8
+        "crowdClear": 5.4,
+        "antiTank": 3.8,
+        "demolition": 0.6,
+        "control": 3,
+        "sustain": 5,
+        "selfDefense": 3.6
       },
       "chaos": 0
     },
     "r-40-sightliner": {
       "terminids": {
-        "crowdClear": 3.2,
-        "antiTank": 3.4,
-        "demolition": 1,
-        "control": 3.2,
-        "sustain": 5,
-        "selfDefense": 4.4
+        "crowdClear": 2.2,
+        "antiTank": 2.2,
+        "demolition": 0.8,
+        "control": 2.4,
+        "sustain": 4,
+        "selfDefense": 1.8
       },
       "automatons": {
         "crowdClear": 6.2,
-        "antiTank": 5.2,
-        "demolition": 1,
+        "antiTank": 5.4,
+        "demolition": 1.2,
         "control": 3.4,
-        "sustain": 5,
-        "selfDefense": 4.4
+        "sustain": 5.2,
+        "selfDefense": 4.6
       },
       "illuminate": {
-        "crowdClear": 4.2,
-        "antiTank": 5.4,
+        "crowdClear": 3.8,
+        "antiTank": 4.8,
         "demolition": 1,
-        "control": 3.2,
-        "sustain": 5,
-        "selfDefense": 4.4
+        "control": 2.8,
+        "sustain": 4.6,
+        "selfDefense": 3
       },
       "chaos": 0
     },
@@ -1104,28 +1104,28 @@
     },
     "las-16-sickle": {
       "terminids": {
-        "crowdClear": 7.6,
-        "antiTank": 1.4,
-        "demolition": 1,
-        "control": 2.4,
-        "sustain": 9,
-        "selfDefense": 5.8
+        "crowdClear": 3.4,
+        "antiTank": 0.6,
+        "demolition": 0.4,
+        "control": 1.2,
+        "sustain": 5,
+        "selfDefense": 2.8
       },
       "automatons": {
-        "crowdClear": 7.2,
-        "antiTank": 1.8,
-        "demolition": 1,
-        "control": 2.4,
-        "sustain": 9,
-        "selfDefense": 5.8
+        "crowdClear": 3.2,
+        "antiTank": 0.8,
+        "demolition": 0.4,
+        "control": 1.2,
+        "sustain": 5,
+        "selfDefense": 2.6
       },
       "illuminate": {
-        "crowdClear": 8,
-        "antiTank": 1.4,
-        "demolition": 1,
-        "control": 2.4,
-        "sustain": 9,
-        "selfDefense": 5.8
+        "crowdClear": 3.6,
+        "antiTank": 0.6,
+        "demolition": 0.4,
+        "control": 1.2,
+        "sustain": 5,
+        "selfDefense": 3
       },
       "chaos": 0
     },
@@ -1239,163 +1239,163 @@
     },
     "plas-1-scorcher": {
       "terminids": {
-        "crowdClear": 7.4,
+        "crowdClear": 7.8,
         "antiTank": 3.2,
-        "demolition": 1,
+        "demolition": 1.8,
         "control": 3.4,
-        "sustain": 3.8,
-        "selfDefense": 5.6
+        "sustain": 5.2,
+        "selfDefense": 4.4
       },
       "automatons": {
         "crowdClear": 8.8,
         "antiTank": 4.6,
-        "demolition": 1,
+        "demolition": 2,
         "control": 3.6,
-        "sustain": 3.8,
+        "sustain": 5.4,
         "selfDefense": 5.6
       },
       "illuminate": {
-        "crowdClear": 8.4,
+        "crowdClear": 8.6,
         "antiTank": 5.6,
-        "demolition": 1,
+        "demolition": 2,
         "control": 3.4,
-        "sustain": 3.8,
-        "selfDefense": 5.6
+        "sustain": 5.4,
+        "selfDefense": 5
       },
       "chaos": 1.2
     },
     "plas-101-purifier": {
       "terminids": {
-        "crowdClear": 8.8,
-        "antiTank": 3.6,
-        "demolition": 1,
+        "crowdClear": 9,
+        "antiTank": 3.8,
+        "demolition": 2.2,
         "control": 6.6,
-        "sustain": 5.8,
-        "selfDefense": 5.4
+        "sustain": 6.6,
+        "selfDefense": 4.2
       },
       "automatons": {
-        "crowdClear": 9.4,
-        "antiTank": 4.8,
-        "demolition": 1,
+        "crowdClear": 9.6,
+        "antiTank": 5,
+        "demolition": 2.4,
         "control": 6.8,
-        "sustain": 5.8,
+        "sustain": 6.8,
         "selfDefense": 5.4
       },
       "illuminate": {
-        "crowdClear": 9.2,
+        "crowdClear": 9.4,
         "antiTank": 5.8,
-        "demolition": 1,
+        "demolition": 2.4,
         "control": 6.6,
-        "sustain": 5.8,
-        "selfDefense": 5.4
+        "sustain": 6.8,
+        "selfDefense": 4.8
       },
       "chaos": 1.5
     },
     "plas-39-accelerator-rifle": {
       "terminids": {
-        "crowdClear": 4.2,
-        "antiTank": 2.6,
-        "demolition": 1,
-        "control": 2.8,
-        "sustain": 4,
-        "selfDefense": 5
+        "crowdClear": 1.6,
+        "antiTank": 1.4,
+        "demolition": 0.4,
+        "control": 1.2,
+        "sustain": 1.8,
+        "selfDefense": 1.4
       },
       "automatons": {
-        "crowdClear": 6.4,
-        "antiTank": 3.8,
-        "demolition": 1,
-        "control": 3,
-        "sustain": 4,
-        "selfDefense": 5
+        "crowdClear": 2.8,
+        "antiTank": 2.4,
+        "demolition": 0.4,
+        "control": 1.2,
+        "sustain": 1.8,
+        "selfDefense": 2
       },
       "illuminate": {
-        "crowdClear": 5.2,
-        "antiTank": 4.4,
-        "demolition": 1,
-        "control": 2.8,
-        "sustain": 4,
-        "selfDefense": 5
+        "crowdClear": 2,
+        "antiTank": 2.2,
+        "demolition": 0.4,
+        "control": 1.2,
+        "sustain": 1.8,
+        "selfDefense": 1.6
       },
       "chaos": 0.5
     },
     "sg-8p-punisher-plasma": {
       "terminids": {
-        "crowdClear": 7.4,
+        "crowdClear": 7.8,
         "antiTank": 2.4,
-        "demolition": 1,
+        "demolition": 1.6,
         "control": 6.8,
-        "sustain": 5.6,
-        "selfDefense": 5.4
+        "sustain": 6,
+        "selfDefense": 4
       },
       "automatons": {
-        "crowdClear": 7.4,
-        "antiTank": 3.2,
-        "demolition": 1,
+        "crowdClear": 7.8,
+        "antiTank": 3.4,
+        "demolition": 1.8,
         "control": 6.8,
-        "sustain": 5.6,
-        "selfDefense": 5.4
+        "sustain": 6,
+        "selfDefense": 5
       },
       "illuminate": {
-        "crowdClear": 7.8,
-        "antiTank": 3.8,
-        "demolition": 1,
+        "crowdClear": 8.2,
+        "antiTank": 4,
+        "demolition": 1.8,
         "control": 6.8,
-        "sustain": 5.6,
-        "selfDefense": 5.4
+        "sustain": 6,
+        "selfDefense": 4.6
       },
       "chaos": 1.5
     },
     "cb-9-exploding-crossbow": {
       "terminids": {
-        "crowdClear": 9,
-        "antiTank": 3.4,
-        "demolition": 8.4,
+        "crowdClear": 9.2,
+        "antiTank": 3.6,
+        "demolition": 7.6,
         "control": 5.4,
-        "sustain": 5.8,
-        "selfDefense": 6.8
+        "sustain": 6.4,
+        "selfDefense": 2.6
       },
       "automatons": {
-        "crowdClear": 8.8,
-        "antiTank": 4,
-        "demolition": 8.4,
+        "crowdClear": 9,
+        "antiTank": 4.2,
+        "demolition": 7.4,
         "control": 5.6,
-        "sustain": 5.8,
-        "selfDefense": 6.8
+        "sustain": 6.4,
+        "selfDefense": 3.8
       },
       "illuminate": {
-        "crowdClear": 9,
-        "antiTank": 5,
-        "demolition": 8.4,
+        "crowdClear": 9.2,
+        "antiTank": 5.2,
+        "demolition": 7.6,
         "control": 5.4,
-        "sustain": 5.8,
-        "selfDefense": 6.8
+        "sustain": 6.4,
+        "selfDefense": 3
       },
       "chaos": 2
     },
     "r-36-eruptor": {
       "terminids": {
-        "crowdClear": 8,
-        "antiTank": 4.4,
-        "demolition": 8.4,
+        "crowdClear": 8.4,
+        "antiTank": 4.6,
+        "demolition": 8.2,
         "control": 5.8,
-        "sustain": 3.8,
-        "selfDefense": 3.6
+        "sustain": 5.2,
+        "selfDefense": 1.6
       },
       "automatons": {
-        "crowdClear": 8.4,
-        "antiTank": 5.4,
-        "demolition": 8.4,
+        "crowdClear": 8.8,
+        "antiTank": 5.6,
+        "demolition": 8.2,
         "control": 6,
-        "sustain": 3.8,
-        "selfDefense": 3.6
+        "sustain": 5.4,
+        "selfDefense": 2.8
       },
       "illuminate": {
-        "crowdClear": 8.4,
-        "antiTank": 6.2,
-        "demolition": 8.4,
+        "crowdClear": 8.8,
+        "antiTank": 6.4,
+        "demolition": 8.2,
         "control": 5.8,
-        "sustain": 3.8,
-        "selfDefense": 3.6
+        "sustain": 5.4,
+        "selfDefense": 2
       },
       "chaos": 3.2
     },
@@ -1430,26 +1430,26 @@
       "terminids": {
         "crowdClear": 7.2,
         "antiTank": 2.8,
-        "demolition": 1,
+        "demolition": 1.2,
         "control": 6,
-        "sustain": 4.8,
-        "selfDefense": 4
+        "sustain": 5.4,
+        "selfDefense": 4.4
       },
       "automatons": {
-        "crowdClear": 8.4,
-        "antiTank": 3.8,
-        "demolition": 1,
+        "crowdClear": 8.6,
+        "antiTank": 4,
+        "demolition": 1.4,
         "control": 6.4,
-        "sustain": 4.8,
-        "selfDefense": 4
+        "sustain": 5.8,
+        "selfDefense": 5.4
       },
       "illuminate": {
-        "crowdClear": 7.6,
+        "crowdClear": 7.8,
         "antiTank": 4.4,
-        "demolition": 1,
+        "demolition": 1.4,
         "control": 6,
-        "sustain": 4.8,
-        "selfDefense": 4
+        "sustain": 5.6,
+        "selfDefense": 4.8
       },
       "chaos": 0
     },
@@ -1509,55 +1509,55 @@
     },
     "gp-31-grenade-pistol": {
       "terminids": {
-        "crowdClear": 4.4,
-        "antiTank": 2.6,
-        "demolition": 8.4,
-        "control": 4.4,
-        "sustain": 4.8,
-        "selfDefense": 6.2
+        "crowdClear": 4.2,
+        "antiTank": 2.4,
+        "demolition": 7.8,
+        "control": 4.2,
+        "sustain": 4.4,
+        "selfDefense": 1.4
       },
       "automatons": {
         "crowdClear": 4,
-        "antiTank": 2.8,
-        "demolition": 8.4,
-        "control": 4.4,
-        "sustain": 4.8,
-        "selfDefense": 6.2
+        "antiTank": 2.6,
+        "demolition": 7.6,
+        "control": 4.2,
+        "sustain": 4.4,
+        "selfDefense": 1.8
       },
       "illuminate": {
-        "crowdClear": 4.6,
-        "antiTank": 3.8,
-        "demolition": 8.4,
-        "control": 4.4,
-        "sustain": 4.8,
-        "selfDefense": 6.2
+        "crowdClear": 4.4,
+        "antiTank": 3.4,
+        "demolition": 7.8,
+        "control": 4.2,
+        "sustain": 4.4,
+        "selfDefense": 1.6
       },
       "chaos": 1.8
     },
     "gp-20-ultimatum": {
       "terminids": {
-        "crowdClear": 3.2,
-        "antiTank": 7.4,
-        "demolition": 8,
-        "control": 3.6,
-        "sustain": 1.8,
-        "selfDefense": 5
+        "crowdClear": 3,
+        "antiTank": 7.6,
+        "demolition": 8.6,
+        "control": 3.4,
+        "sustain": 3.6,
+        "selfDefense": 1.2
       },
       "automatons": {
-        "crowdClear": 3.2,
-        "antiTank": 7.6,
-        "demolition": 8.2,
-        "control": 3.6,
-        "sustain": 1.8,
-        "selfDefense": 5
+        "crowdClear": 3,
+        "antiTank": 7.8,
+        "demolition": 8.8,
+        "control": 3.4,
+        "sustain": 3.6,
+        "selfDefense": 1.4
       },
       "illuminate": {
-        "crowdClear": 3.2,
-        "antiTank": 7,
+        "crowdClear": 3,
+        "antiTank": 7.2,
         "demolition": 8.6,
-        "control": 3.6,
-        "sustain": 1.8,
-        "selfDefense": 5
+        "control": 3.4,
+        "sustain": 3.6,
+        "selfDefense": 1.2
       },
       "chaos": 6.8
     },
@@ -1565,53 +1565,53 @@
       "terminids": {
         "crowdClear": 3.6,
         "antiTank": 3.6,
-        "demolition": 1,
+        "demolition": 0.8,
         "control": 3.6,
         "sustain": 5.2,
-        "selfDefense": 6.2
+        "selfDefense": 5.4
       },
       "automatons": {
-        "crowdClear": 4.4,
-        "antiTank": 5.2,
-        "demolition": 1,
-        "control": 3.8,
-        "sustain": 5.2,
-        "selfDefense": 6.2
+        "crowdClear": 4.6,
+        "antiTank": 5.4,
+        "demolition": 1.2,
+        "control": 4,
+        "sustain": 5.6,
+        "selfDefense": 6.8
       },
       "illuminate": {
         "crowdClear": 4,
         "antiTank": 4.6,
         "demolition": 1,
         "control": 3.6,
-        "sustain": 5.2,
-        "selfDefense": 6.2
+        "sustain": 5.4,
+        "selfDefense": 5.6
       },
       "chaos": 0
     },
     "las-58-talon": {
       "terminids": {
         "crowdClear": 5.4,
-        "antiTank": 2.4,
-        "demolition": 1,
+        "antiTank": 2.2,
+        "demolition": 0.6,
         "control": 2.6,
-        "sustain": 8.8,
-        "selfDefense": 6.4
+        "sustain": 7.4,
+        "selfDefense": 7
       },
       "automatons": {
-        "crowdClear": 5.8,
+        "crowdClear": 6,
         "antiTank": 3.2,
-        "demolition": 1,
-        "control": 2.6,
-        "sustain": 8.8,
-        "selfDefense": 6.4
+        "demolition": 0.8,
+        "control": 2.8,
+        "sustain": 7.6,
+        "selfDefense": 7.2
       },
       "illuminate": {
-        "crowdClear": 5.8,
-        "antiTank": 3.8,
-        "demolition": 1,
+        "crowdClear": 6,
+        "antiTank": 3.6,
+        "demolition": 0.8,
         "control": 2.6,
-        "sustain": 8.8,
-        "selfDefense": 6.4
+        "sustain": 7.6,
+        "selfDefense": 7
       },
       "chaos": 0
     },
@@ -1645,54 +1645,54 @@
     "p-113-verdict": {
       "terminids": {
         "crowdClear": 4.6,
-        "antiTank": 2,
-        "demolition": 1,
+        "antiTank": 1.8,
+        "demolition": 0.6,
         "control": 3,
-        "sustain": 6.2,
-        "selfDefense": 6.4
+        "sustain": 5.8,
+        "selfDefense": 6.8
       },
       "automatons": {
-        "crowdClear": 5.2,
+        "crowdClear": 5.4,
         "antiTank": 2.6,
-        "demolition": 1,
-        "control": 3,
-        "sustain": 6.2,
-        "selfDefense": 6.4
+        "demolition": 0.8,
+        "control": 3.2,
+        "sustain": 6,
+        "selfDefense": 6.8
       },
       "illuminate": {
-        "crowdClear": 5,
+        "crowdClear": 5.2,
         "antiTank": 2.8,
-        "demolition": 1,
+        "demolition": 0.8,
         "control": 3,
-        "sustain": 6.2,
-        "selfDefense": 6.4
+        "sustain": 6,
+        "selfDefense": 6.6
       },
       "chaos": 0
     },
     "p-19-redeemer": {
       "terminids": {
         "crowdClear": 5.4,
-        "antiTank": 0.8,
-        "demolition": 1,
+        "antiTank": 0.6,
+        "demolition": 0.4,
         "control": 2.4,
-        "sustain": 5,
-        "selfDefense": 6.4
+        "sustain": 4.8,
+        "selfDefense": 7.8
       },
       "automatons": {
-        "crowdClear": 3.4,
-        "antiTank": 0.8,
-        "demolition": 1,
-        "control": 2.4,
-        "sustain": 5,
-        "selfDefense": 6.4
+        "crowdClear": 3,
+        "antiTank": 0.6,
+        "demolition": 0.4,
+        "control": 2,
+        "sustain": 4.4,
+        "selfDefense": 4.2
       },
       "illuminate": {
         "crowdClear": 5.8,
-        "antiTank": 0.8,
-        "demolition": 1,
+        "antiTank": 0.6,
+        "demolition": 0.4,
         "control": 2.4,
-        "sustain": 5,
-        "selfDefense": 6.4
+        "sustain": 4.8,
+        "selfDefense": 7.6
       },
       "chaos": 0
     },
@@ -1817,27 +1817,27 @@
     },
     "p-72-crisper": {
       "terminids": {
-        "crowdClear": 5.6,
-        "antiTank": 2.6,
-        "demolition": 1,
+        "crowdClear": 5.8,
+        "antiTank": 2.4,
+        "demolition": 0.6,
         "control": 2.2,
-        "sustain": 4.8,
-        "selfDefense": 6.4
+        "sustain": 5,
+        "selfDefense": 6.6
       },
       "automatons": {
-        "crowdClear": 1.4,
+        "crowdClear": 1.2,
         "antiTank": 0.4,
-        "demolition": 1,
-        "control": 1.6,
-        "sustain": 4.8,
-        "selfDefense": 6.4
+        "demolition": 0.3,
+        "control": 1.4,
+        "sustain": 4,
+        "selfDefense": 1.4
       },
       "illuminate": {
         "crowdClear": 5.6,
         "antiTank": 1.6,
-        "demolition": 1,
+        "demolition": 0.5,
         "control": 2.2,
-        "sustain": 4.8,
+        "sustain": 5,
         "selfDefense": 6.4
       },
       "chaos": 3.4
@@ -1872,27 +1872,27 @@
     "sg-22-bushwhacker": {
       "terminids": {
         "crowdClear": 4.4,
-        "antiTank": 1,
-        "demolition": 1,
+        "antiTank": 0.8,
+        "demolition": 0.4,
         "control": 5.2,
         "sustain": 4.6,
-        "selfDefense": 6.2
+        "selfDefense": 7.6
       },
       "automatons": {
-        "crowdClear": 2.4,
+        "crowdClear": 2.2,
         "antiTank": 0.6,
-        "demolition": 1,
-        "control": 4.4,
-        "sustain": 4.6,
-        "selfDefense": 6.2
+        "demolition": 0.3,
+        "control": 4,
+        "sustain": 4.2,
+        "selfDefense": 3.4
       },
       "illuminate": {
         "crowdClear": 4.4,
-        "antiTank": 1,
-        "demolition": 1,
+        "antiTank": 0.8,
+        "demolition": 0.4,
         "control": 5,
         "sustain": 4.6,
-        "selfDefense": 6.2
+        "selfDefense": 7
       },
       "chaos": 0
     },
@@ -1990,28 +1990,28 @@
     },
     "p-11-stim-pistol": {
       "terminids": {
-        "crowdClear": 0.4,
-        "antiTank": 0.2,
-        "demolition": 0.5,
-        "control": 6.4,
-        "sustain": 5,
-        "selfDefense": 6.4
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.1,
+        "control": 1.2,
+        "sustain": 7.4,
+        "selfDefense": 1
       },
       "automatons": {
-        "crowdClear": 0.4,
-        "antiTank": 0.2,
-        "demolition": 0.5,
-        "control": 6.4,
-        "sustain": 5,
-        "selfDefense": 6.4
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.1,
+        "control": 1.2,
+        "sustain": 7.4,
+        "selfDefense": 1
       },
       "illuminate": {
-        "crowdClear": 0.4,
-        "antiTank": 0.2,
-        "demolition": 0.5,
-        "control": 6.4,
-        "sustain": 5,
-        "selfDefense": 6.4
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.1,
+        "control": 1.2,
+        "sustain": 7.4,
+        "selfDefense": 1
       },
       "chaos": 0
     },
@@ -2310,28 +2310,28 @@
     },
     "g-7-pineapple": {
       "terminids": {
-        "crowdClear": 6.6,
-        "antiTank": 1.6,
-        "demolition": 5.8,
-        "control": 3.2,
-        "sustain": 5.6,
-        "selfDefense": 4.8
+        "crowdClear": 1.8,
+        "antiTank": 0.6,
+        "demolition": 3,
+        "control": 1,
+        "sustain": 2,
+        "selfDefense": 1
       },
       "automatons": {
-        "crowdClear": 5.4,
-        "antiTank": 1.6,
-        "demolition": 5.8,
-        "control": 3.2,
-        "sustain": 5.6,
-        "selfDefense": 4.8
+        "crowdClear": 1.4,
+        "antiTank": 0.6,
+        "demolition": 3,
+        "control": 1,
+        "sustain": 2,
+        "selfDefense": 1
       },
       "illuminate": {
-        "crowdClear": 6.8,
-        "antiTank": 1.6,
-        "demolition": 5.8,
-        "control": 3.2,
-        "sustain": 5.6,
-        "selfDefense": 4.8
+        "crowdClear": 1.8,
+        "antiTank": 0.6,
+        "demolition": 3,
+        "control": 1,
+        "sustain": 2,
+        "selfDefense": 1
       },
       "chaos": 3.4
     },
@@ -2553,28 +2553,28 @@
     },
     "g-109-urchin": {
       "terminids": {
-        "crowdClear": 1,
-        "antiTank": 0.6,
-        "demolition": 0.5,
-        "control": 6.6,
-        "sustain": 5.4,
-        "selfDefense": 4.8
+        "crowdClear": 0.4,
+        "antiTank": 0.2,
+        "demolition": 0.2,
+        "control": 2.2,
+        "sustain": 2,
+        "selfDefense": 1.2
       },
       "automatons": {
-        "crowdClear": 1,
-        "antiTank": 0.6,
-        "demolition": 0.5,
-        "control": 6.8,
-        "sustain": 5.4,
-        "selfDefense": 4.8
+        "crowdClear": 0.4,
+        "antiTank": 0.2,
+        "demolition": 0.2,
+        "control": 2.2,
+        "sustain": 2,
+        "selfDefense": 1.2
       },
       "illuminate": {
-        "crowdClear": 1,
-        "antiTank": 0.6,
-        "demolition": 0.5,
-        "control": 6.2,
-        "sustain": 5.4,
-        "selfDefense": 4.8
+        "crowdClear": 0.4,
+        "antiTank": 0.2,
+        "demolition": 0.2,
+        "control": 2,
+        "sustain": 2,
+        "selfDefense": 1.2
       },
       "chaos": 0.5
     },
@@ -2607,55 +2607,55 @@
     },
     "g-3-smoke": {
       "terminids": {
-        "crowdClear": 0.5,
-        "antiTank": 0.2,
-        "demolition": 0.5,
-        "control": 4.2,
-        "sustain": 5.6,
-        "selfDefense": 5.2
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.2,
+        "control": 2,
+        "sustain": 4.5,
+        "selfDefense": 1.6
       },
       "automatons": {
-        "crowdClear": 0.5,
-        "antiTank": 0.2,
-        "demolition": 0.5,
-        "control": 7,
-        "sustain": 5.6,
-        "selfDefense": 5.2
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.2,
+        "control": 4.2,
+        "sustain": 4.5,
+        "selfDefense": 3
       },
       "illuminate": {
-        "crowdClear": 0.5,
-        "antiTank": 0.2,
-        "demolition": 0.5,
-        "control": 5,
-        "sustain": 5.6,
-        "selfDefense": 5.2
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.2,
+        "control": 2.8,
+        "sustain": 4.5,
+        "selfDefense": 2
       },
       "chaos": 0
     },
     "g-89-smokescreen": {
       "terminids": {
-        "crowdClear": 0.5,
-        "antiTank": 0.2,
-        "demolition": 0.5,
-        "control": 4.4,
-        "sustain": 5.6,
-        "selfDefense": 5.2
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.2,
+        "control": 2.2,
+        "sustain": 4.5,
+        "selfDefense": 1.6
       },
       "automatons": {
-        "crowdClear": 0.5,
-        "antiTank": 0.2,
-        "demolition": 0.5,
-        "control": 7.2,
-        "sustain": 5.6,
-        "selfDefense": 5.2
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.2,
+        "control": 4.4,
+        "sustain": 4.5,
+        "selfDefense": 3.2
       },
       "illuminate": {
-        "crowdClear": 0.5,
-        "antiTank": 0.2,
-        "demolition": 0.5,
-        "control": 5.2,
-        "sustain": 5.6,
-        "selfDefense": 5.2
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.2,
+        "control": 3,
+        "sustain": 4.5,
+        "selfDefense": 2
       },
       "chaos": 0
     },
@@ -2863,28 +2863,28 @@
     },
     "sh-51-directional-shield": {
       "terminids": {
-        "crowdClear": 0.5,
-        "antiTank": 0.5,
-        "demolition": 0.5,
-        "control": 4.8,
-        "sustain": 8,
-        "selfDefense": 5
+        "crowdClear": 0.2,
+        "antiTank": 0.2,
+        "demolition": 0.2,
+        "control": 1.4,
+        "sustain": 3.4,
+        "selfDefense": 2.2
       },
       "automatons": {
-        "crowdClear": 0.5,
-        "antiTank": 0.5,
-        "demolition": 0.5,
-        "control": 7.4,
-        "sustain": 8,
-        "selfDefense": 5
+        "crowdClear": 0.2,
+        "antiTank": 0.2,
+        "demolition": 0.2,
+        "control": 2.4,
+        "sustain": 3.4,
+        "selfDefense": 3
       },
       "illuminate": {
-        "crowdClear": 0.5,
-        "antiTank": 0.5,
-        "demolition": 0.5,
-        "control": 6.6,
-        "sustain": 8,
-        "selfDefense": 5
+        "crowdClear": 0.2,
+        "antiTank": 0.2,
+        "demolition": 0.2,
+        "control": 2,
+        "sustain": 3.4,
+        "selfDefense": 2.6
       },
       "chaos": 0
     },
@@ -3241,28 +3241,28 @@
     },
     "eagle-smoke-strike": {
       "terminids": {
-        "crowdClear": 0.5,
-        "antiTank": 0.5,
-        "demolition": 1,
-        "control": 4.4,
-        "sustain": 7.6,
-        "selfDefense": 7.6
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.4,
+        "control": 2.2,
+        "sustain": 5.2,
+        "selfDefense": 1.8
       },
       "automatons": {
-        "crowdClear": 0.5,
-        "antiTank": 0.5,
-        "demolition": 1.5,
-        "control": 7.8,
-        "sustain": 7.6,
-        "selfDefense": 7.6
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 1.2,
+        "control": 4.5,
+        "sustain": 5.2,
+        "selfDefense": 3.2
       },
       "illuminate": {
-        "crowdClear": 0.5,
-        "antiTank": 0.5,
-        "demolition": 1,
-        "control": 5.2,
-        "sustain": 7.6,
-        "selfDefense": 7.6
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.6,
+        "control": 3,
+        "sustain": 5.2,
+        "selfDefense": 2.2
       },
       "chaos": 0.5
     },
@@ -3576,28 +3576,28 @@
     },
     "orbital-smoke-strike": {
       "terminids": {
-        "crowdClear": 0.5,
-        "antiTank": 0.5,
-        "demolition": 0.5,
-        "control": 4.2,
-        "sustain": 7.8,
-        "selfDefense": 5.8
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.2,
+        "control": 2,
+        "sustain": 5.2,
+        "selfDefense": 1.8
       },
       "automatons": {
-        "crowdClear": 0.5,
-        "antiTank": 0.5,
-        "demolition": 0.5,
-        "control": 7.6,
-        "sustain": 7.8,
-        "selfDefense": 5.8
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.2,
+        "control": 4.4,
+        "sustain": 5.2,
+        "selfDefense": 3.2
       },
       "illuminate": {
-        "crowdClear": 0.5,
-        "antiTank": 0.5,
-        "demolition": 0.5,
-        "control": 5,
-        "sustain": 7.8,
-        "selfDefense": 5.8
+        "crowdClear": 0.2,
+        "antiTank": 0.1,
+        "demolition": 0.2,
+        "control": 2.8,
+        "sustain": 5.2,
+        "selfDefense": 2.2
       },
       "chaos": 0.5
     },
@@ -3776,28 +3776,28 @@
     },
     "a-las-98-laser-sentry": {
       "terminids": {
-        "crowdClear": 6.4,
-        "antiTank": 3.4,
-        "demolition": 0.5,
-        "control": 5.2,
-        "sustain": 6.6,
-        "selfDefense": 5.2
+        "crowdClear": 2.6,
+        "antiTank": 1.2,
+        "demolition": 0.2,
+        "control": 1.6,
+        "sustain": 3.2,
+        "selfDefense": 2
       },
       "automatons": {
-        "crowdClear": 6.8,
-        "antiTank": 5.2,
-        "demolition": 0.5,
-        "control": 5.4,
-        "sustain": 6.6,
-        "selfDefense": 5.2
+        "crowdClear": 2.8,
+        "antiTank": 1.8,
+        "demolition": 0.2,
+        "control": 1.6,
+        "sustain": 3.2,
+        "selfDefense": 2
       },
       "illuminate": {
-        "crowdClear": 6.8,
-        "antiTank": 5.6,
-        "demolition": 0.5,
-        "control": 5.4,
-        "sustain": 6.6,
-        "selfDefense": 5.2
+        "crowdClear": 2.8,
+        "antiTank": 2,
+        "demolition": 0.2,
+        "control": 1.6,
+        "sustain": 3.2,
+        "selfDefense": 2
       },
       "chaos": 1.8
     },
@@ -3992,28 +3992,28 @@
     },
     "md-6-anti-personnel-minefield": {
       "terminids": {
-        "crowdClear": 5.4,
-        "antiTank": 1,
-        "demolition": 0.5,
-        "control": 4.4,
-        "sustain": 6,
-        "selfDefense": 2.6
+        "crowdClear": 2.4,
+        "antiTank": 0.3,
+        "demolition": 0.2,
+        "control": 1.8,
+        "sustain": 2.6,
+        "selfDefense": 1.2
       },
       "automatons": {
-        "crowdClear": 3.8,
-        "antiTank": 0.8,
-        "demolition": 0.5,
-        "control": 3.4,
-        "sustain": 6,
-        "selfDefense": 2.6
+        "crowdClear": 1.4,
+        "antiTank": 0.2,
+        "demolition": 0.2,
+        "control": 1.2,
+        "sustain": 2.6,
+        "selfDefense": 1.2
       },
       "illuminate": {
-        "crowdClear": 5.6,
-        "antiTank": 1,
-        "demolition": 0.5,
-        "control": 4.4,
-        "sustain": 6,
-        "selfDefense": 2.6
+        "crowdClear": 2.4,
+        "antiTank": 0.3,
+        "demolition": 0.2,
+        "control": 1.8,
+        "sustain": 2.6,
+        "selfDefense": 1.2
       },
       "chaos": 7.8
     },
@@ -4928,6 +4928,30 @@
         "selfDefense": 0.7,
         "control": 1.4,
         "sustain": 1.5
+      },
+      "terminids": {
+        "crowdClear": 1.2,
+        "antiTank": 0.2,
+        "demolition": 0.2,
+        "control": 2.4,
+        "sustain": 2.8,
+        "selfDefense": 1.4
+      },
+      "automatons": {
+        "crowdClear": 0.4,
+        "antiTank": 0.1,
+        "demolition": 0.2,
+        "control": 1,
+        "sustain": 2.8,
+        "selfDefense": 0.6
+      },
+      "illuminate": {
+        "crowdClear": 1.2,
+        "antiTank": 0.2,
+        "demolition": 0.2,
+        "control": 2.2,
+        "sustain": 2.8,
+        "selfDefense": 1.4
       }
     },
     "cqc-9-defoliation-tool": {

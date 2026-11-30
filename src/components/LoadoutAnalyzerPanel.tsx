@@ -77,7 +77,8 @@ const SYNERGY_LABELS: Record<Lang, Record<SynergyCode, string>> = {
 const TIER_BADGE_STYLES: Record<LoadoutTier, string> = {
   shen: 'border-[#FFE800] bg-[#FFE800]/15 text-[#FFE800] shadow-[0_0_12px_rgba(255,232,0,0.2)]',
   hang: 'border-[#3FB950] bg-[#3FB950]/15 text-[#3FB950]',
-  yong: 'border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]',
+  zhong: 'border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]',
+  yong: 'border-[#94A3B8] bg-[#94A3B8]/15 text-[#CBD5E1]',
   lao: 'border-[#F85149] bg-[#F85149]/15 text-[#F85149]',
   luan: 'border-[#FF7B00] bg-[#FF7B00]/20 text-[#FFB347] hazard-stripes',
 };

@@ -23,7 +23,8 @@ const AXES: Array<{ key: RadarAxisKey; zh: string; en: string }> = [
 const TIER_COLORS: Record<LoadoutTier, { stroke: string; fill: string }> = {
   shen: { stroke: '#FFE800', fill: 'rgba(255, 232, 0, 0.24)' },
   hang: { stroke: '#3FB950', fill: 'rgba(63, 185, 80, 0.24)' },
-  yong: { stroke: '#38BDF8', fill: 'rgba(56, 189, 248, 0.22)' },
+  zhong: { stroke: '#38BDF8', fill: 'rgba(56, 189, 248, 0.22)' },
+  yong: { stroke: '#94A3B8', fill: 'rgba(148, 163, 184, 0.20)' },
   lao: { stroke: '#F85149', fill: 'rgba(248, 81, 73, 0.24)' },
   luan: { stroke: '#FF7B00', fill: 'rgba(255, 123, 0, 0.26)' },
 };

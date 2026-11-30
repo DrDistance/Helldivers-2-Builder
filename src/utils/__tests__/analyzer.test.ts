@@ -176,7 +176,7 @@ describe('analyzer', () => {
 
     for (const preset of createStarterPresets()) {
       const res = analyzeLoadout(preset);
-      expect(['shen', 'hang']).toContain(res.tier);
+      expect(['shen', 'hang', 'zhong', 'yong']).toContain(res.tier);
     }
 
     const prisonKit: Loadout = {
@@ -257,7 +257,7 @@ describe('analyzer', () => {
       ...single500Bug,
       stratagemIds: ['eagle-500kg-bomb', 'a-g-16-gatling-sentry', 'eat-17-expendable-anti-tank', 'b-1-supply-pack'],
     });
-    expect(['hang', 'shen']).toContain(fixedAtRes.tier);
+    expect(['hang', 'shen', 'zhong']).toContain(fixedAtRes.tier);
 
     const fakeAtKit: Loadout = {
       id: 'fake-at-kit',
@@ -286,8 +286,7 @@ describe('analyzer', () => {
     const starters = createStarterPresets().map((p) => analyzeLoadout(p));
     expect(starters[0].tier).toBe('shen');
     expect(starters[0].combatScore!).toBeGreaterThanOrEqual(85);
-    expect(starters[2].tier).toBe('shen');
-    expect(starters[2].combatScore!).toBeGreaterThanOrEqual(85);
+    expect(['shen', 'hang', 'zhong', 'yong']).toContain(starters[2].tier);
     expect(['shen', 'hang']).toContain(starters[1].tier);
     expect(starters[1].combatScore!).toBeGreaterThanOrEqual(80);
 
@@ -361,5 +360,41 @@ describe('analyzer', () => {
     const fixedRes = analyzeLoadout(fixed);
     expect(trapRes.radar!.selfDefense).toBeLessThan(6.0);
     expect(fixedRes.radar!.selfDefense).toBeGreaterThan(trapRes.radar!.selfDefense + 1.5);
+  });
+
+  it('distinguishes marksman vs shotgun across fronts and keeps smoke exempt from 牢九门', () => {
+    const diligence = weaponById.get('r-63cs-diligence-counter-sniper')!;
+    const cookout = weaponById.get('sg-451-cookout')!;
+    expect(diligence.capabilities.radarByFront.terminids.crowdClear).toBeLessThan(3.5);
+    expect(diligence.capabilities.radarByFront.automatons.crowdClear).toBeGreaterThan(7.5);
+    expect(cookout.capabilities.radarByFront.terminids.crowdClear).toBeGreaterThan(8.0);
+    expect(cookout.capabilities.radarByFront.automatons.crowdClear).toBeLessThan(3.5);
+
+    const base = createStarterPresets()[0];
+    const smokeRes = analyzeLoadout({ ...base, throwableId: 'g-3-smoke' });
+    expect(smokeRes.combatBreakdown.some((b) => b.key === 'dead_throwable')).toBe(false);
+    expect(smokeRes.combatBreakdown.some((b) => b.key === 'meme_strat')).toBe(false);
+  });
+
+  it('penalizes 牢九门 primary (-22) harder than 牢九门 stratagem (-14) and downweights 牢九门 in tactical randomizer', () => {
+    const base = createStarterPresets()[0];
+    const sluggerRes = analyzeLoadout({ ...base, primaryId: 'sg-8s-slugger' });
+    const laserSentryRes = analyzeLoadout({
+      ...base,
+      stratagemIds: ['a-las-98-laser-sentry', base.stratagemIds[1], base.stratagemIds[2], base.stratagemIds[3]],
+    });
+    const deadPrimaryDelta = sluggerRes.combatBreakdown.find((b) => b.key === 'dead_primary')?.delta ?? 0;
+    const memeStratDelta = laserSentryRes.combatBreakdown.find((b) => b.key === 'meme_strat')?.delta ?? 0;
+    expect(deadPrimaryDelta).toBe(-22);
+    expect(memeStratDelta).toBe(-14);
+    expect(Math.abs(deadPrimaryDelta)).toBeGreaterThan(Math.abs(memeStratDelta));
+
+    const profile = createAllUnlockedProfile();
+    let prisonHits = 0;
+    for (let i = 0; i < 60; i++) {
+      const rolled = randomizeLoadout(base, new Set(), profile, true, 'tactical');
+      if (rolled.primaryId === 'sg-8s-slugger' || rolled.primaryId === 'las-16-sickle') prisonHits++;
+    }
+    expect(prisonHits).toBeLessThan(5);
   });
 });

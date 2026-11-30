@@ -9,7 +9,7 @@ import {
   weaponById,
 } from '../data/catalog';
 import type { Loadout, SlotKey, WarbondProfile } from '../types/loadout';
-import { analyzeLoadout } from './analyzer';
+import { analyzeLoadout, PRISON_STRATAGEM_IDS, PRISON_WEAPON_IDS } from './analyzer';
 import { createAllUnlockedProfile, isItemUnlocked, type AnalyzerConfig } from './storage';
 
 export type RandomizePreset = 'tactical' | 'classic' | 'poison';
@@ -19,12 +19,26 @@ function pickRandom<T>(arr: T[]): T | null {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
+function pickWeighted<T>(arr: T[], weightFn: (item: T) => number): T | null {
+  if (arr.length === 0) return null;
+  const weights = arr.map((item) => Math.max(0, weightFn(item)));
+  const total = weights.reduce((a, b) => a + b, 0);
+  if (total <= 0) return pickRandom(arr);
+  let r = Math.random() * total;
+  for (let i = 0; i < arr.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return arr[i];
+  }
+  return arr[arr.length - 1];
+}
+
 function rollClassicCandidate(
   current: Loadout,
   lockedSlots: Set<SlotKey>,
   profile: WarbondProfile,
   respectGameRules: boolean,
-  balanceArmorByPassive: boolean
+  balanceArmorByPassive: boolean,
+  downweightPrison = false
 ): Loadout {
   const filterOwned = <T extends { source?: { type?: string; warbondId?: string | null } }>(
     list: T[]
@@ -33,17 +47,22 @@ function rollClassicCandidate(
     return owned.length > 0 ? owned : list;
   };
 
+  const pickWeapon = <T extends { id: string }>(arr: T[]): T | null =>
+    downweightPrison
+      ? pickWeighted(arr, (w) => (PRISON_WEAPON_IDS.has(w.id) ? 0.08 : 1.0))
+      : pickRandom(arr);
+
   const primaryId = lockedSlots.has('primary')
     ? current.primaryId
-    : pickRandom(filterOwned(primaryWeapons))?.id ?? current.primaryId;
+    : pickWeapon(filterOwned(primaryWeapons))?.id ?? current.primaryId;
 
   const secondaryId = lockedSlots.has('secondary')
     ? current.secondaryId
-    : pickRandom(filterOwned(secondaryWeapons))?.id ?? current.secondaryId;
+    : pickWeapon(filterOwned(secondaryWeapons))?.id ?? current.secondaryId;
 
   const throwableId = lockedSlots.has('throwable')
     ? current.throwableId
-    : pickRandom(filterOwned(throwableWeapons))?.id ?? current.throwableId;
+    : pickWeapon(filterOwned(throwableWeapons))?.id ?? current.throwableId;
 
   let armorId = current.armorId;
   if (!lockedSlots.has('armor')) {
@@ -82,7 +101,10 @@ function rollClassicCandidate(
         )
       : ownedStrats;
 
-    const picked = pickRandom(candidates.length > 0 ? candidates : ownedStrats);
+    const pool = candidates.length > 0 ? candidates : ownedStrats;
+    const picked = downweightPrison
+      ? pickWeighted(pool, (s) => (PRISON_STRATAGEM_IDS.has(s.id) ? 0.08 : 1.0))
+      : pickRandom(pool);
     stratagemIds[i] = picked?.id ?? stratagemIds[i];
   }
 
@@ -111,14 +133,14 @@ export function randomizeLoadout(
   }
 
   if (preset === 'tactical') {
-    let bestCandidate = rollClassicCandidate(current, lockedSlots, profile, respectGameRules, true);
+    let bestCandidate = rollClassicCandidate(current, lockedSlots, profile, respectGameRules, true, true);
     let bestScore = -1;
 
     for (let attempt = 0; attempt < 40; attempt++) {
       const candidate =
         attempt === 0
           ? bestCandidate
-          : rollClassicCandidate(current, lockedSlots, profile, respectGameRules, true);
+          : rollClassicCandidate(current, lockedSlots, profile, respectGameRules, true, true);
       const strats = candidate.stratagemIds
         .map((id) => (id ? stratagemById.get(id) : undefined))
         .filter((s): s is NonNullable<typeof s> => Boolean(s));
