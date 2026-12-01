@@ -25,6 +25,7 @@ import {
   passiveById,
   stratagemById,
   weaponById,
+  type CombatFront,
 } from '../data/catalog';
 import { UI_TEXT, type Lang } from '../i18n/ui';
 import type { ArmoryCategory, FrontTag, Loadout, RoleTag, SlotKey, WarbondProfile } from '../types/loadout';
@@ -66,6 +67,7 @@ interface BuilderViewProps {
   onToast: ToastFn;
   analyzerConfig?: AnalyzerConfig;
   onChangeAnalyzerConfig?: (next: AnalyzerConfig) => void;
+  onOpenInDev?: (target: { collection: 'weapons' | 'stratagems'; id: string; front: CombatFront }) => void;
 }
 
 const FRONTS: FrontTag[] = ['any', 'terminids', 'automatons', 'illuminate'];
@@ -84,6 +86,7 @@ export function BuilderView({
   onToast,
   analyzerConfig,
   onChangeAnalyzerConfig,
+  onOpenInDev,
 }: BuilderViewProps) {
   const t = UI_TEXT[lang];
   const [lockedSlots, setLockedSlots] = useState<Set<SlotKey>>(() => new Set());
@@ -457,6 +460,7 @@ export function BuilderView({
             onChangeConfig={onChangeAnalyzerConfig}
             inspectedSlot={inspectedSlot}
             onChangeInspectedSlot={setInspectedSlot}
+            onOpenInDev={onOpenInDev}
           />
         </div>
 

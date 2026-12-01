@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { createBlindBoxPresets, createStarterPresets } from './data/starterPresets';
-import { catalog } from './data/catalog';
+import { catalog, subscribeRatingsChange, type CombatFront } from './data/catalog';
 import { UI_TEXT, type Lang } from './i18n/ui';
 import type { ArmoryCategory, Loadout, WarbondProfile } from './types/loadout';
 import {
@@ -34,6 +34,9 @@ const PoisonDraftView = lazy(() =>
   import('./views/PoisonDraftView').then((m) => ({ default: m.PoisonDraftView }))
 );
 const WarbondsView = lazy(() => import('./views/WarbondsView').then((m) => ({ default: m.WarbondsView })));
+const DevRatingsView = import.meta.env.DEV
+  ? lazy(() => import('./views/DevRatingsView').then((m) => ({ default: m.DevRatingsView })))
+  : null;
 
 function createEmptyLoadout(): Loadout {
   const now = Date.now();
@@ -89,7 +92,16 @@ export function App() {
   );
   const [toast, setToast] = useState<ToastState | null>(null);
   const [updateAvailable, setUpdateAvailable] = useState(false);
+  const [, setRatingsTick] = useState(0);
+  const [devTarget, setDevTarget] = useState<{
+    collection: 'weapons' | 'stratagems';
+    id: string;
+    front: CombatFront;
+  } | null>(null);
+  const [devDirtyCount, setDevDirtyCount] = useState(0);
   const toastSeq = useRef(0);
+
+  useEffect(() => subscribeRatingsChange(() => setRatingsTick((n) => n + 1)), []);
 
   const t = UI_TEXT[lang];
 
@@ -291,6 +303,7 @@ export function App() {
     poolCount,
     warbondUnlockedCount: warbondProfile.ownedWarbondIds.length,
     warbondTotalCount: catalog.warbonds.length,
+    devDirtyCount: import.meta.env.DEV ? devDirtyCount : 0,
   };
 
   return (
@@ -350,6 +363,14 @@ export function App() {
                 setAnalyzerConfig(next);
                 saveAnalyzerConfig(next);
               }}
+              onOpenInDev={
+                import.meta.env.DEV
+                  ? (target) => {
+                      setDevTarget(target);
+                      setActiveTab('dev');
+                    }
+                  : undefined
+              }
             />
           )}
 
@@ -417,6 +438,16 @@ export function App() {
 
           {activeTab === 'warbonds' && (
             <WarbondsView profile={warbondProfile} onChange={commitWarbonds} lang={lang} onToast={showToast} />
+          )}
+
+          {import.meta.env.DEV && DevRatingsView && activeTab === 'dev' && (
+            <DevRatingsView
+              lang={lang}
+              initialTarget={devTarget}
+              onDirtyCountChange={setDevDirtyCount}
+              onGoToBuilder={() => setActiveTab('builder')}
+              onToast={showToast}
+            />
           )}
         </Suspense>
       </main>

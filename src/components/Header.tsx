@@ -1,9 +1,11 @@
-import { BookOpen, Globe, Hammer, Package, Skull, type LucideIcon } from 'lucide-react';
+import { BookOpen, Globe, Hammer, Package, Skull, Wrench, type LucideIcon } from 'lucide-react';
 import { UI_TEXT, type Lang } from '../i18n/ui';
 
-export type ActiveTab = 'builder' | 'armory' | 'poison' | 'warbonds';
+export type ActiveTab = 'builder' | 'armory' | 'poison' | 'warbonds' | 'dev';
 
-export const TAB_IDS: ActiveTab[] = ['builder', 'armory', 'poison', 'warbonds'];
+export const TAB_IDS: ActiveTab[] = import.meta.env.DEV
+  ? ['builder', 'armory', 'poison', 'warbonds', 'dev']
+  : ['builder', 'armory', 'poison', 'warbonds'];
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -14,6 +16,7 @@ interface HeaderProps {
   poolCount: number;
   warbondUnlockedCount: number;
   warbondTotalCount: number;
+  devDirtyCount?: number;
 }
 
 interface TabDef {
@@ -23,6 +26,7 @@ interface TabDef {
   icon: LucideIcon;
   badge?: string | number;
   hazard?: boolean;
+  dev?: boolean;
 }
 
 function useTabs(props: HeaderProps): TabDef[] {
@@ -51,6 +55,18 @@ function useTabs(props: HeaderProps): TabDef[] {
       icon: BookOpen,
       badge: `${props.warbondUnlockedCount}/${props.warbondTotalCount}`,
     },
+    ...(import.meta.env.DEV
+      ? [
+          {
+            id: 'dev' as const,
+            label: t.nav.dev,
+            short: t.navShort.dev,
+            icon: Wrench,
+            badge: props.devDirtyCount && props.devDirtyCount > 0 ? props.devDirtyCount : undefined,
+            dev: true,
+          },
+        ]
+      : []),
   ];
 }
 
@@ -89,7 +105,9 @@ export function Header(props: HeaderProps) {
               const isActive = activeTab === tab.id;
               const activeCls = tab.hazard
                 ? 'bg-hd-hazard border-hd-hazard text-white font-semibold'
-                : 'bg-hd-yellow border-hd-yellow text-hd-bg font-semibold';
+                : tab.dev
+                  ? 'bg-emerald-500 border-emerald-400 text-hd-bg font-semibold'
+                  : 'bg-hd-yellow border-hd-yellow text-hd-bg font-semibold';
               return (
                 <button
                   key={tab.id}
@@ -144,7 +162,7 @@ export function MobileTabBar(props: HeaderProps) {
       aria-label="Main"
       className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-hd-border bg-hd-bg/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="grid grid-cols-4">
+      <div className={`grid ${tabs.length === 5 ? 'grid-cols-5' : 'grid-cols-4'}`}>
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;

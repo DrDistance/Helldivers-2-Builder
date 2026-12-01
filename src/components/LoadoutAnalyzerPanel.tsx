@@ -10,9 +10,11 @@ import {
   ShieldAlert,
   SlidersHorizontal,
   Sparkles,
+  Wrench,
 } from 'lucide-react';
 import {
   getItemName,
+  getRatingsVersion,
   stratagemById,
   weaponById,
   type CombatFront,
@@ -41,6 +43,7 @@ interface LoadoutAnalyzerPanelProps {
   onChangeConfig?: (next: AnalyzerConfig) => void;
   inspectedSlot?: SlotKey | 'whole';
   onChangeInspectedSlot?: (slot: SlotKey | 'whole') => void;
+  onOpenInDev?: (target: { collection: 'weapons' | 'stratagems'; id: string; front: CombatFront }) => void;
 }
 
 const COMBAT_FRONTS: CombatFront[] = ['terminids', 'automatons', 'illuminate'];
@@ -63,6 +66,7 @@ export function LoadoutAnalyzerPanel({
   onChangeConfig,
   inspectedSlot: controlledSlot,
   onChangeInspectedSlot,
+  onOpenInDev,
 }: LoadoutAnalyzerPanelProps) {
   const t = UI_TEXT[lang];
   const activeConfig = config ?? getDefaultAnalyzerConfig();
@@ -78,7 +82,7 @@ export function LoadoutAnalyzerPanel({
     else setInternalSlot(s);
   };
 
-  const signature = `${loadout.primaryId}|${loadout.secondaryId}|${loadout.throwableId}|${loadout.armorId}|${loadout.boosterId}|${loadout.stratagemIds.join(',')}|${JSON.stringify(activeConfig)}`;
+  const signature = `${loadout.primaryId}|${loadout.secondaryId}|${loadout.throwableId}|${loadout.armorId}|${loadout.boosterId}|${loadout.stratagemIds.join(',')}|${JSON.stringify(activeConfig)}|${getRatingsVersion()}`;
 
   // When no front is set, default to the weakest front so the radar is always visible.
   const weakestFront = useMemo<CombatFront>(() => {
@@ -252,6 +256,22 @@ export function LoadoutAnalyzerPanel({
               </Chip>
             );
           })}
+          {import.meta.env.DEV && onOpenInDev && inspectedChip && (
+            <button
+              type="button"
+              onClick={() =>
+                onOpenInDev({
+                  collection: inspectedChip.isStrat ? 'stratagems' : 'weapons',
+                  id: inspectedChip.item.id,
+                  front: effectiveFront,
+                })
+              }
+              className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono-tech bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+            >
+              <Wrench className="w-3 h-3" />
+              {lang === 'zh' ? '调参' : 'Tune'}
+            </button>
+          )}
         </div>
       )}
 

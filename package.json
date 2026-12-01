@@ -10,6 +10,7 @@
     "test": "vitest run",
     "sync-data": "python scripts/sync-data.py",
     "sync-zh": "python scripts/sync-zh-wiki.py",
+    "push-ratings": "python scripts/auto-push-ratings.py",
     "release": "python scripts/package-release.py"
   },
   "dependencies": {

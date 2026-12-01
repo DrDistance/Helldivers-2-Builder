@@ -10,6 +10,7 @@ export const UI_TEXT = {
       armory: '军械库',
       poison: '下毒',
       warbonds: '债券',
+      dev: '调参',
     },
     elements: {
       fire: '火焰',
@@ -22,6 +23,7 @@ export const UI_TEXT = {
       armory: '个人军械库',
       poison: '队友下毒抽签',
       warbonds: '战争债券',
+      dev: 'DEV 调参',
     },
     common: {
       save: '保存',
@@ -400,6 +402,7 @@ export const UI_TEXT = {
       armory: 'Armory',
       poison: 'Poison',
       warbonds: 'Warbonds',
+      dev: 'DEV',
     },
     elements: {
       fire: 'Fire',
@@ -412,6 +415,7 @@ export const UI_TEXT = {
       armory: 'Armory',
       poison: 'Poison Draft',
       warbonds: 'Warbonds',
+      dev: 'DEV Tuner',
     },
     common: {
       save: 'Save',

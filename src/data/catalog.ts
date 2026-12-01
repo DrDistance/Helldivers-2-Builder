@@ -192,17 +192,20 @@ interface ZhEntry {
 
 type ZhMap = Record<string, Record<string, ZhEntry>>;
 
-type RatingOverrideEntry = {
+export type RatingOverrideEntry = {
   all?: Partial<RadarScores & CrowdClearSplit>;
   terminids?: Partial<RadarScores & CrowdClearSplit>;
   automatons?: Partial<RadarScores & CrowdClearSplit>;
   illuminate?: Partial<RadarScores & CrowdClearSplit>;
   chaos?: number;
 };
-const overrides = rawOverrides as {
-  weapons?: Record<string, RatingOverrideEntry>;
-  stratagems?: Record<string, RatingOverrideEntry>;
+
+export type RatingsOverrideFile = {
+  weapons: Record<string, RatingOverrideEntry>;
+  stratagems: Record<string, RatingOverrideEntry>;
 };
+
+const overrides = rawOverrides as RatingsOverrideFile;
 
 const COMBAT_FRONTS: CombatFront[] = ['terminids', 'automatons', 'illuminate'];
 
@@ -297,6 +300,78 @@ export const armorById = new Map(catalog.armors.map((x) => [x.id, x]));
 export const weaponById = new Map(catalog.weapons.map((x) => [x.id, x]));
 export const stratagemById = new Map(catalog.stratagems.map((x) => [x.id, x]));
 export const traitById = new Map(catalog.traits.map((x) => [x.id, x]));
+
+let ratingsVersion = 0;
+let currentOverrides: RatingsOverrideFile = overrides;
+const ratingListeners = new Set<() => void>();
+
+export function getRatingsVersion(): number {
+  return ratingsVersion;
+}
+
+export function getCurrentRatingOverrides(): RatingsOverrideFile {
+  return currentOverrides;
+}
+
+export function subscribeRatingsChange(listener: () => void): () => void {
+  ratingListeners.add(listener);
+  return () => {
+    ratingListeners.delete(listener);
+  };
+}
+
+function patchCollectionInPlace<
+  T extends {
+    id: string;
+    capabilities: {
+      maxPenetration: string;
+      baseRadarByFront: FrontRadarMap;
+      baseChaos: number;
+      radarByFront: FrontRadarMap;
+      crowdSplitByFront: FrontCrowdSplitMap;
+      chaos: number;
+    };
+  }
+>(items: T[], overrideMap: Record<string, RatingOverrideEntry> | undefined) {
+  for (const item of items) {
+    const ov = overrideMap?.[item.id];
+    const base = item.capabilities.baseRadarByFront;
+    const radarByFront = {} as FrontRadarMap;
+    const crowdSplitByFront = {} as FrontCrowdSplitMap;
+    for (const f of COMBAT_FRONTS) {
+      const merged = mergeRadar(base[f], ov?.all, ov?.[f]);
+      radarByFront[f] = merged;
+      crowdSplitByFront[f] = deriveCrowdSplit(
+        merged,
+        item.capabilities.maxPenetration,
+        ov?.all,
+        ov?.[f]
+      );
+    }
+    item.capabilities.radarByFront = radarByFront;
+    item.capabilities.crowdSplitByFront = crowdSplitByFront;
+    item.capabilities.chaos = ov?.chaos ?? item.capabilities.baseChaos;
+  }
+}
+
+export function applyLiveRatingOverrides(next: RatingsOverrideFile): number {
+  currentOverrides = next;
+  patchCollectionInPlace(catalog.weapons, next.weapons);
+  patchCollectionInPlace(catalog.stratagems, next.stratagems);
+  ratingsVersion += 1;
+  for (const fn of ratingListeners) {
+    fn();
+  }
+  return ratingsVersion;
+}
+
+if (import.meta.hot) {
+  import.meta.hot.accept('./ratings-override.json', (mod) => {
+    if (mod?.default) {
+      applyLiveRatingOverrides(mod.default as RatingsOverrideFile);
+    }
+  });
+}
 
 export const primaryWeapons = catalog.weapons.filter((w) => w.category === 'primary');
 export const secondaryWeapons = catalog.weapons.filter((w) => w.category === 'secondary');

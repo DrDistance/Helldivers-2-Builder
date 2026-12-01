@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { createBlindBoxPresets, createStarterPresets } from '../../data/starterPresets';
-import { stratagemById, weaponById } from '../../data/catalog';
+import {
+  applyLiveRatingOverrides,
+  getCurrentRatingOverrides,
+  stratagemById,
+  weaponById,
+} from '../../data/catalog';
 import { analyzeLoadout } from '../analyzer';
 import { randomizeLoadout } from '../randomizer';
 import { createAllUnlockedProfile, getDefaultAnalyzerConfig } from '../storage';
@@ -595,5 +600,25 @@ describe('analyzer', () => {
     });
     expect(boltOnlyBug.demolitionReport.hasBugHoleClosing).toBe(false);
     expect(boltOnlyBug.warnings).toContain('no_demolition');
+  });
+
+  it('live-patches weapon/stratagem ratings via applyLiveRatingOverrides and restores cleanly', () => {
+    const snapshot = JSON.parse(JSON.stringify(getCurrentRatingOverrides()));
+    const prevLibCrowd = weaponById.get('ar-23-liberator')!.capabilities.radarByFront.terminids.crowdClear;
+    try {
+      const next = JSON.parse(JSON.stringify(snapshot));
+      next.weapons['ar-23-liberator'] = {
+        ...(next.weapons['ar-23-liberator'] ?? {}),
+        terminids: {
+          ...(next.weapons['ar-23-liberator']?.terminids ?? {}),
+          crowdClear: 9.7,
+        },
+      };
+      applyLiveRatingOverrides(next);
+      expect(weaponById.get('ar-23-liberator')!.capabilities.radarByFront.terminids.crowdClear).toBe(9.7);
+    } finally {
+      applyLiveRatingOverrides(snapshot);
+      expect(weaponById.get('ar-23-liberator')!.capabilities.radarByFront.terminids.crowdClear).toBe(prevLibCrowd);
+    }
   });
 });
