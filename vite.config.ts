@@ -151,6 +151,25 @@ function devRatingsPlugin(): Plugin {
   return {
     name: 'dev-ratings-api',
     configureServer(server) {
+      if (process.env.HD2_OPEN_DEV === '1') {
+        server.httpServer?.once('listening', () => {
+          const addrInfo = server.httpServer?.address();
+          const port =
+            addrInfo && typeof addrInfo === 'object' ? addrInfo.port : 5173;
+          const devUrl = `http://localhost:${port}/#/dev`;
+          if (process.platform === 'win32') {
+            spawn('cmd.exe', ['/c', 'start', '""', devUrl], {
+              windowsVerbatimArguments: true,
+              stdio: 'ignore',
+              detached: true,
+            }).unref();
+          } else {
+            const opener = process.platform === 'darwin' ? 'open' : 'xdg-open';
+            spawn(opener, [devUrl], { stdio: 'ignore', detached: true }).unref();
+          }
+        });
+      }
+
       server.middlewares.use(async (req, res, next) => {
         const url = req.url?.split('?')[0] || '';
         if (!url.startsWith('/__dev/')) {

@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title Helldivers 2 Builder - 本地开发者模式
+title Helldivers 2 Builder - Dev Mode
 
 echo ==========================================
 echo  Helldivers 2 Builder - 本地开发者模式
@@ -10,8 +10,7 @@ echo  关闭本窗口或按 Ctrl+C 即可停止服务
 echo ==========================================
 echo.
 
-start "" /b powershell -NoProfile -WindowStyle Hidden -Command "for ($i=0; $i -lt 30; $i++) { Start-Sleep -Milliseconds 500; try { Invoke-WebRequest -UseBasicParsing -Uri 'http://localhost:5173' -TimeoutSec 1 | Out-Null; Start-Process 'http://localhost:5173/#/dev'; break } catch {} }"
-
+set HD2_OPEN_DEV=1
 call pnpm exec vite --port 5173
 if errorlevel 1 (
   echo.
