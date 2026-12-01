@@ -10,7 +10,9 @@ echo  关闭本窗口或按 Ctrl+C 即可停止服务
 echo ==========================================
 echo.
 
-call pnpm exec vite --open /#/dev
+start "" /b powershell -NoProfile -WindowStyle Hidden -Command "for ($i=0; $i -lt 30; $i++) { Start-Sleep -Milliseconds 500; try { Invoke-WebRequest -UseBasicParsing -Uri 'http://localhost:5173' -TimeoutSec 1 | Out-Null; Start-Process 'http://localhost:5173/#/dev'; break } catch {} }"
+
+call pnpm exec vite --port 5173
 if errorlevel 1 (
   echo.
   echo [错误] 启动失败，请确认已安装 Node.js 与 pnpm。
