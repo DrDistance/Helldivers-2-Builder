@@ -11169,7 +11169,6 @@
       "subcategory": "special",
       "traitIds": [
         "heavy-armor-penetrating",
-        "explosive",
         "one-handed"
       ],
       "source": {
@@ -11184,17 +11183,15 @@
       "capabilities": {
         "maxPenetration": "heavy",
         "maxDemolition": 20,
-        "hasExplosive20Demo": true,
+        "hasExplosive20Demo": false,
         "hasAp5Direct": false,
         "ap5ExplosiveDamage": 0,
         "bypassesJammer": false,
         "antiTank": false,
         "heavyPen": true,
-        "demolition": true,
+        "demolition": false,
         "crowdControl": false,
-        "elements": [
-          "explosive"
-        ],
+        "elements": [],
         "baseRadarByFront": {
           "terminids": {
             "crowdClear": 1.0,
@@ -11301,7 +11298,7 @@
             }
           ]
         },
-        "baseChaos": 0.0
+        "baseChaos": 0
       }
     },
     {

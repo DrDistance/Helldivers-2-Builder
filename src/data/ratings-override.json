@@ -2062,7 +2062,7 @@
       "terminids": {
         "crowdClear": 3.8,
         "antiTank": 3.4,
-        "demolition": 6.4,
+        "demolition": 1.2,
         "control": 4.2,
         "sustain": 4,
         "selfDefense": 3.2
@@ -2070,7 +2070,7 @@
       "automatons": {
         "crowdClear": 4.4,
         "antiTank": 4.2,
-        "demolition": 6.4,
+        "demolition": 1.2,
         "control": 4.2,
         "sustain": 4,
         "selfDefense": 3.8
@@ -2078,12 +2078,12 @@
       "illuminate": {
         "crowdClear": 4,
         "antiTank": 4.4,
-        "demolition": 6.4,
+        "demolition": 1.2,
         "control": 4.2,
         "sustain": 4,
         "selfDefense": 3.4
       },
-      "chaos": 1.5
+      "chaos": 0
     },
     "p-35-re-educator": {
       "chaos": 1.5,

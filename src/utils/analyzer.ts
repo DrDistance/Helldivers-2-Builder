@@ -134,33 +134,33 @@ export const FRONT_REFERENCE_RADAR: Record<FrontTag, RadarScores> = {
     crowdClear: 6.8,
     antiTank: 7.0,
     demolition: 6.8,
-    control: 5.5,
+    control: 4.5,
     sustain: 6.5,
-    selfDefense: 6.5,
+    selfDefense: 5.5,
   },
   terminids: {
     crowdClear: 7.8,
     antiTank: 7.0,
     demolition: 7.2,
-    control: 6.0,
+    control: 5.5,
     sustain: 6.8,
-    selfDefense: 7.2,
+    selfDefense: 6.5,
   },
   automatons: {
-    crowdClear: 5.8,
+    crowdClear: 6.4,
     antiTank: 8.0,
     demolition: 7.2,
-    control: 6.5,
-    sustain: 6.2,
-    selfDefense: 6.0,
+    control: 3.0,
+    sustain: 6.4,
+    selfDefense: 3.0,
   },
   illuminate: {
     crowdClear: 7.8,
     antiTank: 5.8,
     demolition: 6.8,
-    control: 6.5,
+    control: 4.5,
     sustain: 6.8,
-    selfDefense: 7.0,
+    selfDefense: 6.2,
   },
 };
 
@@ -371,8 +371,8 @@ export function analyzeLoadout(
     weightedPowerMean(
       evalFront === 'automatons'
         ? [
-            [chaffScore, 0.36],
-            [mediumScore, 0.64],
+            [chaffScore, 0.30],
+            [mediumScore, 0.70],
           ]
         : [
             [chaffScore, 0.54],
@@ -496,10 +496,11 @@ export function analyzeLoadout(
   const DEFENSIVE_PACK_IDS = new Set([
     'sh-32-shield-generator-pack',
     'sh-20-ballistic-shield-backpack',
-    'ax-las-5-guard-dog-rover',
+    'ax-las-5-rover',
     'ax-ar-23-guard-dog',
-    'ax-tx-13-guard-dog-dog-breath',
-    'ax-arc-3-guard-dog-k-9',
+    'ax-tx-13-dog-breath',
+    'ax-arc-3-k-9',
+    'ax-flam-75-hot-dog',
     'lift-850-jump-pack',
     'lift-860-hover-pack',
     'lift-182-warp-pack',
@@ -509,9 +510,32 @@ export function analyzeLoadout(
   const secondarySd = secondary ? secondary.capabilities.radarByFront[evalFront].selfDefense : 1.0;
   const throwableSd = throwable ? throwable.capabilities.radarByFront[evalFront].selfDefense : 1.0;
 
-  let selfDefenseScore = Math.max(primarySd, secondarySd * 0.92);
-  if (secondarySd >= 5.0) {
-    selfDefenseScore += (secondarySd - 4.0) * 0.28;
+  const supportPeels = strats
+    .map((s, idx) =>
+      s.kind === 'support_weapon' && !s.traitIds.includes('expendable')
+        ? s.capabilities.radarByFront[evalFront].selfDefense * stratFactors[idx]
+        : 0
+    )
+    .filter((v) => v > 0);
+  const bestSupportPeel = supportPeels.length > 0 ? Math.max(...supportPeels) : 0;
+
+  const packPeels = strats
+    .map((s, idx) =>
+      DEFENSIVE_PACK_IDS.has(s.id)
+        ? s.capabilities.radarByFront[evalFront].selfDefense * 0.92 * stratFactors[idx]
+        : 0
+    )
+    .filter((v) => v > 0);
+
+  const peelCandidates = [primarySd, secondarySd * 0.95, ...supportPeels, ...packPeels].sort(
+    (a, b) => b - a
+  );
+  const bestPeel = peelCandidates[0] ?? 2.0;
+  const secondPeel = peelCandidates[1] ?? 0;
+
+  let selfDefenseScore = bestPeel;
+  if (secondPeel >= 5.0) {
+    selfDefenseScore += (secondPeel - 4.5) * 0.28;
   }
   if (throwableSd >= 5.0) {
     selfDefenseScore += (throwableSd - 4.5) * 0.18;
@@ -523,7 +547,7 @@ export function analyzeLoadout(
     else if (armor.weight === 'heavy') armorPackBonus -= 0.35;
   }
   const hasDefensivePack = strats.some((s) => DEFENSIVE_PACK_IDS.has(s.id));
-  if (hasDefensivePack) armorPackBonus += 1.1;
+  if (hasDefensivePack) armorPackBonus += 0.6;
   if (bid === 'experimental-infusion') armorPackBonus += 0.5;
   if (bid === 'stamina-enhancement') armorPackBonus += 0.35;
   if (bid === 'muscle-enhancement') armorPackBonus += 0.25;
@@ -532,10 +556,9 @@ export function analyzeLoadout(
   }
   selfDefenseScore += clamp(armorPackBonus, -0.8, 2.0);
 
-  if (primary && SELF_BLAST_PRIMARY_IDS.has(primary.id)) {
-    if (secondarySd < 4.5 && !hasDefensivePack) {
-      selfDefenseScore -= 1.1;
-    }
+  const hasExternalPeel = secondarySd >= 4.5 || hasDefensivePack || bestSupportPeel >= 5.0;
+  if (primary && SELF_BLAST_PRIMARY_IDS.has(primary.id) && !hasExternalPeel) {
+    selfDefenseScore -= 1.1;
   }
   const stationaryCount =
     strats.filter((s) => s.traitIds.includes('stationary-reload')).length +
@@ -898,9 +921,9 @@ export function analyzeLoadout(
   const coreWeights: Array<[number, number]> =
     evalFront === 'automatons'
       ? [
-          [radar.crowdClear, 0.28],
+          [radar.crowdClear, 0.30],
           [radar.antiTank, 0.44],
-          [radar.demolition, 0.28],
+          [radar.demolition, 0.26],
         ]
       : evalFront === 'illuminate'
         ? [
@@ -917,20 +940,17 @@ export function analyzeLoadout(
   const tacWeights: Array<[number, number]> =
     evalFront === 'automatons'
       ? [
-          [radar.control, 0.36],
-          [radar.sustain, 0.32],
-          [radar.selfDefense, 0.32],
+          [radar.sustain, 0.90],
+          [radar.selfDefense, 0.10],
         ]
       : evalFront === 'illuminate'
         ? [
-            [radar.control, 0.30],
-            [radar.sustain, 0.34],
-            [radar.selfDefense, 0.36],
+            [radar.sustain, 0.52],
+            [radar.selfDefense, 0.48],
           ]
         : [
-            [radar.control, 0.26],
-            [radar.sustain, 0.34],
-            [radar.selfDefense, 0.40],
+            [radar.sustain, 0.50],
+            [radar.selfDefense, 0.50],
           ];
 
   const corePower = weightedPowerMean(coreWeights, -1.5, 0.5);
@@ -955,8 +975,11 @@ export function analyzeLoadout(
   coreAxes.sort((a, b) => a.val - b.val);
   const minCoreAxis = coreAxes[0];
   const coreMin = minCoreAxis.val;
-  const tacMin = Math.min(radar.control, radar.sustain, radar.selfDefense);
-  const survMin = Math.min(radar.selfDefense, radar.sustain);
+  const tacMin =
+    evalFront === 'automatons'
+      ? radar.sustain
+      : Math.min(radar.sustain, radar.selfDefense);
+  const survMin = tacMin;
 
   if (coreMin < 7.0) {
     const drag = -Math.round(Math.min(34, Math.pow(7.0 - coreMin, 1.25) * 5.4));
@@ -969,7 +992,12 @@ export function analyzeLoadout(
   }
   if (tacMin < 5.0) {
     const tDrag = -Math.round(Math.min(18, (5.0 - tacMin) * 4.0));
-    addCombat('tac_drag', '防身/续航/控场短板', 'Tactical defense/sustain/control bottleneck', tDrag);
+    addCombat(
+      'tac_drag',
+      evalFront === 'automatons' ? '续航短板' : '防身/续航短板',
+      evalFront === 'automatons' ? 'Sustain bottleneck' : 'Tactical defense/sustain bottleneck',
+      tDrag
+    );
   }
 
   let hasDeadSecondary = false;
@@ -1053,6 +1081,40 @@ export function analyzeLoadout(
     addCombat('synergy_bonus', `联动加成 (${synergies.length} 项)`, `Synergy bonus (${synergies.length})`, Math.min(6, synergies.length * 2));
   }
 
+  const otherWellRounded =
+    hasAntiTank &&
+    hasDemolition &&
+    coreMin >= 6.5 &&
+    radar.sustain >= 5.2 &&
+    (evalFront === 'automatons' || radar.selfDefense >= 4.8);
+  if (otherWellRounded) {
+    if (radar.control >= 5.5) {
+      const maxCtrlBonus =
+        evalFront === 'terminids' ? 5 : evalFront === 'illuminate' ? 3 : 2;
+      const ctrlBonus = Math.round(clamp((radar.control - 5.5) / 3.0, 0, 1) * maxCtrlBonus);
+      if (ctrlBonus > 0) {
+        addCombat(
+          'control_bonus',
+          '控场锦上添花加成',
+          'Control bonus on well-rounded kit',
+          ctrlBonus
+        );
+      }
+    } else if (radar.control < 2.5) {
+      const maxCtrlPen =
+        evalFront === 'terminids' ? 3 : evalFront === 'illuminate' ? 2 : 0;
+      const ctrlPen = -Math.round(clamp((2.5 - radar.control) / 2.5, 0, 1) * maxCtrlPen);
+      if (ctrlPen < 0) {
+        addCombat(
+          'low_control_minor',
+          '控场偏弱小幅扣分',
+          'Minor low-control penalty',
+          ctrlPen
+        );
+      }
+    }
+  }
+
   // Liebig's Law bottleneck ceiling when a core axis or survivability is severely lacking
   if (coreMin < 6.4) {
     const ceiling = Math.round(38 + coreMin * 4.8);
@@ -1110,6 +1172,9 @@ export function analyzeLoadout(
   const atShenGate = evalFront === 'illuminate' ? 7.0 : 7.8;
   const atHangGate = evalFront === 'illuminate' ? 6.0 : 6.8;
   const atZhongGate = evalFront === 'illuminate' ? 5.2 : 5.8;
+  const sdShenGate = evalFront === 'automatons' ? 0 : 5.5;
+  const sdHangGate = evalFront === 'automatons' ? 0 : 4.5;
+  const sdZhongGate = evalFront === 'automatons' ? 0 : 3.5;
   const nonLethalSlotCount =
     nonLethalStratCount + (throwable && SMOKE_IDS.has(throwable.id) ? 1 : 0);
 
@@ -1133,9 +1198,8 @@ export function analyzeLoadout(
     radar.crowdClear >= 7.6 &&
     radar.antiTank >= atShenGate &&
     radar.demolition >= 7.4 &&
-    radar.selfDefense >= 6.4 &&
-    radar.sustain >= 6.2 &&
-    radar.control >= 4.2
+    radar.selfDefense >= sdShenGate &&
+    radar.sustain >= 6.2
   ) {
     combatTier = 'shen';
   } else if (
@@ -1155,9 +1219,8 @@ export function analyzeLoadout(
     radar.crowdClear >= 6.6 &&
     radar.antiTank >= atHangGate &&
     radar.demolition >= 6.2 &&
-    radar.selfDefense >= 5.2 &&
-    radar.sustain >= 5.0 &&
-    radar.control >= 3.2
+    radar.selfDefense >= sdHangGate &&
+    radar.sustain >= 5.0
   ) {
     combatTier = 'hang';
   } else if (
@@ -1172,7 +1235,7 @@ export function analyzeLoadout(
     radar.crowdClear >= 5.5 &&
     radar.antiTank >= atZhongGate &&
     radar.demolition >= 5.2 &&
-    radar.selfDefense >= 4.2 &&
+    radar.selfDefense >= sdZhongGate &&
     radar.sustain >= 4.2
   ) {
     combatTier = 'zhong';

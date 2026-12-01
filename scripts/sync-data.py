@@ -96,7 +96,10 @@ NO_NEST_DEMO_IDS = {
     "md-i4-incendiary-mines",
     "md-17-anti-tank-mines",
     "md-8-gas-mines",
+    "p-40-k-bolt-pistol",
 }
+
+NON_EXPLOSIVE_WEAPON_IDS = {"p-40-k-bolt-pistol"}
 
 MEME_ZERO_COMBAT_IDS = {
     "orbital-confetti",
@@ -109,7 +112,10 @@ MINEFIELD_IDS = {
     "md-i4-incendiary-mines",
     "md-17-anti-tank-mines",
     "md-8-gas-mines",
+    "p-40-k-bolt-pistol",
 }
+
+NON_EXPLOSIVE_WEAPON_IDS = {"p-40-k-bolt-pistol"}
 
 
 def clamp(val: float, lo: float = 0.0, hi: float = 10.0) -> float:
@@ -256,7 +262,7 @@ def detect_elements(item: dict) -> list[str]:
         elements.append("gas")
     if "arc" in traits or "arc" in atk_types or "tesla" in text:
         elements.append("arc")
-    if "explosive" in traits or "explosion" in atk_types:
+    if ("explosive" in traits or "explosion" in atk_types) and item.get("id") not in NON_EXPLOSIVE_WEAPON_IDS:
         elements.append("explosive")
     return elements
 
@@ -294,6 +300,8 @@ def compute_demolition_metrics(item: dict, pen: str) -> dict:
 
     if not has_explosive_20_demo and "explosive" in traits and demo_force >= 20:
         has_explosive_20_demo = True
+    if item.get("id") in NON_EXPLOSIVE_WEAPON_IDS:
+        has_explosive_20_demo = False
 
     has_ap5_direct = PEN_ORDER.get(pen, 0) >= PEN_ORDER["anti_tank_i"]
     bypasses_jammer = item.get("id") == "b-100-portable-hellbomb"
@@ -943,7 +951,10 @@ def main() -> int:
             "description": w.get("description") or "",
             "category": w["category"],
             "subcategory": w.get("subcategory") or "",
-            "traitIds": w.get("traitIds") or [],
+            "traitIds": [
+                t for t in (w.get("traitIds") or [])
+                if not (w["id"] in NON_EXPLOSIVE_WEAPON_IDS and t == "explosive")
+            ],
             "source": normalize_source(w.get("source")),
             "localIcon": local_icon,
             "remoteIcon": remote_icon,

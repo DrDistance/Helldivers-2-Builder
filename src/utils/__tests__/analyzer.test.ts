@@ -519,4 +519,79 @@ describe('analyzer', () => {
     expect(highPen).toBeLessThan(midPen);
     expect(highPen).toBeGreaterThanOrEqual(-20);
   });
+
+  it('recognizes support-weapon peel (Evictor+Ultimatum+G-60+Stalwart), exempts Bots from close selfDefense, applies conditional control, and fixes Bolt Pistol demo', () => {
+    const bugStalwart: Loadout = {
+      id: 'evictor-ult-g60-stalwart',
+      name: 'Evictor Stalwart',
+      front: 'terminids',
+      tags: [],
+      primaryId: 'gl-15-evictor',
+      secondaryId: 'gp-20-ultimatum',
+      throwableId: 'g-60-anti-tank-seeker',
+      armorId: 'b-01-tactical',
+      stratagemIds: ['m-105-stalwart', 'eagle-500kg-bomb', 'orbital-napalm-barrage', 'b-1-supply-pack'],
+      boosterId: 'hellpod-space-optimization',
+      createdAt: 1,
+      updatedAt: 1,
+    };
+    const bugRes = analyzeLoadout(bugStalwart);
+    expect(bugRes.radar!.selfDefense).toBeGreaterThanOrEqual(7.0);
+    expect(['shen', 'hang']).toContain(bugRes.tier);
+
+    const botLowSd: Loadout = {
+      id: 'bot-low-sd',
+      name: 'Bot Long Range',
+      front: 'automatons',
+      tags: [],
+      primaryId: 'r-36-eruptor',
+      secondaryId: 'gp-20-ultimatum',
+      throwableId: 'g-123-thermite',
+      armorId: 'fs-34-exterminator',
+      stratagemIds: ['gr-8-recoilless-rifle', 'eagle-500kg-bomb', 'a-mls-4x-rocket-sentry', 'orbital-laser'],
+      boosterId: 'vitality-enhancement',
+      createdAt: 1,
+      updatedAt: 1,
+    };
+    const botRes = analyzeLoadout(botLowSd);
+    expect(botRes.combatBreakdown.some((b) => b.key === 'surv_ceiling')).toBe(false);
+    expect(botRes.combatBreakdown.some((b) => b.key === 'low_control_minor')).toBe(false);
+    expect(['shen', 'hang']).toContain(botRes.tier);
+
+    const bugControl = analyzeLoadout({
+      ...createStarterPresets()[0],
+      primaryId: 'sg-451-cookout',
+      throwableId: 'g-4-gas',
+    });
+    expect(bugControl.combatBreakdown.some((b) => b.key === 'control_bonus')).toBe(true);
+
+    const incompleteNoAt = analyzeLoadout({
+      ...bugStalwart,
+      stratagemIds: ['m-105-stalwart', 'orbital-gas-strike', 'b-1-supply-pack', 'a-mg-43-machine-gun-sentry'],
+      secondaryId: 'p-19-redeemer',
+      throwableId: 'g-4-gas',
+    });
+    expect(incompleteNoAt.combatBreakdown.some((b) => b.key === 'control_bonus')).toBe(false);
+    expect(incompleteNoAt.combatBreakdown.some((b) => b.key === 'low_control_minor')).toBe(false);
+
+    const boltPistol = weaponById.get('p-40-k-bolt-pistol')!;
+    expect(boltPistol.capabilities.hasExplosive20Demo).toBe(false);
+    expect(boltPistol.traitIds).not.toContain('explosive');
+    const boltOnlyBug = analyzeLoadout({
+      id: 'bolt-only-bug',
+      name: 'Bolt Only',
+      front: 'terminids',
+      tags: [],
+      primaryId: 'ar-23-liberator',
+      secondaryId: 'p-40-k-bolt-pistol',
+      throwableId: 'g-23-stun',
+      armorId: 'b-01-tactical',
+      stratagemIds: ['rs-422-railgun', 'a-g-16-gatling-sentry', 'b-1-supply-pack', 'm-105-stalwart'],
+      boosterId: null,
+      createdAt: 1,
+      updatedAt: 1,
+    });
+    expect(boltOnlyBug.demolitionReport.hasBugHoleClosing).toBe(false);
+    expect(boltOnlyBug.warnings).toContain('no_demolition');
+  });
 });
