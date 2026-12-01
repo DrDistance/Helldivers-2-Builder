@@ -1,5 +1,21 @@
 export type FrontTag = 'any' | 'terminids' | 'automatons' | 'illuminate';
 
+export type SubfactionId =
+  | 'standard'
+  | 'predator_strain'
+  | 'spore_burst'
+  | 'rupture_strain'
+  | 'caustic_strain'
+  | 'noxious_strain'
+  | 'jet_brigade'
+  | 'incineration_corps'
+  | 'cyborg_legion'
+  | 'appropriators'
+  | 'mindless_masses'
+  | 'vote_snatchers';
+
+export type MissionModifierId = 'dragonroach' | 'hive_lord' | 'hive_world';
+
 export type ArmoryCategory = 'personal' | 'blindbox';
 
 export type RoleTag =
@@ -26,6 +42,8 @@ export interface Loadout {
   name: string;
   note?: string;
   front: FrontTag;
+  subfaction?: SubfactionId;
+  modifiers?: MissionModifierId[];
   tags: RoleTag[];
   primaryId: string | null;
   secondaryId: string | null;

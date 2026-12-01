@@ -10,8 +10,15 @@ import {
   type RadarAxisKey,
   type RadarScores,
 } from '../data/catalog';
-import type { FrontTag, Loadout } from '../types/loadout';
+import type { FrontTag, Loadout, MissionModifierId, SubfactionId } from '../types/loadout';
 import { getDefaultAnalyzerConfig, type AnalyzerConfig } from './storage';
+import {
+  evaluateSubfactionContext,
+  getSubfactionProfile,
+  normalizeModifiers,
+  normalizeSubfaction,
+  type ContextNotice,
+} from './subfactions';
 
 export function isCombatFront(front: FrontTag): front is CombatFront {
   return front === 'terminids' || front === 'automatons' || front === 'illuminate';
@@ -106,6 +113,10 @@ export interface DemolitionReport {
 
 export interface LoadoutAnalysis {
   frontSelected: CombatFront | null;
+  subfaction: SubfactionId;
+  modifiers: MissionModifierId[];
+  contextWarnings: ContextNotice[];
+  contextSynergies: ContextNotice[];
   capabilities: {
     hasAntiTank: boolean;
     hasHeavyPen: boolean;
@@ -293,6 +304,9 @@ export function analyzeLoadout(
   const front = loadout.front || 'any';
   const evalFront: CombatFront = isCombatFront(front) ? front : 'terminids';
   const frontSelected: CombatFront | null = isCombatFront(front) ? front : null;
+  const activeSubfaction = normalizeSubfaction(front, loadout.subfaction);
+  const activeModifiers = normalizeModifiers(front, loadout.modifiers);
+  const sfProfile = getSubfactionProfile(evalFront, activeSubfaction, activeModifiers);
   const frontSatisfied =
     front === 'automatons' || front === 'illuminate'
       ? hasBugHoleClosing || hasAp5Outpost
@@ -369,15 +383,20 @@ export function analyzeLoadout(
   };
   const crowdClearScore = round1(
     weightedPowerMean(
-      evalFront === 'automatons'
+      sfProfile.chaffMediumSplit
         ? [
-            [chaffScore, 0.30],
-            [mediumScore, 0.70],
+            [chaffScore, sfProfile.chaffMediumSplit[0]],
+            [mediumScore, sfProfile.chaffMediumSplit[1]],
           ]
-        : [
-            [chaffScore, 0.54],
-            [mediumScore, 0.46],
-          ],
+        : evalFront === 'automatons'
+          ? [
+              [chaffScore, 0.30],
+              [mediumScore, 0.70],
+            ]
+          : [
+              [chaffScore, 0.54],
+              [mediumScore, 0.46],
+            ],
       -1.5,
       0.5
     )
@@ -409,7 +428,7 @@ export function analyzeLoadout(
   } else if ((front === 'automatons' || front === 'illuminate') && !frontSatisfied) {
     demolitionScore = Math.min(demolitionScore, 2.2);
   }
-  if (front === 'illuminate' && hasIlluminateExplosiveAdv) {
+  if (front === 'illuminate' && hasIlluminateExplosiveAdv && !sfProfile.suppressIlluminateExplosiveAdv) {
     demolitionScore = round1(demolitionScore + 0.8);
   }
   if (hasHeavySideObjDemo) {
@@ -579,10 +598,30 @@ export function analyzeLoadout(
     selfDefense: round1(selfDefenseScore),
   };
 
+  const sfResult = evaluateSubfactionContext({
+    evalFront,
+    subfaction: activeSubfaction,
+    modifiers: activeModifiers,
+    primary,
+    secondary,
+    throwable,
+    strats,
+    allItemIds,
+    radar,
+  });
+
+  if (sfResult.antiTankDelta !== 0) {
+    radar.antiTank = round1(radar.antiTank + sfResult.antiTankDelta);
+  }
+
+  const atFloor = sfProfile.hasAntiTankFloor;
+  const effectiveMaxAT = maxItemAT + Math.max(0, sfResult.antiTankDelta);
   const hasAntiTank =
-    evalFront === 'illuminate'
-      ? radar.antiTank >= 4.8 && maxItemAT >= 5.5
-      : radar.antiTank >= 5.0 && maxItemAT >= 6.0;
+    atFloor !== undefined
+      ? radar.antiTank >= atFloor
+      : evalFront === 'illuminate'
+        ? radar.antiTank >= 4.8 && effectiveMaxAT >= 5.5
+        : radar.antiTank >= 5.0 && effectiveMaxAT >= 6.0;
   const hasHeavyPen =
     hasAntiTank ||
     weapons.some((w) => w.capabilities.heavyPen) ||
@@ -635,7 +674,7 @@ export function analyzeLoadout(
   if (hasJammerBypass) {
     synergies.push('jammer_bypass');
   }
-  if (front === 'illuminate' && hasIlluminateExplosiveAdv) {
+  if (front === 'illuminate' && hasIlluminateExplosiveAdv && !sfProfile.suppressIlluminateExplosiveAdv) {
     synergies.push('illuminate_explosive_adv');
   }
   if (hasReloadSynergy) {
@@ -765,7 +804,7 @@ export function analyzeLoadout(
       Math.max(r.crowdClear, r.antiTank, r.demolition) <= 5.5
     ) {
       weakStratCount++;
-    } else if (!isSmoke && stratEff < 4.8) {
+    } else if (!isSmoke && stratEff < 4.8 && !sfProfile.exemptOffFrontStratIds?.has(s.id)) {
       offFrontStratCount++;
     }
     if (r.crowdClear < 3.5 && r.antiTank < 3.5 && r.demolition < 3.5) {
@@ -918,8 +957,13 @@ export function analyzeLoadout(
   const toxicityScore = clamp(Math.round(toxicityRaw), 0, 100);
 
   // Weakest-Link Combat Score (0-100) & 5-Tier Stamp (神 / 夯 / 庸 / 牢 / 乱)
-  const coreWeights: Array<[number, number]> =
-    evalFront === 'automatons'
+  const coreWeights: Array<[number, number]> = sfProfile.coreWeights
+    ? [
+        [radar.crowdClear, sfProfile.coreWeights[0]],
+        [radar.antiTank, sfProfile.coreWeights[1]],
+        [radar.demolition, sfProfile.coreWeights[2]],
+      ]
+    : evalFront === 'automatons'
       ? [
           [radar.crowdClear, 0.30],
           [radar.antiTank, 0.44],
@@ -937,8 +981,12 @@ export function analyzeLoadout(
             [radar.demolition, 0.26],
           ];
 
-  const tacWeights: Array<[number, number]> =
-    evalFront === 'automatons'
+  const tacWeights: Array<[number, number]> = sfProfile.tacWeights
+    ? [
+        [radar.sustain, sfProfile.tacWeights[0]],
+        [radar.selfDefense, sfProfile.tacWeights[1]],
+      ]
+    : evalFront === 'automatons'
       ? [
           [radar.sustain, 0.90],
           [radar.selfDefense, 0.10],
@@ -969,16 +1017,20 @@ export function analyzeLoadout(
 
   const coreAxes: Array<{ key: RadarAxisKey; zh: string; en: string; val: number }> = [
     { key: 'crowdClear', zh: '清杂', en: 'Crowd Clear', val: radar.crowdClear },
-    { key: 'antiTank', zh: '反重甲', en: 'Anti-Tank', val: radar.antiTank },
+    {
+      key: 'antiTank',
+      zh: '反重甲',
+      en: 'Anti-Tank',
+      val: atFloor !== undefined ? clamp(radar.antiTank + 2.8, 0, 10) : radar.antiTank,
+    },
     { key: 'demolition', zh: '拆迁', en: 'Demolition', val: radar.demolition },
   ];
   coreAxes.sort((a, b) => a.val - b.val);
   const minCoreAxis = coreAxes[0];
   const coreMin = minCoreAxis.val;
-  const tacMin =
-    evalFront === 'automatons'
-      ? radar.sustain
-      : Math.min(radar.sustain, radar.selfDefense);
+  const enforceSdSurv =
+    sfProfile.selfDefenseGates?.enforceSurvCeiling ?? evalFront !== 'automatons';
+  const tacMin = enforceSdSurv ? Math.min(radar.sustain, radar.selfDefense) : radar.sustain;
   const survMin = tacMin;
 
   if (coreMin < 7.0) {
@@ -1086,11 +1138,12 @@ export function analyzeLoadout(
     hasDemolition &&
     coreMin >= 6.5 &&
     radar.sustain >= 5.2 &&
-    (evalFront === 'automatons' || radar.selfDefense >= 4.8);
+    (!enforceSdSurv || radar.selfDefense >= 4.8);
   if (otherWellRounded) {
     if (radar.control >= 5.5) {
       const maxCtrlBonus =
-        evalFront === 'terminids' ? 5 : evalFront === 'illuminate' ? 3 : 2;
+        sfProfile.controlScale?.maxBonus ??
+        (evalFront === 'terminids' ? 5 : evalFront === 'illuminate' ? 3 : 2);
       const ctrlBonus = Math.round(clamp((radar.control - 5.5) / 3.0, 0, 1) * maxCtrlBonus);
       if (ctrlBonus > 0) {
         addCombat(
@@ -1102,7 +1155,8 @@ export function analyzeLoadout(
       }
     } else if (radar.control < 2.5) {
       const maxCtrlPen =
-        evalFront === 'terminids' ? 3 : evalFront === 'illuminate' ? 2 : 0;
+        sfProfile.controlScale?.maxPenalty ??
+        (evalFront === 'terminids' ? 3 : evalFront === 'illuminate' ? 2 : 0);
       const ctrlPen = -Math.round(clamp((2.5 - radar.control) / 2.5, 0, 1) * maxCtrlPen);
       if (ctrlPen < 0) {
         addCombat(
@@ -1113,6 +1167,10 @@ export function analyzeLoadout(
         );
       }
     }
+  }
+
+  for (const adj of sfResult.combatAdjustments) {
+    addCombat(adj.key, adj.labelZh, adj.labelEn, adj.delta);
   }
 
   // Liebig's Law bottleneck ceiling when a core axis or survivability is severely lacking
@@ -1169,12 +1227,12 @@ export function analyzeLoadout(
   const hasHardSlotConflict =
     backpackCount > 1 || exosuitCount > 1 || hasDuplicateStratagem;
 
-  const atShenGate = evalFront === 'illuminate' ? 7.0 : 7.8;
-  const atHangGate = evalFront === 'illuminate' ? 6.0 : 6.8;
-  const atZhongGate = evalFront === 'illuminate' ? 5.2 : 5.8;
-  const sdShenGate = evalFront === 'automatons' ? 0 : 5.5;
-  const sdHangGate = evalFront === 'automatons' ? 0 : 4.5;
-  const sdZhongGate = evalFront === 'automatons' ? 0 : 3.5;
+  const atShenGate = sfProfile.antiTankGates?.shen ?? (evalFront === 'illuminate' ? 7.0 : 7.8);
+  const atHangGate = sfProfile.antiTankGates?.hang ?? (evalFront === 'illuminate' ? 6.0 : 6.8);
+  const atZhongGate = sfProfile.antiTankGates?.zhong ?? (evalFront === 'illuminate' ? 5.2 : 5.8);
+  const sdShenGate = sfProfile.selfDefenseGates?.shen ?? (evalFront === 'automatons' ? 0 : 5.5);
+  const sdHangGate = sfProfile.selfDefenseGates?.hang ?? (evalFront === 'automatons' ? 0 : 4.5);
+  const sdZhongGate = sfProfile.selfDefenseGates?.zhong ?? (evalFront === 'automatons' ? 0 : 3.5);
   const nonLethalSlotCount =
     nonLethalStratCount + (throwable && SMOKE_IDS.has(throwable.id) ? 1 : 0);
 
@@ -1257,6 +1315,10 @@ export function analyzeLoadout(
 
   return {
     frontSelected,
+    subfaction: activeSubfaction,
+    modifiers: activeModifiers,
+    contextWarnings: sfResult.contextWarnings,
+    contextSynergies: sfResult.contextSynergies,
     capabilities: {
       hasAntiTank,
       hasHeavyPen,
@@ -1273,7 +1335,9 @@ export function analyzeLoadout(
     combatTier: frontSelected ? combatTier : null,
     radar: frontSelected ? radar : null,
     crowdSplit: frontSelected ? crowdSplit : null,
-    referenceRadar: frontSelected ? FRONT_REFERENCE_RADAR[frontSelected] : null,
+    referenceRadar: frontSelected
+      ? { ...FRONT_REFERENCE_RADAR[frontSelected], ...(sfProfile.referenceRadarPatch ?? {}) }
+      : null,
     demolitionReport,
     combatBreakdown: frontSelected ? combatBreakdown : [],
     toxicityBreakdown,

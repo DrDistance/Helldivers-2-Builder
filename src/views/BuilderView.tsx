@@ -28,7 +28,21 @@ import {
   type CombatFront,
 } from '../data/catalog';
 import { UI_TEXT, type Lang } from '../i18n/ui';
-import type { ArmoryCategory, FrontTag, Loadout, RoleTag, SlotKey, WarbondProfile } from '../types/loadout';
+import type {
+  ArmoryCategory,
+  FrontTag,
+  Loadout,
+  MissionModifierId,
+  RoleTag,
+  SlotKey,
+  WarbondProfile,
+} from '../types/loadout';
+import {
+  MODIFIERS_BY_FRONT,
+  SUBFACTIONS_BY_FRONT,
+  normalizeModifiers,
+  normalizeSubfaction,
+} from '../utils/subfactions';
 import { buildShareLink } from '../utils/clipboard';
 import { decodeLoadoutShareCode, encodeLoadoutShareCode } from '../utils/codec';
 import { exportLoadoutCardPng } from '../utils/exportCard';
@@ -313,12 +327,64 @@ export function BuilderView({
         <div className="flex flex-wrap items-center gap-1.5">
           <FieldLabel className="w-16 sm:w-auto sm:mr-1">{t.common.front}</FieldLabel>
           {FRONTS.map((f) => (
-            <Chip key={f} selected={loadout.front === f} onClick={() => patch({ front: f })}>
+            <Chip
+              key={f}
+              selected={loadout.front === f}
+              onClick={() =>
+                patch({
+                  front: f,
+                  subfaction: normalizeSubfaction(f, loadout.subfaction),
+                  modifiers: normalizeModifiers(f, loadout.modifiers),
+                })
+              }
+            >
               <FrontIcon front={f} />
               {t.fronts[f]}
             </Chip>
           ))}
         </div>
+
+        {loadout.front !== 'any' && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <FieldLabel className="w-16 sm:w-auto sm:mr-1">{t.common.subfaction}</FieldLabel>
+            {SUBFACTIONS_BY_FRONT[loadout.front].map((sf) => {
+              const active = normalizeSubfaction(loadout.front, loadout.subfaction) === sf.id;
+              return (
+                <Chip
+                  key={sf.id}
+                  selected={active}
+                  onClick={() => patch({ subfaction: sf.id })}
+                >
+                  {lang === 'zh' ? sf.labelZh : sf.labelEn}
+                </Chip>
+              );
+            })}
+          </div>
+        )}
+
+        {loadout.front !== 'any' && MODIFIERS_BY_FRONT[loadout.front].length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <FieldLabel className="w-16 sm:w-auto sm:mr-1">{t.common.modifiers}</FieldLabel>
+            {MODIFIERS_BY_FRONT[loadout.front].map((mod) => {
+              const cur = normalizeModifiers(loadout.front, loadout.modifiers);
+              const active = cur.includes(mod.id);
+              const toggleMod = (id: MissionModifierId) => {
+                const next = active ? cur.filter((x) => x !== id) : [...cur, id];
+                patch({ modifiers: next });
+              };
+              return (
+                <Chip
+                  key={mod.id}
+                  tone="multi"
+                  selected={active}
+                  onClick={() => toggleMod(mod.id)}
+                >
+                  {lang === 'zh' ? mod.labelZh : mod.labelEn}
+                </Chip>
+              );
+            })}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-1.5">
           <FieldLabel className="w-16 sm:w-auto sm:mr-1">{t.common.roles}</FieldLabel>

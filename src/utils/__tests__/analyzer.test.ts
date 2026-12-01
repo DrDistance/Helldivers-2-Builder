@@ -621,4 +621,133 @@ describe('analyzer', () => {
       expect(weaponById.get('ar-23-liberator')!.capabilities.radarByFront.terminids.crowdClear).toBe(prevLibCrowd);
     }
   });
+
+  it('evaluates all 3-front subfactions and Terminid modifiers accurately', () => {
+    const bugBase = createStarterPresets()[0];
+
+    // 1. Predator: ballistic stagger/DPS + gas rewarded; Blitzer without ballistic peel warned
+    const predGood = analyzeLoadout({
+      ...bugBase,
+      subfaction: 'predator_strain',
+      primaryId: 'sg-451-cookout',
+      throwableId: 'g-4-gas',
+    });
+    expect(predGood.combatBreakdown.some((b) => b.key === 'sf_predator_ballistic')).toBe(true);
+    expect(predGood.combatBreakdown.some((b) => b.key === 'sf_predator_gas')).toBe(true);
+    const predRisk = analyzeLoadout({
+      ...bugBase,
+      subfaction: 'predator_strain',
+      primaryId: 'arc-12-blitzer',
+      secondaryId: 'gp-31-grenade-pistol',
+    });
+    expect(predRisk.combatBreakdown.some((b) => b.key === 'sf_predator_risky_primary')).toBe(true);
+
+    // 2. Spore Burst: light AT warned vs RR + Lumberer + Scythe rewarded
+    const sporeLight = analyzeLoadout({
+      ...bugBase,
+      subfaction: 'spore_burst',
+      primaryId: 'ar-23-liberator',
+      stratagemIds: ['eat-17-expendable-anti-tank', 'b-1-supply-pack', 'a-g-16-gatling-sentry', 'eagle-cluster-bomb'],
+    });
+    expect(sporeLight.combatBreakdown.some((b) => b.key === 'sf_spore_no_heavy_at')).toBe(true);
+    const sporeBest = analyzeLoadout({
+      ...bugBase,
+      subfaction: 'spore_burst',
+      primaryId: 'las-5-scythe',
+      stratagemIds: ['gr-8-recoilless-rifle', 'exo-51-lumberer-exosuit', 'eagle-500kg-bomb', 'a-mg-43-machine-gun-sentry'],
+    });
+    expect(sporeBest.combatBreakdown.some((b) => b.key === 'sf_spore_lumberer')).toBe(true);
+    expect(sporeBest.combatBreakdown.some((b) => b.key === 'sf_spore_fire')).toBe(true);
+
+    // 3. Rupture: slot 1-3 explosive/plasma required (grenades do not count)
+    const rupNoExp = analyzeLoadout({
+      ...bugBase,
+      subfaction: 'rupture_strain',
+      primaryId: 'ar-23-liberator',
+      secondaryId: 'p-19-redeemer',
+      throwableId: 'g-12-high-explosive',
+      stratagemIds: ['m-105-stalwart', 'las-98-laser-cannon', 'eagle-500kg-bomb', 'b-1-supply-pack'],
+    });
+    expect(rupNoExp.combatBreakdown.some((b) => b.key === 'sf_rupture_no_exp')).toBe(true);
+    const rupCrossbow = analyzeLoadout({
+      ...bugBase,
+      subfaction: 'rupture_strain',
+      primaryId: 'cb-9-exploding-crossbow',
+    });
+    expect(rupCrossbow.combatBreakdown.some((b) => b.key === 'sf_rupture_exp')).toBe(true);
+
+    // 4. Caustic: AP2 ballistic primary without anti-Spewer warned; exosuit not penalized
+    const causTrap = analyzeLoadout({
+      ...bugBase,
+      subfaction: 'caustic_strain',
+      primaryId: 'ar-23-liberator',
+      secondaryId: 'p-2-peacemaker',
+      stratagemIds: ['exo-49-emancipator-exosuit', 'm-105-stalwart', 'eagle-500kg-bomb', 'b-1-supply-pack'],
+    });
+    expect(causTrap.combatBreakdown.some((b) => b.key === 'sf_caustic_ap2_trap')).toBe(true);
+
+    // 5. Dragonroach + Hive Lord (zero penalty!) + Hive World
+    const dragonGood = analyzeLoadout({
+      ...bugBase,
+      modifiers: ['dragonroach'],
+      stratagemIds: ['orbital-railcannon-strike', 'gr-8-recoilless-rifle', 'eagle-500kg-bomb', 'a-mg-43-machine-gun-sentry'],
+    });
+    expect(dragonGood.combatBreakdown.some((b) => b.key === 'mod_dragon_t1')).toBe(true);
+    expect(dragonGood.combatBreakdown.some((b) => b.key === 'off_front_strat')).toBe(false);
+
+    const hiveLordPlain = analyzeLoadout({ ...bugBase, modifiers: ['hive_lord'] });
+    expect(hiveLordPlain.combatBreakdown.every((b) => !b.key.startsWith('mod_hivelord') || b.delta > 0)).toBe(true);
+    expect(hiveLordPlain.contextWarnings).toHaveLength(0);
+
+    const hiveWorldBad = analyzeLoadout({
+      ...bugBase,
+      modifiers: ['hive_world'],
+      stratagemIds: ['eagle-500kg-bomb', 'orbital-napalm-barrage', 'eat-17-expendable-anti-tank', 'a-g-16-gatling-sentry'],
+    });
+    expect(hiveWorldBad.combatBreakdown.some((b) => b.key === 'mod_hiveworld_callin')).toBe(true);
+
+    // 6. Automatons: Jet Brigade, Incineration Corps, Cyborg Legion
+    const botBase = createStarterPresets()[1];
+    const jetGl = analyzeLoadout({
+      ...botBase,
+      subfaction: 'jet_brigade',
+      stratagemIds: ['gl-21-grenade-launcher', 'eagle-airstrike', 'gr-8-recoilless-rifle', 'a-mls-4x-rocket-sentry'],
+    });
+    expect(jetGl.combatBreakdown.some((b) => b.key === 'sf_jet_exp_at')).toBe(true);
+
+    const cyborgSentry = analyzeLoadout({ ...botBase, subfaction: 'cyborg_legion' });
+    expect(cyborgSentry.combatBreakdown.some((b) => b.key === 'sf_cyborg_sentry')).toBe(true);
+    const cyborgFlameSentry = analyzeLoadout({
+      ...botBase,
+      subfaction: 'cyborg_legion',
+      stratagemIds: ['eagle-strafing-run', 'orbital-railcannon-strike', 'gr-8-recoilless-rifle', 'a-flam-40-flame-sentry'],
+    });
+    expect(cyborgFlameSentry.combatBreakdown.some((b) => b.key === 'sf_cyborg_sentry')).toBe(false);
+    expect(cyborgFlameSentry.combatBreakdown.some((b) => b.key === 'sf_cyborg_vox')).toBe(true);
+
+    // 7. Illuminate: Appropriators, Mindless Masses, Vote Snatchers
+    const illumBase = createStarterPresets()[2];
+    const appropExp = analyzeLoadout({ ...illumBase, subfaction: 'appropriators' });
+    expect(appropExp.synergies).not.toContain('illuminate_explosive_adv');
+    expect(appropExp.combatBreakdown.some((b) => b.key === 'sf_approp_exp_weak')).toBe(true);
+
+    const mindlessHorde = analyzeLoadout({
+      ...illumBase,
+      subfaction: 'mindless_masses',
+      stratagemIds: ['gl-52-de-escalator', 'b-1-supply-pack', 'orbital-gas-strike', 'a-g-16-gatling-sentry'],
+    });
+    expect(mindlessHorde.combatBreakdown.some((b) => b.key === 'sf_mindless_horde')).toBe(true);
+    expect(mindlessHorde.warnings).not.toContain('no_anti_tank');
+
+    const voteBad = analyzeLoadout({
+      ...illumBase,
+      subfaction: 'vote_snatchers',
+      primaryId: 'ar-32-pacifier',
+      throwableId: 'g-23-stun',
+      stratagemIds: ['m-105-stalwart', 'orbital-ems-strike', 'a-mls-4x-rocket-sentry', 'b-1-supply-pack'],
+    });
+    expect(voteBad.combatBreakdown.some((b) => b.key === 'sf_vote_stun_weak')).toBe(true);
+    expect(voteBad.combatBreakdown.some((b) => b.key === 'sf_vote_sentry')).toBe(true);
+    expect(voteBad.combatBreakdown.some((b) => b.key === 'sf_vote_no_crusher')).toBe(true);
+  });
 });

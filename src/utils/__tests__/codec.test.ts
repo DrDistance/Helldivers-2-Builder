@@ -44,6 +44,19 @@ describe('codec', () => {
       expect(res.loadout.primaryId).toBe('r-36-eruptor');
       expect(res.loadout.stratagemIds).toEqual(sampleLoadout.stratagemIds);
     }
+
+    const withMeta: Loadout = {
+      ...sampleLoadout,
+      subfaction: 'spore_burst',
+      modifiers: ['dragonroach', 'hive_world'],
+    };
+    const metaCode = encodeLoadoutShareCode(withMeta);
+    const metaRes = decodeLoadoutShareCode(metaCode);
+    expect(metaRes.ok).toBe(true);
+    if (metaRes.ok) {
+      expect(metaRes.loadout.subfaction).toBe('spore_burst');
+      expect(metaRes.loadout.modifiers).toEqual(['dragonroach', 'hive_world']);
+    }
   });
 
   it('encrypts HD2P2 poison pack opaquely with random salt and round-trips Unicode & Warbond modes', () => {

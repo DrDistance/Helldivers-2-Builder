@@ -29,6 +29,7 @@ import {
   getItemDisplayTier,
   type WarningCode,
 } from '../utils/analyzer';
+import { getModifierMeta, getSubfactionMeta } from '../utils/subfactions';
 import { ANALYZER_PRESETS, getDefaultAnalyzerConfig, type AnalyzerConfig } from '../utils/storage';
 import { RadarChart } from './RadarChart';
 import { TIER_BADGE_STYLES } from './tierStyles';
@@ -82,7 +83,7 @@ export function LoadoutAnalyzerPanel({
     else setInternalSlot(s);
   };
 
-  const signature = `${loadout.primaryId}|${loadout.secondaryId}|${loadout.throwableId}|${loadout.armorId}|${loadout.boosterId}|${loadout.stratagemIds.join(',')}|${JSON.stringify(activeConfig)}|${getRatingsVersion()}`;
+  const signature = `${loadout.front}|${loadout.subfaction || 'standard'}|${(loadout.modifiers || []).join(',')}|${loadout.primaryId}|${loadout.secondaryId}|${loadout.throwableId}|${loadout.armorId}|${loadout.boosterId}|${loadout.stratagemIds.join(',')}|${JSON.stringify(activeConfig)}|${getRatingsVersion()}`;
 
   // When no front is set, default to the weakest front so the radar is always visible.
   const weakestFront = useMemo<CombatFront>(() => {
@@ -163,8 +164,15 @@ export function LoadoutAnalyzerPanel({
     onChangeConfig({ ...activeConfig, presetId: 'custom', [key]: value });
   };
 
-  const topWarnings = analysis.warnings.slice(0, compact ? 1 : 2);
-  const restWarnings = analysis.warnings.slice(topWarnings.length);
+  const allWarningEntries = [
+    ...analysis.contextWarnings.map((cw) => ({
+      key: cw.key,
+      text: lang === 'zh' ? cw.labelZh : cw.labelEn,
+    })),
+    ...analysis.warnings.map((w) => ({ key: w, text: warnText[w] })),
+  ];
+  const topWarnings = allWarningEntries.slice(0, compact ? 1 : 2);
+  const restWarnings = allWarningEntries.slice(topWarnings.length);
 
   const radarScores = inspectedChip
     ? inspectedChip.item.capabilities.radarByFront[effectiveFront]
@@ -219,6 +227,21 @@ export function LoadoutAnalyzerPanel({
           <h3 className="font-tactical font-semibold text-sm uppercase tracking-wider text-hd-yellow flex items-center gap-1.5">
             <ShieldAlert className="w-4 h-4" />
             {t.analyzer.title}
+            {analysis.subfaction !== 'standard' && (
+              <span className="ml-1 px-1.5 py-0.5 rounded text-[11px] font-sans font-medium bg-hd-yellow/15 border border-hd-yellow/40 text-hd-yellow">
+                {lang === 'zh'
+                  ? getSubfactionMeta(analysis.subfaction)?.labelZh
+                  : getSubfactionMeta(analysis.subfaction)?.labelEn}
+              </span>
+            )}
+            {analysis.modifiers.map((m) => (
+              <span
+                key={m}
+                className="px-1.5 py-0.5 rounded text-[11px] font-sans font-medium bg-hd-blue/15 border border-hd-blue/40 text-hd-blue"
+              >
+                {lang === 'zh' ? getModifierMeta(m)?.labelZh : getModifierMeta(m)?.labelEn}
+              </span>
+            ))}
           </h3>
         )}
         {frontSwitcher}
@@ -298,11 +321,11 @@ export function LoadoutAnalyzerPanel({
             <div className="space-y-1">
               {topWarnings.map((w) => (
                 <div
-                  key={w}
+                  key={w.key}
                   className="flex items-start gap-1.5 text-xs text-amber-200 bg-amber-950/30 border border-amber-700/40 rounded px-2.5 py-1.5"
                 >
                   <AlertTriangle className="w-3.5 h-3.5 mt-px text-amber-400 shrink-0" />
-                  <span>{warnText[w]}</span>
+                  <span>{w.text}</span>
                 </div>
               ))}
               {!compact && restWarnings.length > 0 && (
@@ -352,8 +375,17 @@ export function LoadoutAnalyzerPanel({
             ))}
           </div>
 
-          {!compact && analysis.synergies.length > 0 && (
+          {!compact && (analysis.synergies.length > 0 || analysis.contextSynergies.length > 0) && (
             <div className="space-y-1">
+              {analysis.contextSynergies.map((syn) => (
+                <div
+                  key={syn.key}
+                  className="flex items-start gap-1.5 text-xs text-emerald-300 bg-emerald-950/30 border border-emerald-800/40 rounded px-2.5 py-1.5"
+                >
+                  <Sparkles className="w-3.5 h-3.5 mt-px shrink-0" />
+                  <span>{lang === 'zh' ? syn.labelZh : syn.labelEn}</span>
+                </div>
+              ))}
               {analysis.synergies.map((syn) => (
                 <div
                   key={syn}
@@ -410,11 +442,11 @@ export function LoadoutAnalyzerPanel({
                 <div className="space-y-1">
                   {restWarnings.map((w) => (
                     <div
-                      key={w}
+                      key={w.key}
                       className="flex items-start gap-1.5 text-xs text-amber-200 bg-amber-950/30 border border-amber-700/40 rounded px-2.5 py-1.5"
                     >
                       <AlertTriangle className="w-3.5 h-3.5 mt-px text-amber-400 shrink-0" />
-                      <span>{warnText[w]}</span>
+                      <span>{w.text}</span>
                     </div>
                   ))}
                 </div>

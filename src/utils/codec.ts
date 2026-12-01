@@ -10,10 +10,13 @@ import type { Lang } from '../i18n/ui';
 import type {
   FrontTag,
   Loadout,
+  MissionModifierId,
   PoisonPack,
   RoleTag,
+  SubfactionId,
   WarbondProfile,
 } from '../types/loadout';
+import { normalizeModifiers, normalizeSubfaction } from './subfactions';
 
 const PLAIN_V1_PREFIX = 'HD2L1:';
 const PLAIN_V2_PREFIX = 'HD2L2:';
@@ -135,12 +138,18 @@ function sanitizeLoadout(raw: Partial<Loadout>): { loadout: Loadout; unknownCoun
   const strats = Array.isArray(raw.stratagemIds) ? raw.stratagemIds.slice(0, 4) : [];
   while (strats.length < 4) strats.push(null);
 
+  const front = (FRONT_LIST.includes(raw.front as FrontTag) ? raw.front : 'any') as FrontTag;
+  const subfaction = normalizeSubfaction(front, raw.subfaction);
+  const modifiers = normalizeModifiers(front, raw.modifiers);
+
   return {
     loadout: {
       id: raw.id || `ld-${now}-${Math.random().toString(36).slice(2, 7)}`,
       name: typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim() : 'Unnamed Loadout',
       note: typeof raw.note === 'string' ? raw.note : undefined,
-      front: (FRONT_LIST.includes(raw.front as FrontTag) ? raw.front : 'any') as FrontTag,
+      front,
+      ...(subfaction !== 'standard' ? { subfaction } : {}),
+      ...(modifiers.length > 0 ? { modifiers } : {}),
       tags: Array.isArray(raw.tags) ? (raw.tags as RoleTag[]) : [],
       primaryId: checkWeapon(raw.primaryId),
       secondaryId: checkWeapon(raw.secondaryId),
@@ -286,7 +295,13 @@ function fromCompactTuple(t: CompactLoadoutTuple): { loadout: Loadout; unknownCo
 }
 
 export function encodeLoadoutShareCode(loadout: Loadout): string {
-  const { bytes: textBytes, compressed } = encodeTextCompact([loadout.name, loadout.note || '']);
+  const sub = normalizeSubfaction(loadout.front, loadout.subfaction);
+  const mods = normalizeModifiers(loadout.front, loadout.modifiers);
+  const textParts = [loadout.name, loadout.note || ''];
+  if (sub !== 'standard' || mods.length > 0) {
+    textParts.push(`${sub}|${mods.join(',')}`);
+  }
+  const { bytes: textBytes, compressed } = encodeTextCompact(textParts);
   const buf: number[] = [compressed ? 1 : 0];
   packLoadoutBinary(buf, loadout);
   for (let i = 0; i < textBytes.length; i++) buf.push(textBytes[i]);
@@ -312,8 +327,18 @@ export function decodeLoadoutShareCode(
       const chk = readU16BE(raw, raw.length - 2);
       if (fnv1a16Bytes(payload) !== chk) return { ok: false, error: 'Checksum mismatch' };
       const compressed = (payload[0] & 1) === 1;
-      const [name = '', note = ''] = decodeTextCompact(payload.slice(20), compressed);
+      const [name = '', note = '', metaPart = ''] = decodeTextCompact(payload.slice(20), compressed);
       const { loadout, unknownCount } = unpackLoadoutBinary(payload, 1, name, note);
+      if (metaPart) {
+        const [rawSub, rawMods = ''] = metaPart.split('|');
+        const sub = normalizeSubfaction(loadout.front, rawSub as SubfactionId);
+        const mods = normalizeModifiers(
+          loadout.front,
+          rawMods.split(',').filter(Boolean) as MissionModifierId[]
+        );
+        if (sub !== 'standard') loadout.subfaction = sub;
+        if (mods.length > 0) loadout.modifiers = mods;
+      }
       return { ok: true, loadout, unknownCount };
     } catch {
       return { ok: false, error: 'Malformed HD2L2 code' };
