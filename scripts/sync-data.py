@@ -99,8 +99,6 @@ NO_NEST_DEMO_IDS = {
     "p-40-k-bolt-pistol",
 }
 
-NON_EXPLOSIVE_WEAPON_IDS = {"p-40-k-bolt-pistol"}
-
 MEME_ZERO_COMBAT_IDS = {
     "orbital-confetti",
     "eagle-fly-by",
@@ -114,8 +112,6 @@ MINEFIELD_IDS = {
     "md-8-gas-mines",
     "p-40-k-bolt-pistol",
 }
-
-NON_EXPLOSIVE_WEAPON_IDS = {"p-40-k-bolt-pistol"}
 
 
 def clamp(val: float, lo: float = 0.0, hi: float = 10.0) -> float:
@@ -262,7 +258,7 @@ def detect_elements(item: dict) -> list[str]:
         elements.append("gas")
     if "arc" in traits or "arc" in atk_types or "tesla" in text:
         elements.append("arc")
-    if ("explosive" in traits or "explosion" in atk_types) and item.get("id") not in NON_EXPLOSIVE_WEAPON_IDS:
+    if "explosive" in traits or "explosion" in atk_types:
         elements.append("explosive")
     return elements
 
@@ -280,27 +276,35 @@ def compute_demolition_metrics(item: dict, pen: str) -> dict:
     traits = set(item.get("traitIds") or [])
     demo_force = max_demolition(item)
     has_explosive_20_demo = False
+    has_any_explosion_attack = False
     ap5_explosive_damage = 0
 
     for atk in item.get("attacks") or []:
-        if not _is_meaningful_attack(item, atk):
+        if atk.get("kind") == "status":
+            continue
+        atk_name = str(atk.get("name") or "").lower()
+        if "backblast" in atk_name or "overcharge" in atk_name:
+            continue
+        if item.get("id") == "rs-422-railgun" and atk.get("kind") == "explosion":
             continue
         dmg = atk.get("damage") or {}
         dmg_type = str(dmg.get("type") or "").lower()
         is_explosion = atk.get("kind") == "explosion" or dmg_type == "explosion"
         atk_demo = (atk.get("forces") or {}).get("demolition") or 0
-        if is_explosion and isinstance(atk_demo, (int, float)) and atk_demo >= 20:
-            has_explosive_20_demo = True
         if is_explosion:
-            atk_pen = attack_penetration(item, atk)
-            if atk_pen and PEN_ORDER.get(atk_pen, 0) >= PEN_ORDER["anti_tank_i"]:
-                std = dmg.get("standard") or 0
-                if isinstance(std, (int, float)) and int(std) > ap5_explosive_damage:
-                    ap5_explosive_damage = int(std)
+            has_any_explosion_attack = True
+            if isinstance(atk_demo, (int, float)) and atk_demo >= 20:
+                has_explosive_20_demo = True
+            if _is_meaningful_attack(item, atk):
+                atk_pen = attack_penetration(item, atk)
+                if atk_pen and PEN_ORDER.get(atk_pen, 0) >= PEN_ORDER["anti_tank_i"]:
+                    std = dmg.get("standard") or 0
+                    if isinstance(std, (int, float)) and int(std) > ap5_explosive_damage:
+                        ap5_explosive_damage = int(std)
 
-    if not has_explosive_20_demo and "explosive" in traits and demo_force >= 20:
+    if not has_any_explosion_attack and not has_explosive_20_demo and "explosive" in traits and demo_force >= 20:
         has_explosive_20_demo = True
-    if item.get("id") in NON_EXPLOSIVE_WEAPON_IDS:
+    if item.get("id") in NO_NEST_DEMO_IDS:
         has_explosive_20_demo = False
 
     has_ap5_direct = PEN_ORDER.get(pen, 0) >= PEN_ORDER["anti_tank_i"]
@@ -951,10 +955,7 @@ def main() -> int:
             "description": w.get("description") or "",
             "category": w["category"],
             "subcategory": w.get("subcategory") or "",
-            "traitIds": [
-                t for t in (w.get("traitIds") or [])
-                if not (w["id"] in NON_EXPLOSIVE_WEAPON_IDS and t == "explosive")
-            ],
+            "traitIds": w.get("traitIds") or [],
             "source": normalize_source(w.get("source")),
             "localIcon": local_icon,
             "remoteIcon": remote_icon,

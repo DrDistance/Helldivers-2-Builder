@@ -575,8 +575,10 @@ describe('analyzer', () => {
     expect(incompleteNoAt.combatBreakdown.some((b) => b.key === 'low_control_minor')).toBe(false);
 
     const boltPistol = weaponById.get('p-40-k-bolt-pistol')!;
+    expect(boltPistol.traitIds).toContain('explosive');
+    expect(boltPistol.capabilities.elements).toContain('explosive');
+    expect(boltPistol.capabilities.maxDemolition).toBe(20);
     expect(boltPistol.capabilities.hasExplosive20Demo).toBe(false);
-    expect(boltPistol.traitIds).not.toContain('explosive');
     const boltOnlyBug = analyzeLoadout({
       id: 'bolt-only-bug',
       name: 'Bolt Only',

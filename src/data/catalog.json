@@ -11169,6 +11169,7 @@
       "subcategory": "special",
       "traitIds": [
         "heavy-armor-penetrating",
+        "explosive",
         "one-handed"
       ],
       "source": {
@@ -11191,7 +11192,9 @@
         "heavyPen": true,
         "demolition": false,
         "crowdControl": false,
-        "elements": [],
+        "elements": [
+          "explosive"
+        ],
         "baseRadarByFront": {
           "terminids": {
             "crowdClear": 1.0,
