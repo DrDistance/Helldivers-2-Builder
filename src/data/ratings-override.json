@@ -549,7 +549,7 @@
         "sustain": 5.6,
         "selfDefense": 6.6
       },
-      "chaos": 2
+      "chaos": 2.3
     },
     "sta-11-smg": {
       "terminids": {
@@ -1196,7 +1196,7 @@
         "sustain": 8.6,
         "selfDefense": 6
       },
-      "chaos": 6
+      "chaos": 2.6
     },
     "las-12-sai": {
       "terminids": {
@@ -1283,7 +1283,7 @@
         "chaffClear": 7,
         "mediumKill": 4.2
       },
-      "chaos": 3.5
+      "chaos": 7
     },
     "plas-1-scorcher": {
       "terminids": {
@@ -1436,7 +1436,7 @@
         "chaffClear": 8.6,
         "mediumKill": 9.4
       },
-      "chaos": 2
+      "chaos": 1.5
     },
     "r-36-eruptor": {
       "terminids": {
@@ -1469,7 +1469,7 @@
         "chaffClear": 7.8,
         "mediumKill": 9.4
       },
-      "chaos": 3.2
+      "chaos": 1.5
     },
     "gl-15-evictor": {
       "terminids": {
@@ -1502,7 +1502,7 @@
         "chaffClear": 7.2,
         "mediumKill": 8.4
       },
-      "chaos": 2.5
+      "chaos": 1.5
     },
     "jar-5-dominator": {
       "terminids": {
@@ -1562,7 +1562,7 @@
         "sustain": 5.2,
         "selfDefense": 5.4
       },
-      "chaos": 3.8
+      "chaos": 2.4
     },
     "vg-70-variable": {
       "terminids": {
@@ -1622,7 +1622,7 @@
         "sustain": 4.4,
         "selfDefense": 1.6
       },
-      "chaos": 1.8
+      "chaos": 1.5
     },
     "gp-20-ultimatum": {
       "terminids": {
@@ -1649,7 +1649,7 @@
         "sustain": 3.6,
         "selfDefense": 1.2
       },
-      "chaos": 6.8
+      "chaos": 3
     },
     "p-4-senator": {
       "terminids": {
@@ -1948,7 +1948,7 @@
         "chaffClear": 7.2,
         "mediumKill": 4
       },
-      "chaos": 3.4
+      "chaos": 2.4
     },
     "plas-15-loyalist": {
       "terminids": {
@@ -2056,7 +2056,7 @@
         "sustain": 2.4,
         "selfDefense": 2
       },
-      "chaos": 2.5
+      "chaos": 1.5
     },
     "p-40-k-bolt-pistol": {
       "terminids": {
@@ -2217,7 +2217,7 @@
       "chaos": 1.5
     },
     "g-4-gas": {
-      "chaos": 1.5,
+      "chaos": 2.3,
       "all": {
         "crowdClear": 6.2,
         "antiTank": 1.4,
@@ -2288,7 +2288,7 @@
         "sustain": 5.6,
         "selfDefense": 4.6
       },
-      "chaos": 2
+      "chaos": 2.3
     },
     "g-13-incendiary-impact": {
       "terminids": {
@@ -2315,7 +2315,7 @@
         "sustain": 5.6,
         "selfDefense": 5.8
       },
-      "chaos": 2.2
+      "chaos": 2.3
     },
     "g-142-pyrotech": {
       "terminids": {
@@ -2342,7 +2342,7 @@
         "sustain": 6,
         "selfDefense": 4.6
       },
-      "chaos": 2
+      "chaos": 2.3
     },
     "g-12-high-explosive": {
       "terminids": {
@@ -2396,7 +2396,7 @@
         "sustain": 5.6,
         "selfDefense": 5.2
       },
-      "chaos": 2
+      "chaos": 1.5
     },
     "g-6-frag": {
       "terminids": {
@@ -2423,7 +2423,7 @@
         "sustain": 6.4,
         "selfDefense": 4
       },
-      "chaos": 2.6
+      "chaos": 1.5
     },
     "g-7-pineapple": {
       "terminids": {
@@ -2450,7 +2450,7 @@
         "sustain": 2,
         "selfDefense": 1
       },
-      "chaos": 3.4
+      "chaos": 1.5
     },
     "g-50-seeker": {
       "terminids": {
@@ -2504,7 +2504,7 @@
         "sustain": 4.2,
         "selfDefense": 2.6
       },
-      "chaos": 2.5
+      "chaos": 3.4
     },
     "g-40-k-melta-mine": {
       "terminids": {
@@ -2531,7 +2531,7 @@
         "sustain": 4.4,
         "selfDefense": 1.8
       },
-      "chaos": 6.2
+      "chaos": 3.2
     },
     "g-48-giga-grenade": {
       "terminids": {
@@ -2558,7 +2558,7 @@
         "sustain": 3.4,
         "selfDefense": 1.6
       },
-      "chaos": 4.8
+      "chaos": 2.8
     },
     "ted-63-dynamite": {
       "terminids": {
@@ -2585,7 +2585,7 @@
         "sustain": 5,
         "selfDefense": 1.8
       },
-      "chaos": 4.2
+      "chaos": 3.8
     },
     "tm-1-lure-mine": {
       "terminids": {
@@ -2612,7 +2612,7 @@
         "sustain": 4.8,
         "selfDefense": 4.4
       },
-      "chaos": 6.4
+      "chaos": 3
     },
     "g-31-arc": {
       "terminids": {
@@ -2639,7 +2639,7 @@
         "sustain": 5.4,
         "selfDefense": 5.8
       },
-      "chaos": 4.8
+      "chaos": 7.2
     },
     "g-8-immolation": {
       "terminids": {
@@ -2666,7 +2666,7 @@
         "sustain": 5.4,
         "selfDefense": 4.2
       },
-      "chaos": 4.2
+      "chaos": 2.5
     },
     "g-109-urchin": {
       "terminids": {
@@ -2922,7 +2922,7 @@
         "sustain": 8,
         "selfDefense": 9.4
       },
-      "chaos": 2.5
+      "chaos": 2.4
     },
     "sh-32-shield-generator-pack": {
       "terminids": {
@@ -3036,7 +3036,7 @@
         "chaffClear": 8.4,
         "mediumKill": 6.8
       },
-      "chaos": 1.2
+      "chaos": 5
     },
     "ax-las-5-rover": {
       "terminids": {
@@ -3069,7 +3069,7 @@
         "chaffClear": 8.8,
         "mediumKill": 4.8
       },
-      "chaos": 2.2
+      "chaos": 2.5
     },
     "ax-tx-13-dog-breath": {
       "terminids": {
@@ -3096,7 +3096,7 @@
         "sustain": 8.6,
         "selfDefense": 7.4
       },
-      "chaos": 2.2
+      "chaos": 2.4
     },
     "ax-flam-75-hot-dog": {
       "terminids": {
@@ -3123,7 +3123,7 @@
         "sustain": 8.2,
         "selfDefense": 6.2
       },
-      "chaos": 7.6
+      "chaos": 2.6
     },
     "ax-arc-3-k-9": {
       "terminids": {
@@ -3150,7 +3150,7 @@
         "sustain": 8.6,
         "selfDefense": 6.2
       },
-      "chaos": 8
+      "chaos": 10
     },
     "b-100-portable-hellbomb": {
       "terminids": {
@@ -3177,7 +3177,7 @@
         "sustain": 4.2,
         "selfDefense": 2.2
       },
-      "chaos": 10
+      "chaos": 6
     },
     "eagle-500kg-bomb": {
       "terminids": {
@@ -3204,7 +3204,7 @@
         "sustain": 7.4,
         "selfDefense": 3
       },
-      "chaos": 4.5
+      "chaos": 3.2
     },
     "eagle-airstrike": {
       "terminids": {
@@ -3231,7 +3231,7 @@
         "sustain": 7.6,
         "selfDefense": 3
       },
-      "chaos": 3.2
+      "chaos": 2.8
     },
     "eagle-strafing-run": {
       "terminids": {
@@ -3312,7 +3312,7 @@
         "sustain": 8,
         "selfDefense": 3
       },
-      "chaos": 8.5
+      "chaos": 5
     },
     "eagle-napalm-airstrike": {
       "terminids": {
@@ -3339,7 +3339,7 @@
         "sustain": 7.6,
         "selfDefense": 3
       },
-      "chaos": 4.2
+      "chaos": 3
     },
     "eagle-gas-airstrike": {
       "terminids": {
@@ -3366,7 +3366,7 @@
         "sustain": 7.8,
         "selfDefense": 4.2
       },
-      "chaos": 2.5
+      "chaos": 2.4
     },
     "eagle-smoke-strike": {
       "terminids": {
@@ -3431,7 +3431,7 @@
         "sustain": 7.6,
         "selfDefense": 2.8
       },
-      "chaos": 3.5
+      "chaos": 2.5
     },
     "orbital-railcannon-strike": {
       "terminids": {
@@ -3512,7 +3512,7 @@
         "sustain": 8.2,
         "selfDefense": 4.4
       },
-      "chaos": 2
+      "chaos": 2.3
     },
     "orbital-gas-strike": {
       "terminids": {
@@ -3539,7 +3539,7 @@
         "sustain": 8.2,
         "selfDefense": 4.8
       },
-      "chaos": 2
+      "chaos": 2.4
     },
     "orbital-airburst-strike": {
       "terminids": {
@@ -3566,7 +3566,7 @@
         "sustain": 7.6,
         "selfDefense": 3.6
       },
-      "chaos": 7.4
+      "chaos": 3.2
     },
     "orbital-napalm-barrage": {
       "terminids": {
@@ -3593,7 +3593,7 @@
         "sustain": 4.4,
         "selfDefense": 3.4
       },
-      "chaos": 8.5
+      "chaos": 3.4
     },
     "orbital-120mm-he-barrage": {
       "terminids": {
@@ -3620,7 +3620,7 @@
         "sustain": 4.8,
         "selfDefense": 2.4
       },
-      "chaos": 8.5
+      "chaos": 3.2
     },
     "orbital-380mm-he-barrage": {
       "terminids": {
@@ -3647,7 +3647,7 @@
         "sustain": 4,
         "selfDefense": 2
       },
-      "chaos": 9.5
+      "chaos": 7
     },
     "orbital-walking-barrage": {
       "terminids": {
@@ -3674,7 +3674,7 @@
         "sustain": 4.2,
         "selfDefense": 2.4
       },
-      "chaos": 7.4
+      "chaos": 3
     },
     "orbital-ems-strike": {
       "terminids": {
@@ -3772,7 +3772,7 @@
         "chaffClear": 9,
         "mediumKill": 6.8
       },
-      "chaos": 1.2
+      "chaos": 5
     },
     "a-g-16-gatling-sentry": {
       "terminids": {
@@ -3805,7 +3805,7 @@
         "chaffClear": 9.4,
         "mediumKill": 7.2
       },
-      "chaos": 3.2
+      "chaos": 7
     },
     "a-ac-8-autocannon-sentry": {
       "terminids": {
@@ -3832,7 +3832,7 @@
         "sustain": 6.2,
         "selfDefense": 4.6
       },
-      "chaos": 2
+      "chaos": 3
     },
     "a-mls-4x-rocket-sentry": {
       "terminids": {
@@ -3859,7 +3859,7 @@
         "sustain": 6.2,
         "selfDefense": 4.8
       },
-      "chaos": 1.8
+      "chaos": 2.8
     },
     "a-arc-3-tesla-tower": {
       "terminids": {
@@ -3913,7 +3913,7 @@
         "sustain": 7.2,
         "selfDefense": 4.4
       },
-      "chaos": 4.6
+      "chaos": 2.6
     },
     "a-las-98-laser-sentry": {
       "terminids": {
@@ -3940,7 +3940,7 @@
         "sustain": 3.2,
         "selfDefense": 2
       },
-      "chaos": 1.8
+      "chaos": 2.4
     },
     "a-m-12-mortar-sentry": {
       "terminids": {
@@ -3967,7 +3967,7 @@
         "sustain": 5.8,
         "selfDefense": 2.4
       },
-      "chaos": 9
+      "chaos": 4.5
     },
     "a-gm-17-gas-mortar-sentry": {
       "terminids": {
@@ -3994,7 +3994,7 @@
         "sustain": 5.8,
         "selfDefense": 5.2
       },
-      "chaos": 7.2
+      "chaos": 2.8
     },
     "a-m-23-ems-mortar-sentry": {
       "terminids": {
@@ -4102,7 +4102,7 @@
         "sustain": 6.6,
         "selfDefense": 2.4
       },
-      "chaos": 2.4
+      "chaos": 1.5
     },
     "fx-12-shield-generator-relay": {
       "terminids": {
@@ -4210,7 +4210,7 @@
         "sustain": 6,
         "selfDefense": 2.6
       },
-      "chaos": 6.5
+      "chaos": 2.6
     },
     "md-17-anti-tank-mines": {
       "terminids": {
@@ -4237,7 +4237,7 @@
         "sustain": 6,
         "selfDefense": 2.6
       },
-      "chaos": 6.8
+      "chaos": 3.5
     },
     "gr-8-recoilless-rifle": {
       "terminids": {
@@ -4399,7 +4399,7 @@
         "sustain": 6.8,
         "selfDefense": 2.8
       },
-      "chaos": 4.8
+      "chaos": 4.2
     },
     "ms-11-solo-silo": {
       "terminids": {
@@ -4426,7 +4426,7 @@
         "sustain": 5.6,
         "selfDefense": 2.4
       },
-      "chaos": 4.8
+      "chaos": 3.8
     },
     "40-k-meltagun": {
       "terminids": {
@@ -4534,7 +4534,7 @@
         "sustain": 5,
         "selfDefense": 3.8
       },
-      "chaos": 2.2
+      "chaos": 1.5
     },
     "rs-422-railgun": {
       "terminids": {
@@ -4567,7 +4567,7 @@
         "chaffClear": 2.2,
         "mediumKill": 7.6
       },
-      "chaos": 2
+      "chaos": 1.5
     },
     "ac-8-autocannon": {
       "terminids": {
@@ -4834,7 +4834,7 @@
         "sustain": 6.2,
         "selfDefense": 3.6
       },
-      "chaos": 2.2
+      "chaos": 1.5
     },
     "gl-28-belt-fed-grenade-launcher": {
       "terminids": {
@@ -4861,7 +4861,7 @@
         "sustain": 6.4,
         "selfDefense": 3.8
       },
-      "chaos": 2.6
+      "chaos": 1.5
     },
     "gl-52-de-escalator": {
       "terminids": {
@@ -4888,7 +4888,7 @@
         "sustain": 6,
         "selfDefense": 5.4
       },
-      "chaos": 6
+      "chaos": 7.5
     },
     "flam-40-flamethrower": {
       "terminids": {
@@ -4915,7 +4915,7 @@
         "sustain": 6,
         "selfDefense": 5.6
       },
-      "chaos": 4.2
+      "chaos": 2.5
     },
     "b-flam-80-cremator": {
       "terminids": {
@@ -4942,7 +4942,7 @@
         "sustain": 6.4,
         "selfDefense": 4.8
       },
-      "chaos": 4.8
+      "chaos": 2.6
     },
     "eat-700-expendable-napalm": {
       "terminids": {
@@ -4969,7 +4969,7 @@
         "sustain": 7,
         "selfDefense": 4.4
       },
-      "chaos": 4.6
+      "chaos": 2.8
     },
     "rl-77-airburst-rocket-launcher": {
       "terminids": {
@@ -5056,7 +5056,7 @@
         "sustain": 5.2,
         "selfDefense": 2.4
       },
-      "chaos": 4.8
+      "chaos": 2.4
     },
     "arc-3-arc-thrower": {
       "terminids": {
@@ -5083,10 +5083,10 @@
         "sustain": 8.8,
         "selfDefense": 5.4
       },
-      "chaos": 5.2
+      "chaos": 7.5
     },
     "s-11-speargun": {
-      "chaos": 2.4,
+      "chaos": 2.3,
       "all": {
         "crowdClear": 4.8,
         "antiTank": 5.6,
@@ -5106,7 +5106,7 @@
       }
     },
     "tx-41-sterilizer": {
-      "chaos": 2.6,
+      "chaos": 2.4,
       "all": {
         "crowdClear": 0.6,
         "antiTank": 0.2,
@@ -5152,7 +5152,7 @@
       }
     },
     "cqc-20-breaching-hammer": {
-      "chaos": 2,
+      "chaos": 1.5,
       "all": {
         "crowdClear": 4.5,
         "antiTank": 7.4,
@@ -5198,7 +5198,7 @@
         "sustain": 2.8,
         "selfDefense": 3.4
       },
-      "chaos": 2.2
+      "chaos": 1.5
     },
     "exo-49-emancipator-exosuit": {
       "terminids": {
@@ -5225,7 +5225,7 @@
         "sustain": 3.2,
         "selfDefense": 3.4
       },
-      "chaos": 2.4
+      "chaos": 1.5
     },
     "exo-51-lumberer-exosuit": {
       "terminids": {
@@ -5252,7 +5252,7 @@
         "sustain": 3.2,
         "selfDefense": 3.4
       },
-      "chaos": 4.2
+      "chaos": 2.5
     },
     "exo-55-breakthrough-exosuit": {
       "terminids": {
@@ -5279,7 +5279,7 @@
         "sustain": 3.2,
         "selfDefense": 3.4
       },
-      "chaos": 2
+      "chaos": 1.5
     },
     "m-102-gunner-frv": {
       "terminids": {
@@ -5306,7 +5306,7 @@
         "sustain": 5.4,
         "selfDefense": 5.2
       },
-      "chaos": 2.5
+      "chaos": 2.3
     },
     "m-103-supply-frv": {
       "terminids": {
@@ -5360,7 +5360,7 @@
         "sustain": 5.4,
         "selfDefense": 5.2
       },
-      "chaos": 5.2
+      "chaos": 3
     },
     "td-110-maelstrom": {
       "terminids": {
@@ -5387,7 +5387,7 @@
         "sustain": 3.2,
         "selfDefense": 4.6
       },
-      "chaos": 2.5
+      "chaos": 2.3
     },
     "td-220-bastion-mk-xvi": {
       "terminids": {
@@ -5414,7 +5414,7 @@
         "sustain": 3.2,
         "selfDefense": 4.4
       },
-      "chaos": 4.2
+      "chaos": 3.2
     }
   }
 }

@@ -970,23 +970,53 @@ def _compute_chaos(item: dict, elements: list[str]) -> float:
     item_id = item.get("id") or ""
     traits = set(item.get("traitIds") or [])
     text = f"{item_id} {item.get('name', '')}".lower()
-    max_radius = max(((a.get("area") or {}).get("outerRadiusM") or 0) for a in (item.get("attacks") or [{}]))
+    attacks = item.get("attacks") or [{}]
+    max_inner = max(((a.get("area") or {}).get("innerRadiusM") or 0) for a in attacks)
+    max_outer = max(((a.get("area") or {}).get("outerRadiusM") or 0) for a in attacks)
+    # Prone reduces outer-radius blast damage by 90%, so inner lethal radius dominates.
+    eff_radius = max_inner + max(0.0, max_outer - max_inner) * 0.25
 
     chaos = 0.0
-    if "380" in text or "hellbomb" in text:
-        chaos = 9.5
-    elif "120" in text or "napalm-barrage" in text or "airburst" in text or "cluster" in text or "mortar" in text or "tesla" in text:
-        chaos = 8.5
-    elif "mine" in text or "walking-barrage" in text:
-        chaos = 7.5
-    elif "arc" in elements:
-        chaos = 5.5 if item.get("kind") else 3.8
-    elif "fire" in elements:
-        chaos = 3.8 if item.get("kind") else 2.2
+    if "arc" in elements:
+        if "k-9" in text:
+            chaos = 10.0
+        elif "tesla" in text:
+            chaos = 8.8
+        else:
+            chaos = 7.5 if item.get("kind") else 7.0
+    elif "airburst" in text and "rocket" in text:
+        chaos = 9.2
+    elif "380" in text:
+        chaos = 7.0
+    elif "hellbomb" in text:
+        chaos = 6.0
+    elif "gatling-sentry" in text:
+        chaos = 7.0
+    elif "machine-gun-sentry" in text:
+        chaos = 5.0
+    elif "cluster" in text:
+        chaos = 5.0
+    elif "mortar" in text and "gas" not in elements and "ems" not in text:
+        chaos = 4.5
+    elif "mine" in text and item.get("kind") == "emplacement":
+        if "anti-tank" in text:
+            chaos = 3.5
+        elif "gas" in elements:
+            chaos = 2.6
+        else:
+            chaos = 7.8
+    elif item.get("kind") == "orbital" and ("barrage" in text or "airburst" in text):
+        chaos = 3.2
     elif "gas" in elements:
-        chaos = 2.5 if item.get("kind") else 1.5
-    elif max_radius >= 5.0:
-        chaos = min(5.0, (max_radius - 4.0) * 0.65)
+        chaos = 2.4 if item.get("kind") else 2.3
+    elif "fire" in elements:
+        chaos = 2.6 if item.get("kind") else 2.4
+    elif max_inner >= 8.0:
+        chaos = 3.8
+    elif max_inner >= 4.0:
+        chaos = min(3.8, 2.2 + (eff_radius - 4.0) * 0.4)
+    elif max_outer >= 5.0:
+        chaos = 1.5
 
     if "stun" in traits or "ems" in text or "smoke" in text or "shield" in text:
         chaos = min(chaos, 1.0)

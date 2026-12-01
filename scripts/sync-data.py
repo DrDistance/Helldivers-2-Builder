@@ -442,16 +442,23 @@ def compute_weapon_radar_and_chaos(item: dict, pen: str, demo: dict, elements: l
         if has_aoe and max_radius >= 5.0:
             mob -= 1.0
 
-    # chaos
+    # chaos (inner lethal radius dominates because prone reduces outer blast damage by 90%)
+    max_inner = max(
+        ((a.get("area") or {}).get("innerRadiusM") or 0)
+        for a in (item.get("attacks") or [{}])
+    )
+    eff_radius = max_inner + max(0.0, max_radius - max_inner) * 0.25
     chaos = 0.0
-    if has_aoe and max_radius >= 5.0:
-        chaos += min(5.0, (max_radius - 4.0) * 0.65)
     if "arc" in elements:
-        chaos += 3.5
-    if "fire" in elements:
-        chaos += 2.2
-    if "gas" in elements:
-        chaos += 1.5
+        chaos = 7.0
+    elif "fire" in elements:
+        chaos = 2.4
+    elif "gas" in elements:
+        chaos = 2.3
+    elif has_aoe and max_inner >= 4.0:
+        chaos = min(3.8, 2.2 + (eff_radius - 4.0) * 0.4)
+    elif has_aoe and max_radius >= 5.0:
+        chaos = 1.5
     if "stun" in traits or "smoke" in item.get("id", ""):
         chaos = min(chaos, 1.0)
 
@@ -609,22 +616,40 @@ def compute_stratagem_radar_and_chaos(item: dict, pen: str, demo: dict, elements
     else:
         mob = 5.2
 
-    # chaos
+    # chaos (inner lethal radius dominates)
+    max_inner = max(
+        ((a.get("area") or {}).get("innerRadiusM") or 0)
+        for a in (item.get("attacks") or [{}])
+    )
     chaos = 0.0
-    if "380" in text or "hellbomb" in text:
-        chaos = 9.5
-    elif "120" in text or "napalm-barrage" in text or "airburst" in text or "cluster" in text or "mortar" in text or "tesla" in text:
-        chaos = 8.5
-    elif "mine" in text or "walking-barrage" in text:
-        chaos = 7.5
-    elif "arc" in elements:
-        chaos += 5.5
-    elif "fire" in elements:
-        chaos += 4.0
+    if "arc" in elements:
+        chaos = 10.0 if "k-9" in text else (8.8 if "tesla" in text else 7.5)
+    elif "airburst" in text and "rocket" in text:
+        chaos = 9.2
+    elif "380" in text:
+        chaos = 7.0
+    elif "hellbomb" in text:
+        chaos = 6.0
+    elif "gatling-sentry" in text:
+        chaos = 7.0
+    elif "machine-gun-sentry" in text:
+        chaos = 5.0
+    elif "cluster" in text:
+        chaos = 5.0
+    elif "mortar" in text and "gas" not in elements and "ems" not in text:
+        chaos = 4.5
+    elif "mine" in text and item.get("kind") == "emplacement":
+        chaos = 3.5 if "anti-tank" in text else (2.6 if "gas" in elements else 7.8)
+    elif item.get("kind") == "orbital" and ("barrage" in text or "airburst" in text):
+        chaos = 3.2
     elif "gas" in elements:
-        chaos += 2.5
+        chaos = 2.4
+    elif "fire" in elements:
+        chaos = 2.6
+    elif has_aoe and max_inner >= 8.0:
+        chaos = 3.8
     elif has_aoe and max_radius >= 10.0:
-        chaos += 3.5
+        chaos = 2.5
     if "stun" in traits or "ems" in text or "smoke" in text or "shield" in text:
         chaos = min(chaos, 1.0)
 

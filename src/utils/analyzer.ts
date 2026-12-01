@@ -47,6 +47,8 @@ export type SynergyCode =
 
 export type LoadoutTier = 'shen' | 'hang' | 'zhong' | 'yong' | 'lao' | 'luan';
 
+export const CHAOS_PENALTY_START = 30;
+
 export const SMOKE_IDS = new Set([
   'g-3-smoke',
   'g-89-smokescreen',
@@ -878,8 +880,10 @@ export function analyzeLoadout(
     );
   }
 
-  if (chaosScore >= 40 && config.weightChaosIntoToxicity > 0) {
-    const chaosTox = Math.round((chaosScore - 28) * config.weightChaosIntoToxicity);
+  if (chaosScore > CHAOS_PENALTY_START && config.weightChaosIntoToxicity > 0) {
+    const chaosTox = Math.round(
+      (chaosScore - CHAOS_PENALTY_START) * config.weightChaosIntoToxicity
+    );
     addTox('chaos_tox', '高混乱度折算', 'Chaos/TK factor', chaosTox);
   }
 
@@ -1086,6 +1090,16 @@ export function analyzeLoadout(
       );
       combatRaw = memeCeiling;
     }
+  }
+
+  if (chaosScore > CHAOS_PENALTY_START) {
+    const chaosPen = -Math.round(Math.min(20, (chaosScore - CHAOS_PENALTY_START) * 0.3));
+    addCombat(
+      'chaos_penalty',
+      `高混乱/友伤扣分 (混乱度 ${chaosScore})`,
+      `High chaos/TK penalty (chaos ${chaosScore})`,
+      chaosPen
+    );
   }
 
   const combatScore = clamp(Math.round(combatRaw), 0, 100);

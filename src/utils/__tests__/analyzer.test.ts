@@ -471,4 +471,52 @@ describe('analyzer', () => {
     });
     expect(doubleSmoke.tier).toBe('hang');
   });
+
+  it('applies calibrated chaos ratings and continuous linear penalties above 30', () => {
+    expect(stratagemById.get('ax-arc-3-k-9')!.capabilities.chaos).toBe(10);
+    expect(stratagemById.get('arc-3-arc-thrower')!.capabilities.chaos).toBeGreaterThanOrEqual(7);
+    expect(weaponById.get('arc-12-blitzer')!.capabilities.chaos).toBeGreaterThanOrEqual(7);
+    expect(weaponById.get('g-31-arc')!.capabilities.chaos).toBeGreaterThanOrEqual(7);
+    expect(stratagemById.get('b-100-portable-hellbomb')!.capabilities.chaos).toBe(6);
+    expect(stratagemById.get('rl-77-airburst-rocket-launcher')!.capabilities.chaos).toBe(9.2);
+    expect(stratagemById.get('a-g-16-gatling-sentry')!.capabilities.chaos).toBe(7);
+    expect(stratagemById.get('a-mg-43-machine-gun-sentry')!.capabilities.chaos).toBe(5);
+    expect(stratagemById.get('ax-ar-23-guard-dog')!.capabilities.chaos).toBe(5);
+    expect(stratagemById.get('orbital-380mm-he-barrage')!.capabilities.chaos).toBe(7);
+    expect(stratagemById.get('eagle-cluster-bomb')!.capabilities.chaos).toBe(5);
+    expect(stratagemById.get('orbital-120mm-he-barrage')!.capabilities.chaos).toBe(3.2);
+    expect(stratagemById.get('md-8-gas-mines')!.capabilities.chaos).toBe(2.6);
+
+    expect(weaponById.get('ted-63-dynamite')!.capabilities.chaos).toBeGreaterThan(
+      weaponById.get('g-60-anti-tank-seeker')!.capabilities.chaos
+    );
+    expect(weaponById.get('g-60-anti-tank-seeker')!.capabilities.chaos).toBeGreaterThan(
+      weaponById.get('gp-20-ultimatum')!.capabilities.chaos
+    );
+    expect(weaponById.get('r-36-eruptor')!.capabilities.chaos).toBe(1.5);
+    expect(weaponById.get('g-6-frag')!.capabilities.chaos).toBe(1.5);
+
+    const base = createStarterPresets()[1];
+    const safeRes = analyzeLoadout({
+      ...base,
+      stratagemIds: ['eagle-airstrike', 'orbital-laser', 'gr-8-recoilless-rifle', 'a-mls-4x-rocket-sentry'],
+    });
+    expect(safeRes.chaosScore).toBeLessThanOrEqual(30);
+    expect(safeRes.combatBreakdown.some((b) => b.key === 'chaos_penalty')).toBe(false);
+    expect(safeRes.toxicityBreakdown.some((b) => b.key === 'chaos_tox')).toBe(false);
+
+    const midChaosRes = analyzeLoadout({
+      ...base,
+      stratagemIds: ['orbital-380mm-he-barrage', 'eagle-cluster-bomb', 'gr-8-recoilless-rifle', 'b-1-supply-pack'],
+    });
+    const highChaosRes = analyzeLoadout({
+      ...base,
+      stratagemIds: ['orbital-380mm-he-barrage', 'eagle-cluster-bomb', 'ax-arc-3-k-9', 'a-g-16-gatling-sentry'],
+    });
+    const midPen = midChaosRes.combatBreakdown.find((b) => b.key === 'chaos_penalty')?.delta ?? 0;
+    const highPen = highChaosRes.combatBreakdown.find((b) => b.key === 'chaos_penalty')?.delta ?? 0;
+    expect(midPen).toBeLessThan(0);
+    expect(highPen).toBeLessThan(midPen);
+    expect(highPen).toBeGreaterThanOrEqual(-20);
+  });
 });

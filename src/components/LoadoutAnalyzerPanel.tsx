@@ -21,7 +21,12 @@ import {
 } from '../data/catalog';
 import { UI_TEXT, type Lang } from '../i18n/ui';
 import type { Loadout, SlotKey } from '../types/loadout';
-import { analyzeLoadout, getItemDisplayTier, type WarningCode } from '../utils/analyzer';
+import {
+  analyzeLoadout,
+  CHAOS_PENALTY_START,
+  getItemDisplayTier,
+  type WarningCode,
+} from '../utils/analyzer';
 import { ANALYZER_PRESETS, getDefaultAnalyzerConfig, type AnalyzerConfig } from '../utils/storage';
 import { RadarChart } from './RadarChart';
 import { TIER_BADGE_STYLES } from './tierStyles';
@@ -145,7 +150,7 @@ export function LoadoutAnalyzerPanel({
   const chaosColor =
     analysis.chaosScore >= activeConfig.chaosStampThreshold
       ? 'bg-hd-orange'
-      : analysis.chaosScore >= 35
+      : analysis.chaosScore > CHAOS_PENALTY_START
         ? 'bg-hd-yellow'
         : 'bg-hd-blue';
 
