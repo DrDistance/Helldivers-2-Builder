@@ -166,7 +166,13 @@ export function MobileTabBar(props: HeaderProps) {
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
-          const color = isActive ? (tab.hazard ? 'text-hd-hazard' : 'text-hd-yellow') : 'text-gray-400';
+          const color = isActive
+            ? tab.hazard
+              ? 'text-hd-hazard'
+              : tab.dev
+                ? 'text-emerald-400'
+                : 'text-hd-yellow'
+            : 'text-gray-400';
           return (
             <button
               key={tab.id}
@@ -176,7 +182,11 @@ export function MobileTabBar(props: HeaderProps) {
               className={`relative flex flex-col items-center justify-center gap-0.5 h-14 text-[11px] cursor-pointer ${color}`}
             >
               {isActive && (
-                <span className={`absolute top-0 inset-x-6 h-0.5 rounded-b ${tab.hazard ? 'bg-hd-hazard' : 'bg-hd-yellow'}`} />
+                <span
+                  className={`absolute top-0 inset-x-6 h-0.5 rounded-b ${
+                    tab.hazard ? 'bg-hd-hazard' : tab.dev ? 'bg-emerald-400' : 'bg-hd-yellow'
+                  }`}
+                />
               )}
               <span className="relative">
                 <Icon className="w-5 h-5" />

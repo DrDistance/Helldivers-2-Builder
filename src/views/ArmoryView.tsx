@@ -32,6 +32,7 @@ import {
 } from '../utils/codec';
 import { exportLoadoutCardPng } from '../utils/exportCard';
 import { getArmoryCategory, type AnalyzerConfig } from '../utils/storage';
+import { getModifierMeta, getSubfactionMeta, normalizeModifiers, normalizeSubfaction } from '../utils/subfactions';
 import { LoadoutCardCompact } from '../components/LoadoutCardCompact';
 import { TIER_BADGE_STYLES } from '../components/tierStyles';
 import { copyAndToast, type ToastFn } from '../components/Toast';
@@ -101,7 +102,18 @@ export function ArmoryView({
       if (favOnly && !item.favorite) return false;
       if (frontFilter !== 'all' && item.front !== frontFilter) return false;
       if (!q) return true;
-      return item.name.toLowerCase().includes(q) || (item.note || '').toLowerCase().includes(q);
+      const sf = normalizeSubfaction(item.front, item.subfaction);
+      const sfMeta = sf !== 'standard' ? getSubfactionMeta(sf) : undefined;
+      const modMatch = normalizeModifiers(item.front, item.modifiers).some((m) => {
+        const meta = getModifierMeta(m);
+        return meta && (meta.labelZh.toLowerCase().includes(q) || meta.labelEn.toLowerCase().includes(q));
+      });
+      return (
+        item.name.toLowerCase().includes(q) ||
+        (item.note || '').toLowerCase().includes(q) ||
+        Boolean(sfMeta && (sfMeta.labelZh.toLowerCase().includes(q) || sfMeta.labelEn.toLowerCase().includes(q))) ||
+        modMatch
+      );
     });
   }, [activeList, favOnly, frontFilter, query]);
 
@@ -381,6 +393,32 @@ export function ArmoryView({
                           <FrontIcon front={item.front} className="w-3 h-3" />
                           {t.fronts[item.front]}
                         </span>
+                        {(() => {
+                          const sf = normalizeSubfaction(item.front, item.subfaction);
+                          const sfMeta = sf !== 'standard' ? getSubfactionMeta(sf) : undefined;
+                          const mods = normalizeModifiers(item.front, item.modifiers);
+                          return (
+                            <>
+                              {sfMeta && (
+                                <span className="px-2 py-0.5 rounded bg-hd-yellow/15 border border-hd-yellow/40 text-xs text-hd-yellow">
+                                  {lang === 'zh' ? sfMeta.labelZh : sfMeta.labelEn}
+                                </span>
+                              )}
+                              {mods.map((m) => {
+                                const meta = getModifierMeta(m);
+                                if (!meta) return null;
+                                return (
+                                  <span
+                                    key={m}
+                                    className="px-2 py-0.5 rounded bg-hd-blue/15 border border-hd-blue/40 text-xs text-hd-blue"
+                                  >
+                                    {lang === 'zh' ? meta.labelZh : meta.labelEn}
+                                  </span>
+                                );
+                              })}
+                            </>
+                          );
+                        })()}
                         {toxicity !== undefined && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-hd-hazard/20 border border-hd-hazard/60 text-xs font-mono-tech text-amber-200">
                             <Biohazard className="w-3 h-3" />

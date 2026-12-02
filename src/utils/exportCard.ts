@@ -9,6 +9,7 @@ import {
 } from '../data/catalog';
 import { UI_TEXT, type Lang } from '../i18n/ui';
 import type { Loadout } from '../types/loadout';
+import { getModifierMeta, getSubfactionMeta, normalizeModifiers, normalizeSubfaction } from './subfactions';
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
@@ -83,9 +84,23 @@ export async function exportLoadoutCardPng(
   ctx.fillStyle = '#9CA3AF';
   ctx.font = '18px "JetBrains Mono", "Noto Sans SC", monospace';
   const frontLabel = t.fronts[loadout.front];
+  const sf = normalizeSubfaction(loadout.front, loadout.subfaction);
+  const sfMeta = sf !== 'standard' ? getSubfactionMeta(sf) : undefined;
+  const modLabels = normalizeModifiers(loadout.front, loadout.modifiers)
+    .map((m) => {
+      const meta = getModifierMeta(m);
+      return meta ? (lang === 'zh' ? meta.labelZh : meta.labelEn) : '';
+    })
+    .filter(Boolean);
+  const contextParts = [
+    frontLabel,
+    sfMeta ? (lang === 'zh' ? sfMeta.labelZh : sfMeta.labelEn) : '',
+    modLabels.length > 0 ? modLabels.join(' / ') : '',
+  ].filter(Boolean);
+  const contextLabel = contextParts.join(' · ');
   const metaLine = extra?.author
-    ? `${frontLabel}  •  ${t.poison.authorLabelReveal}: ${extra.author}`
-    : `${frontLabel}  •  HELLDIVERS 2`;
+    ? `${contextLabel}  •  ${t.poison.authorLabelReveal}: ${extra.author}`
+    : `${contextLabel}  •  HELLDIVERS 2`;
   ctx.fillText(metaLine, 48, 106);
 
   if (extra?.isBoomerang) {

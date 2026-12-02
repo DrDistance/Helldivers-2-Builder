@@ -22,19 +22,25 @@ import {
   type FrontSimMap,
 } from '../data/catalog';
 import { UI_TEXT, type Lang } from '../i18n/ui';
-import type { Loadout, SlotKey } from '../types/loadout';
+import type { Loadout, MissionModifierId, SlotKey, SubfactionId } from '../types/loadout';
 import {
   analyzeLoadout,
   CHAOS_PENALTY_START,
   getItemDisplayTier,
   type WarningCode,
 } from '../utils/analyzer';
-import { getModifierMeta, getSubfactionMeta } from '../utils/subfactions';
+import {
+  getModifierMeta,
+  getSubfactionMeta,
+  MODIFIERS_BY_FRONT,
+  normalizeModifiers,
+  normalizeSubfaction,
+  SUBFACTIONS_BY_FRONT,
+} from '../utils/subfactions';
 import { ANALYZER_PRESETS, getDefaultAnalyzerConfig, type AnalyzerConfig } from '../utils/storage';
 import { RadarChart } from './RadarChart';
 import { TIER_BADGE_STYLES } from './tierStyles';
-import { Chip, Segmented } from './ui';
-import { FRONT_ICONS } from './ui';
+import { Button, Chip, FRONT_ICONS, Segmented } from './ui';
 
 interface LoadoutAnalyzerPanelProps {
   loadout: Loadout;
@@ -45,9 +51,23 @@ interface LoadoutAnalyzerPanelProps {
   inspectedSlot?: SlotKey | 'whole';
   onChangeInspectedSlot?: (slot: SlotKey | 'whole') => void;
   onOpenInDev?: (target: { collection: 'weapons' | 'stratagems'; id: string; front: CombatFront }) => void;
+  onChangeContext?: (patch: {
+    front?: CombatFront;
+    subfaction?: SubfactionId;
+    modifiers?: MissionModifierId[];
+  }) => void;
 }
 
 const COMBAT_FRONTS: CombatFront[] = ['terminids', 'automatons', 'illuminate'];
+const CRITICAL_BASE_WARNINGS = new Set<WarningCode>([
+  'duplicate_stratagem',
+  'multiple_exosuits',
+  'backpack_conflict',
+  'multiple_support_weapons',
+  'no_anti_tank',
+  'no_demolition',
+  'incomplete',
+]);
 
 type InspectableItem = {
   id: string;
@@ -68,6 +88,7 @@ export function LoadoutAnalyzerPanel({
   inspectedSlot: controlledSlot,
   onChangeInspectedSlot,
   onOpenInDev,
+  onChangeContext,
 }: LoadoutAnalyzerPanelProps) {
   const t = UI_TEXT[lang];
   const activeConfig = config ?? getDefaultAnalyzerConfig();
@@ -76,6 +97,11 @@ export function LoadoutAnalyzerPanel({
   const [internalSlot, setInternalSlot] = useState<SlotKey | 'whole'>('whole');
   // Manual front override is only valid while the loadout's own front tag is unchanged.
   const [manualFront, setManualFront] = useState<{ front: CombatFront; base: string } | null>(null);
+  const [previewContext, setPreviewContext] = useState<{
+    front: CombatFront;
+    subfaction: SubfactionId;
+    modifiers: MissionModifierId[];
+  } | null>(null);
 
   const activeSlot = controlledSlot ?? internalSlot;
   const setActiveSlot = (s: SlotKey | 'whole') => {
@@ -103,8 +129,50 @@ export function LoadoutAnalyzerPanel({
   const ownFront: CombatFront | null = loadout.front === 'any' ? null : loadout.front;
   const effectiveFront: CombatFront =
     manualFront && manualFront.base === loadout.front ? manualFront.front : (ownFront ?? weakestFront);
+  const isMatchingOwnFront = ownFront !== null && effectiveFront === ownFront;
+  const isPreviewingOtherFront = ownFront !== null && effectiveFront !== ownFront;
+  const evalSubfaction = isMatchingOwnFront
+    ? normalizeSubfaction(effectiveFront, loadout.subfaction)
+    : previewContext?.front === effectiveFront
+      ? normalizeSubfaction(effectiveFront, previewContext.subfaction)
+      : 'standard';
+  const evalModifiers = isMatchingOwnFront
+    ? normalizeModifiers(effectiveFront, loadout.modifiers)
+    : previewContext?.front === effectiveFront
+      ? normalizeModifiers(effectiveFront, previewContext.modifiers)
+      : [];
 
-  const analysis = analyzeLoadout({ ...loadout, front: effectiveFront }, activeConfig);
+  const analysis = analyzeLoadout(
+    { ...loadout, front: effectiveFront, subfaction: evalSubfaction, modifiers: evalModifiers },
+    activeConfig
+  );
+
+  const handleSelectSubfaction = (sfId: SubfactionId) => {
+    if (isMatchingOwnFront && onChangeContext) {
+      onChangeContext({ subfaction: sfId });
+    } else {
+      setPreviewContext({
+        front: effectiveFront,
+        subfaction: sfId,
+        modifiers: evalModifiers,
+      });
+    }
+  };
+
+  const handleToggleModifier = (modId: MissionModifierId) => {
+    const next = evalModifiers.includes(modId)
+      ? evalModifiers.filter((x) => x !== modId)
+      : [...evalModifiers, modId];
+    if (isMatchingOwnFront && onChangeContext) {
+      onChangeContext({ modifiers: next });
+    } else {
+      setPreviewContext({
+        front: effectiveFront,
+        subfaction: evalSubfaction,
+        modifiers: next,
+      });
+    }
+  };
 
   /* ----------------------------- inspectables ----------------------------- */
   const inspectableChips: Array<{ slot: SlotKey; label: string; item: InspectableItem; isStrat: boolean }> = [];
@@ -164,13 +232,17 @@ export function LoadoutAnalyzerPanel({
     onChangeConfig({ ...activeConfig, presetId: 'custom', [key]: value });
   };
 
-  const allWarningEntries = [
-    ...analysis.contextWarnings.map((cw) => ({
-      key: cw.key,
-      text: lang === 'zh' ? cw.labelZh : cw.labelEn,
-    })),
-    ...analysis.warnings.map((w) => ({ key: w, text: warnText[w] })),
-  ];
+  const criticalBaseWarnings = analysis.warnings
+    .filter((w) => CRITICAL_BASE_WARNINGS.has(w))
+    .map((w) => ({ key: w, text: warnText[w] }));
+  const contextWarningEntries = analysis.contextWarnings.map((cw) => ({
+    key: cw.key,
+    text: lang === 'zh' ? cw.labelZh : cw.labelEn,
+  }));
+  const otherBaseWarnings = analysis.warnings
+    .filter((w) => !CRITICAL_BASE_WARNINGS.has(w))
+    .map((w) => ({ key: w, text: warnText[w] }));
+  const allWarningEntries = [...criticalBaseWarnings, ...contextWarningEntries, ...otherBaseWarnings];
   const topWarnings = allWarningEntries.slice(0, compact ? 1 : 2);
   const restWarnings = allWarningEntries.slice(topWarnings.length);
 
@@ -224,24 +296,9 @@ export function LoadoutAnalyzerPanel({
       {/* Header: title | front switcher | score + stamp */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         {!compact && (
-          <h3 className="font-tactical font-semibold text-sm uppercase tracking-wider text-hd-yellow flex items-center gap-1.5">
-            <ShieldAlert className="w-4 h-4" />
+          <h3 className="font-tactical font-semibold text-sm uppercase tracking-wider text-hd-yellow flex items-center gap-1.5 shrink-0">
+            <ShieldAlert className="w-4 h-4 shrink-0" />
             {t.analyzer.title}
-            {analysis.subfaction !== 'standard' && (
-              <span className="ml-1 px-1.5 py-0.5 rounded text-[11px] font-sans font-medium bg-hd-yellow/15 border border-hd-yellow/40 text-hd-yellow">
-                {lang === 'zh'
-                  ? getSubfactionMeta(analysis.subfaction)?.labelZh
-                  : getSubfactionMeta(analysis.subfaction)?.labelEn}
-              </span>
-            )}
-            {analysis.modifiers.map((m) => (
-              <span
-                key={m}
-                className="px-1.5 py-0.5 rounded text-[11px] font-sans font-medium bg-hd-blue/15 border border-hd-blue/40 text-hd-blue"
-              >
-                {lang === 'zh' ? getModifierMeta(m)?.labelZh : getModifierMeta(m)?.labelEn}
-              </span>
-            ))}
           </h3>
         )}
         {frontSwitcher}
@@ -256,6 +313,125 @@ export function LoadoutAnalyzerPanel({
         </div>
       </div>
 
+      {/* Assessment context strip (subfaction & mission modifiers) */}
+      {!compact ? (
+        <div className="rounded bg-hd-bg/60 border border-hd-border/70 px-2.5 py-2 space-y-1.5">
+          {isPreviewingOtherFront && (
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-hd-border/60 text-xs">
+              <span className="text-amber-300">
+                {t.analyzer.previewOverrideHint(t.fronts[effectiveFront])}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setManualFront(null);
+                  setPreviewContext(null);
+                }}
+                className="text-xs text-hd-blue hover:underline cursor-pointer"
+              >
+                {t.analyzer.resetPreviewFront}
+              </button>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-medium text-gray-400 w-9 shrink-0">
+              {t.analyzer.contextSubfactionShort}
+            </span>
+            {SUBFACTIONS_BY_FRONT[effectiveFront].map((sf) => {
+              const active = evalSubfaction === sf.id;
+              const label = lang === 'zh' ? sf.labelZh : sf.labelEn;
+              const interactive = Boolean(onChangeContext) || !isMatchingOwnFront;
+              if (!interactive) {
+                if (!active) return null;
+                return (
+                  <span
+                    key={sf.id}
+                    className="px-2 py-0.5 rounded border text-xs bg-hd-yellow/15 border-hd-yellow/50 text-hd-yellow font-medium"
+                  >
+                    {label}
+                  </span>
+                );
+              }
+              return (
+                <button
+                  key={sf.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => handleSelectSubfaction(sf.id)}
+                  className={`px-2 py-0.5 rounded border text-xs transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-hd-yellow border-hd-yellow text-hd-bg font-semibold'
+                      : 'bg-hd-surface border-hd-border text-gray-300 hover:border-gray-500 hover:text-white'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
+          {MODIFIERS_BY_FRONT[effectiveFront].length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-medium text-gray-400 w-9 shrink-0">
+                {t.analyzer.contextModifiersShort}
+              </span>
+              {MODIFIERS_BY_FRONT[effectiveFront].map((mod) => {
+                const active = evalModifiers.includes(mod.id);
+                const label = lang === 'zh' ? mod.labelZh : mod.labelEn;
+                const interactive = Boolean(onChangeContext) || !isMatchingOwnFront;
+                if (!interactive) {
+                  if (!active) return null;
+                  return (
+                    <span
+                      key={mod.id}
+                      className="px-2 py-0.5 rounded border text-xs bg-hd-blue/15 border-hd-blue/50 text-hd-blue font-medium"
+                    >
+                      {label}
+                    </span>
+                  );
+                }
+                return (
+                  <button
+                    key={mod.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => handleToggleModifier(mod.id)}
+                    className={`px-2 py-0.5 rounded border text-xs transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-hd-blue/15 border-hd-blue text-hd-blue font-medium'
+                        : 'bg-hd-surface border-hd-border text-gray-300 hover:border-gray-500 hover:text-white'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      ) : (
+        (analysis.subfaction !== 'standard' || analysis.modifiers.length > 0) && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {analysis.subfaction !== 'standard' && (
+              <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-hd-yellow/15 border border-hd-yellow/40 text-hd-yellow">
+                {lang === 'zh'
+                  ? getSubfactionMeta(analysis.subfaction)?.labelZh
+                  : getSubfactionMeta(analysis.subfaction)?.labelEn}
+              </span>
+            )}
+            {analysis.modifiers.map((m) => (
+              <span
+                key={m}
+                className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-hd-blue/15 border border-hd-blue/40 text-hd-blue"
+              >
+                {lang === 'zh' ? getModifierMeta(m)?.labelZh : getModifierMeta(m)?.labelEn}
+              </span>
+            ))}
+          </div>
+        )
+      )}
+
       {/* Single-item inspector chips */}
       {!compact && inspectableChips.length > 0 && (
         <div className="flex gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 sm:flex-wrap sm:overflow-visible">
@@ -267,7 +443,6 @@ export function LoadoutAnalyzerPanel({
             return (
               <Chip
                 key={c.slot}
-                tone="multi"
                 selected={active}
                 title={getItemName(c.isStrat ? 'stratagems' : 'weapons', c.item, lang)}
                 onClick={() => setActiveSlot(active ? 'whole' : c.slot)}
@@ -289,7 +464,7 @@ export function LoadoutAnalyzerPanel({
                   front: effectiveFront,
                 })
               }
-              className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono-tech bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+              className="shrink-0 inline-flex items-center gap-1 min-h-8 px-2.5 py-1 rounded text-xs font-mono-tech bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
             >
               <Wrench className="w-3 h-3" />
               {lang === 'zh' ? '调参' : 'Tune'}
@@ -404,25 +579,24 @@ export function LoadoutAnalyzerPanel({
       {!compact && (
         <div className="pt-2 border-t border-hd-border/80 space-y-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
+            <Button
+              size="sm"
+              icon={showDetails ? ChevronUp : ChevronDown}
               aria-expanded={showDetails}
               onClick={() => setShowDetails((v) => !v)}
-              className="inline-flex items-center gap-1 min-h-8 px-2.5 rounded bg-hd-bg border border-hd-border hover:border-gray-400 text-xs text-gray-300 cursor-pointer"
             >
-              {showDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               {showDetails ? t.analyzer.lessDetails : t.analyzer.moreDetails}
-            </button>
+            </Button>
             {onChangeConfig && (
-              <button
-                type="button"
+              <Button
+                size="sm"
+                icon={SlidersHorizontal}
+                iconClassName="text-hd-yellow"
                 aria-expanded={showCustomize}
                 onClick={() => setShowCustomize((v) => !v)}
-                className="inline-flex items-center gap-1 min-h-8 px-2.5 rounded bg-hd-bg border border-hd-border hover:border-hd-yellow text-xs text-gray-300 cursor-pointer"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-hd-yellow" />
                 {t.analyzer.customizeToggle}
-              </button>
+              </Button>
             )}
           </div>
 
@@ -517,14 +691,14 @@ export function LoadoutAnalyzerPanel({
                     {p.label}
                   </Chip>
                 ))}
-                <button
-                  type="button"
+                <Button
+                  size="sm"
+                  icon={RotateCcw}
                   onClick={() => onChangeConfig(getDefaultAnalyzerConfig())}
-                  className="inline-flex items-center gap-1 min-h-8 px-2 rounded bg-hd-surface border border-hd-border text-gray-300 hover:text-white cursor-pointer ml-auto"
+                  className="ml-auto"
                 >
-                  <RotateCcw className="w-3 h-3" />
                   {t.analyzer.resetRules}
-                </button>
+                </Button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

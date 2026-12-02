@@ -48,7 +48,8 @@ import { getUnownedSlots, randomizeLoadout, rollSingleReplacementSlot } from '..
 import { LoadoutAnalyzerPanel } from '../components/LoadoutAnalyzerPanel';
 import { LoadoutCardCompact } from '../components/LoadoutCardCompact';
 import { copyAndToast, type ToastFn } from '../components/Toast';
-import { Button, Chip, EmptyState, IconButton, Panel, Toggle } from '../components/ui';
+import { Button, Chip, EmptyState, FrontIcon, IconButton, Panel, Toggle } from '../components/ui';
+import { getModifierMeta, getSubfactionMeta, normalizeModifiers, normalizeSubfaction } from '../utils/subfactions';
 
 interface PoisonDraftViewProps {
   lang: Lang;
@@ -774,6 +775,36 @@ export function PoisonDraftView({
                         <div className="min-w-0">
                           <div className="text-xs font-mono-tech text-hd-blue">{a.playerName}</div>
                           <h4 className="font-tactical font-bold text-lg text-hd-yellow">{a.loadout.name}</h4>
+                          {a.revealStage >= 2 && (a.loadout.front !== 'any' || normalizeSubfaction(a.loadout.front, a.loadout.subfaction) !== 'standard' || normalizeModifiers(a.loadout.front, a.loadout.modifiers).length > 0) && (
+                            <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                              {a.loadout.front !== 'any' && (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-hd-bg border border-hd-border text-[11px] text-gray-300">
+                                  <FrontIcon front={a.loadout.front} className="w-3 h-3" />
+                                  {t.fronts[a.loadout.front]}
+                                </span>
+                              )}
+                              {(() => {
+                                const sf = normalizeSubfaction(a.loadout.front, a.loadout.subfaction);
+                                const sfMeta = sf !== 'standard' ? getSubfactionMeta(sf) : undefined;
+                                return sfMeta ? (
+                                  <span className="px-1.5 py-0.5 rounded bg-hd-yellow/15 border border-hd-yellow/40 text-[11px] text-hd-yellow">
+                                    {lang === 'zh' ? sfMeta.labelZh : sfMeta.labelEn}
+                                  </span>
+                                ) : null;
+                              })()}
+                              {normalizeModifiers(a.loadout.front, a.loadout.modifiers).map((m) => {
+                                const meta = getModifierMeta(m);
+                                return meta ? (
+                                  <span
+                                    key={m}
+                                    className="px-1.5 py-0.5 rounded bg-hd-blue/15 border border-hd-blue/40 text-[11px] text-hd-blue"
+                                  >
+                                    {lang === 'zh' ? meta.labelZh : meta.labelEn}
+                                  </span>
+                                ) : null;
+                              })}
+                            </div>
+                          )}
                           {a.loadout.note && <p className="text-xs text-gray-300 italic mt-0.5">“{a.loadout.note}”</p>}
                         </div>
                         {a.revealStage === 2 && (

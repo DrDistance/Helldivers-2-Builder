@@ -325,79 +325,81 @@ export function BuilderView({
         />
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <FieldLabel className="w-16 sm:w-auto sm:mr-1">{t.common.front}</FieldLabel>
-          {FRONTS.map((f) => (
-            <Chip
-              key={f}
-              selected={loadout.front === f}
-              onClick={() =>
-                patch({
-                  front: f,
-                  subfaction: normalizeSubfaction(f, loadout.subfaction),
-                  modifiers: normalizeModifiers(f, loadout.modifiers),
-                })
-              }
-            >
-              <FrontIcon front={f} />
-              {t.fronts[f]}
-            </Chip>
-          ))}
-        </div>
-
-        {loadout.front !== 'any' && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <FieldLabel className="w-16 sm:w-auto sm:mr-1">{t.common.subfaction}</FieldLabel>
-            {SUBFACTIONS_BY_FRONT[loadout.front].map((sf) => {
-              const active = normalizeSubfaction(loadout.front, loadout.subfaction) === sf.id;
-              return (
-                <Chip
-                  key={sf.id}
-                  selected={active}
-                  onClick={() => patch({ subfaction: sf.id })}
-                >
-                  {lang === 'zh' ? sf.labelZh : sf.labelEn}
-                </Chip>
-              );
-            })}
-          </div>
-        )}
-
-        {loadout.front !== 'any' && MODIFIERS_BY_FRONT[loadout.front].length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <FieldLabel className="w-16 sm:w-auto sm:mr-1">{t.common.modifiers}</FieldLabel>
-            {MODIFIERS_BY_FRONT[loadout.front].map((mod) => {
-              const cur = normalizeModifiers(loadout.front, loadout.modifiers);
-              const active = cur.includes(mod.id);
-              const toggleMod = (id: MissionModifierId) => {
-                const next = active ? cur.filter((x) => x !== id) : [...cur, id];
-                patch({ modifiers: next });
-              };
-              return (
-                <Chip
-                  key={mod.id}
-                  tone="multi"
-                  selected={active}
-                  onClick={() => toggleMod(mod.id)}
-                >
-                  {lang === 'zh' ? mod.labelZh : mod.labelEn}
-                </Chip>
-              );
-            })}
-          </div>
-        )}
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          <FieldLabel className="w-16 sm:w-auto sm:mr-1">{t.common.roles}</FieldLabel>
+          <FieldLabel className="w-16 sm:w-20">{t.common.roles}</FieldLabel>
           {ROLES.map((r) => (
             <Chip key={r} tone="multi" selected={loadout.tags.includes(r)} onClick={() => toggleRole(r)}>
               {t.roles[r]}
             </Chip>
           ))}
         </div>
+
+        <div className="rounded-md border border-hd-border/80 bg-hd-bg/50 px-3 py-2.5 space-y-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <FieldLabel className="w-16 sm:w-20">{t.common.front}</FieldLabel>
+            {FRONTS.map((f) => (
+              <Chip
+                key={f}
+                selected={loadout.front === f}
+                onClick={() =>
+                  patch({
+                    front: f,
+                    subfaction: normalizeSubfaction(f, loadout.subfaction),
+                    modifiers: normalizeModifiers(f, loadout.modifiers),
+                  })
+                }
+              >
+                <FrontIcon front={f} />
+                {t.fronts[f]}
+              </Chip>
+            ))}
+          </div>
+
+          {loadout.front !== 'any' && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <FieldLabel className="w-16 sm:w-20">{t.common.subfaction}</FieldLabel>
+              {SUBFACTIONS_BY_FRONT[loadout.front].map((sf) => {
+                const active = normalizeSubfaction(loadout.front, loadout.subfaction) === sf.id;
+                return (
+                  <Chip
+                    key={sf.id}
+                    selected={active}
+                    onClick={() => patch({ subfaction: sf.id })}
+                  >
+                    {lang === 'zh' ? sf.labelZh : sf.labelEn}
+                  </Chip>
+                );
+              })}
+            </div>
+          )}
+
+          {loadout.front !== 'any' && MODIFIERS_BY_FRONT[loadout.front].length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <FieldLabel className="w-16 sm:w-20">{t.common.modifiers}</FieldLabel>
+              {MODIFIERS_BY_FRONT[loadout.front].map((mod) => {
+                const cur = normalizeModifiers(loadout.front, loadout.modifiers);
+                const active = cur.includes(mod.id);
+                const toggleMod = (id: MissionModifierId) => {
+                  const next = active ? cur.filter((x) => x !== id) : [...cur, id];
+                  patch({ modifiers: next });
+                };
+                return (
+                  <Chip
+                    key={mod.id}
+                    tone="multi"
+                    selected={active}
+                    onClick={() => toggleMod(mod.id)}
+                  >
+                    {lang === 'zh' ? mod.labelZh : mod.labelEn}
+                  </Chip>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </Panel>
 
       {/* ----------------------------- Randomizer ----------------------------- */}
-      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-hd-border bg-hd-surface/70 px-3 py-2">
+      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-hd-border bg-hd-surface px-3 py-2">
         <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-tactical font-semibold uppercase tracking-wider text-gray-400 mr-1">
           <Dices className="w-4 h-4 text-hd-yellow" />
           {t.builder.randomizerLabel}
@@ -433,23 +435,32 @@ export function BuilderView({
       </div>
 
       {/* -------------------------------- Gear -------------------------------- */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
-        {gearCards.map((g) => {
-          const locked = lockedSlots.has(g.slot);
-          return (
-            <div
-              key={g.slot}
-              className={`relative rounded-lg border bg-hd-surface hover:border-hd-yellow/70 transition-colors ${
-                locked ? 'border-hd-yellow/60' : 'border-hd-border'
-              } ${g.slot === 'booster' ? 'col-span-2 sm:col-span-1' : ''}`}
-            >
-              {renderLock(g.slot)}
-              <button
-                type="button"
-                onClick={() => setPickerTarget(g.target)}
-                className="w-full h-full flex flex-col items-center gap-1.5 px-3 pt-3 pb-3 text-center cursor-pointer rounded-lg"
+      <div className="space-y-2">
+        <div className="flex items-center gap-2 px-0.5">
+          <span className="text-xs font-tactical font-semibold uppercase tracking-wider text-gray-400">
+            {t.builder.gearTitle}
+          </span>
+          <span className="h-px flex-1 bg-hd-border/60" />
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+          {gearCards.map((g) => {
+            const locked = lockedSlots.has(g.slot);
+            return (
+              <div
+                key={g.slot}
+                className={`relative rounded-lg border bg-hd-surface hover:border-hd-yellow/70 transition-colors ${
+                  locked ? 'border-hd-yellow/60' : 'border-hd-border'
+                } ${g.slot === 'booster' ? 'col-span-2 sm:col-span-1' : ''}`}
               >
-                <span className="text-xs uppercase tracking-wider text-gray-400">{g.label}</span>
+                {renderLock(g.slot)}
+                <button
+                  type="button"
+                  onClick={() => setPickerTarget(g.target)}
+                  className="w-full h-full flex flex-col items-center justify-start gap-1.5 px-3 pt-3 pb-3 text-center cursor-pointer rounded-lg"
+                >
+                  <span className="text-xs uppercase tracking-wider text-gray-400 max-w-[calc(100%-1.75rem)] truncate">
+                    {g.label}
+                  </span>
                 <ItemIcon localIcon={g.localIcon} remoteIcon={g.remoteIcon} alt={g.name} className="w-24 h-16" />
                 <span className={`text-sm font-medium line-clamp-1 ${g.empty ? 'text-gray-500' : 'text-white'}`}>
                   {g.name}
@@ -469,10 +480,18 @@ export function BuilderView({
             </div>
           );
         })}
+        </div>
       </div>
 
       {/* ------------------------------ Stratagems ---------------------------- */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+      <div className="space-y-2">
+        <div className="flex items-center gap-2 px-0.5">
+          <span className="text-xs font-tactical font-semibold uppercase tracking-wider text-gray-400">
+            {t.builder.stratagemsTitle}
+          </span>
+          <span className="h-px flex-1 bg-hd-border/60" />
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {loadout.stratagemIds.map((id, idx) => {
           const st = id ? stratagemById.get(id) : undefined;
           const slot = `stratagem${idx}` as SlotKey;
@@ -514,6 +533,7 @@ export function BuilderView({
             </div>
           );
         })}
+        </div>
       </div>
 
       {/* ------------------------- Analyzer & Actions ------------------------- */}
@@ -527,10 +547,18 @@ export function BuilderView({
             inspectedSlot={inspectedSlot}
             onChangeInspectedSlot={setInspectedSlot}
             onOpenInDev={onOpenInDev}
+            onChangeContext={(next) => {
+              const nextFront = next.front ?? loadout.front;
+              patch({
+                front: nextFront,
+                subfaction: normalizeSubfaction(nextFront, next.subfaction ?? loadout.subfaction),
+                modifiers: normalizeModifiers(nextFront, next.modifiers ?? loadout.modifiers),
+              });
+            }}
           />
         </div>
 
-        <Panel className="lg:sticky lg:top-20" bodyClassName="space-y-2.5">
+        <Panel title={t.builder.actionsTitle} icon={Save} className="lg:sticky lg:top-20" bodyClassName="space-y-2.5">
           <div className="flex items-stretch gap-1.5">
             <Button variant="primary" size="lg" icon={primarySave.icon} onClick={primarySave.run} className="flex-1">
               {primarySave.label}
