@@ -1,7 +1,7 @@
 {
   "meta": {
-    "dataVersion": "2026-11-29.10d0ce6a",
-    "generatedAt": "2026-11-29T01:59:33Z",
+    "dataVersion": "2026-12-07.33811546",
+    "generatedAt": "2026-12-07T11:37:51Z",
     "sourceUrl": "https://helldivers.wiki.gg"
   },
   "warbonds": [
@@ -2903,7 +2903,7 @@
       "passiveId": "stationary-shroud",
       "source": {
         "type": "warbond",
-        "label": "Scope of AuthorityP2",
+        "label": "Scope of Authority P2",
         "warbondId": "scope-of-authority"
       },
       "localIcon": "icons/armors/ss-15-focal-point.webp",
@@ -3421,7 +3421,7 @@
             }
           ]
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -4686,7 +4686,7 @@
             }
           ]
         },
-        "baseChaos": 1.6
+        "baseChaos": 1.5
       }
     },
     {
@@ -4829,7 +4829,7 @@
             }
           ]
         },
-        "baseChaos": 3.8
+        "baseChaos": 7.0
       }
     },
     {
@@ -5112,7 +5112,7 @@
             }
           ]
         },
-        "baseChaos": 1.3
+        "baseChaos": 1.5
       }
     },
     {
@@ -6250,7 +6250,7 @@
             }
           ]
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -6319,7 +6319,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -6523,7 +6523,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -6592,7 +6592,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -6661,7 +6661,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -6730,7 +6730,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -6798,7 +6798,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -6959,7 +6959,7 @@
       "capabilities": {
         "maxPenetration": "heavy",
         "maxDemolition": 20,
-        "hasExplosive20Demo": true,
+        "hasExplosive20Demo": false,
         "hasAp5Direct": false,
         "ap5ExplosiveDamage": 0,
         "bypassesJammer": false,
@@ -6975,7 +6975,7 @@
           "terminids": {
             "crowdClear": 5.5,
             "antiTank": 1.0,
-            "demolition": 5.8,
+            "demolition": 0.8,
             "control": 3.0,
             "sustain": 5.4,
             "selfDefense": 4.5
@@ -6983,7 +6983,7 @@
           "automatons": {
             "crowdClear": 5.5,
             "antiTank": 1.0,
-            "demolition": 5.8,
+            "demolition": 0.8,
             "control": 3.0,
             "sustain": 5.4,
             "selfDefense": 4.5
@@ -6991,7 +6991,7 @@
           "illuminate": {
             "crowdClear": 5.5,
             "antiTank": 1.0,
-            "demolition": 5.8,
+            "demolition": 0.8,
             "control": 3.0,
             "sustain": 5.4,
             "selfDefense": 4.5
@@ -7002,7 +7002,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.8
+        "baseChaos": 7.0
       }
     },
     {
@@ -7071,7 +7071,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 1.5
+        "baseChaos": 2.3
       }
     },
     {
@@ -7139,7 +7139,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 7.5
+        "baseChaos": 2.4
       }
     },
     {
@@ -7206,7 +7206,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 5.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -7275,7 +7275,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -7343,7 +7343,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.9
+        "baseChaos": 2.8
       }
     },
     {
@@ -7412,7 +7412,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 5.0
+        "baseChaos": 3.0
       }
     },
     {
@@ -7479,7 +7479,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.9
+        "baseChaos": 2.8
       }
     },
     {
@@ -7547,7 +7547,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -7614,7 +7614,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 0.7
+        "baseChaos": 1.0
       }
     },
     {
@@ -7823,7 +7823,7 @@
             }
           ]
         },
-        "baseChaos": 1.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -7966,7 +7966,7 @@
             }
           ]
         },
-        "baseChaos": 5.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -8109,7 +8109,7 @@
             }
           ]
         },
-        "baseChaos": 1.6
+        "baseChaos": 1.5
       }
     },
     {
@@ -10871,7 +10871,7 @@
             }
           ]
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -11015,7 +11015,7 @@
             }
           ]
         },
-        "baseChaos": 1.5
+        "baseChaos": 2.3
       }
     },
     {
@@ -11183,7 +11183,7 @@
       "wikiUrl": "https://helldivers.wiki.gg/wiki/P/40-K_Bolt_Pistol",
       "capabilities": {
         "maxPenetration": "heavy",
-        "maxDemolition": 20,
+        "maxDemolition": 10,
         "hasExplosive20Demo": false,
         "hasAp5Direct": false,
         "ap5ExplosiveDamage": 0,
@@ -11199,7 +11199,7 @@
           "terminids": {
             "crowdClear": 1.0,
             "antiTank": 0.5,
-            "demolition": 7.0,
+            "demolition": 1.0,
             "control": 3.7,
             "sustain": 3.6,
             "selfDefense": 4.7
@@ -11207,7 +11207,7 @@
           "automatons": {
             "crowdClear": 0.2,
             "antiTank": 1.2,
-            "demolition": 7.0,
+            "demolition": 1.0,
             "control": 3.7,
             "sustain": 3.6,
             "selfDefense": 4.7
@@ -11215,7 +11215,7 @@
           "illuminate": {
             "crowdClear": 0.2,
             "antiTank": 1.1,
-            "demolition": 7.0,
+            "demolition": 1.0,
             "control": 3.7,
             "sustain": 3.6,
             "selfDefense": 4.7
@@ -11301,7 +11301,7 @@
             }
           ]
         },
-        "baseChaos": 0
+        "baseChaos": 0.0
       }
     },
     {
@@ -11727,7 +11727,7 @@
             }
           ]
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -12868,7 +12868,7 @@
             }
           ]
         },
-        "baseChaos": 2.0
+        "baseChaos": 2.5
       }
     },
     {
@@ -13011,7 +13011,7 @@
             }
           ]
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -14420,7 +14420,7 @@
             }
           ]
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -14704,7 +14704,7 @@
             }
           ]
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -15976,7 +15976,7 @@
             }
           ]
         },
-        "baseChaos": 2.2
+        "baseChaos": 2.4
       }
     },
     {
@@ -16325,7 +16325,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 5.0
+        "baseChaos": 3.6
       }
     },
     {
@@ -16394,7 +16394,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 7.5
+        "baseChaos": 1.5
       }
     },
     {
@@ -16773,7 +16773,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 1.3
+        "baseChaos": 1.5
       }
     },
     {
@@ -16855,7 +16855,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 8.5
+        "baseChaos": 8.8
       }
     },
     {
@@ -16937,7 +16937,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.8
+        "baseChaos": 2.6
       }
     },
     {
@@ -17015,7 +17015,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 0.0
+        "baseChaos": 7.0
       }
     },
     {
@@ -17051,7 +17051,7 @@
       "capabilities": {
         "maxPenetration": "light",
         "maxDemolition": 30,
-        "hasExplosive20Demo": false,
+        "hasExplosive20Demo": true,
         "hasAp5Direct": false,
         "ap5ExplosiveDamage": 0,
         "bypassesJammer": false,
@@ -17060,7 +17060,7 @@
         "isVehicle": false,
         "antiTank": false,
         "heavyPen": false,
-        "demolition": false,
+        "demolition": true,
         "crowdControl": true,
         "elements": [
           "gas"
@@ -17069,7 +17069,7 @@
           "terminids": {
             "crowdClear": 5.2,
             "antiTank": 2.5,
-            "demolition": 1.0,
+            "demolition": 7.0,
             "control": 8.5,
             "sustain": 5.5,
             "selfDefense": 5.2
@@ -17077,7 +17077,7 @@
           "automatons": {
             "crowdClear": 5.2,
             "antiTank": 2.5,
-            "demolition": 1.0,
+            "demolition": 7.0,
             "control": 8.5,
             "sustain": 5.5,
             "selfDefense": 5.2
@@ -17085,7 +17085,7 @@
           "illuminate": {
             "crowdClear": 5.2,
             "antiTank": 2.5,
-            "demolition": 1.0,
+            "demolition": 7.0,
             "control": 8.5,
             "sustain": 5.5,
             "selfDefense": 5.2
@@ -17096,7 +17096,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 8.5
+        "baseChaos": 2.4
       }
     },
     {
@@ -17260,7 +17260,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 8.5
+        "baseChaos": 4.5
       }
     },
     {
@@ -17421,7 +17421,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 0.0
+        "baseChaos": 5.0
       }
     },
     {
@@ -17503,7 +17503,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 1.3
+        "baseChaos": 1.5
       }
     },
     {
@@ -17661,7 +17661,7 @@
             }
           ]
         },
-        "baseChaos": 2.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -18130,7 +18130,7 @@
             }
           ]
         },
-        "baseChaos": 5.5
+        "baseChaos": 7.5
       }
     },
     {
@@ -18293,7 +18293,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 5.5
+        "baseChaos": 10.0
       }
     },
     {
@@ -18375,7 +18375,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.8
+        "baseChaos": 2.6
       }
     },
     {
@@ -18538,7 +18538,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.5
+        "baseChaos": 2.4
       }
     },
     {
@@ -18699,7 +18699,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 9.5
+        "baseChaos": 6.0
       }
     },
     {
@@ -18857,7 +18857,7 @@
             }
           ]
         },
-        "baseChaos": 3.8
+        "baseChaos": 2.6
       }
     },
     {
@@ -19015,7 +19015,7 @@
             }
           ]
         },
-        "baseChaos": 2.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -19487,7 +19487,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 1.3
+        "baseChaos": 1.5
       }
     },
     {
@@ -19568,7 +19568,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.3
+        "baseChaos": 1.5
       }
     },
     {
@@ -19727,7 +19727,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 0.7
+        "baseChaos": 1.5
       }
     },
     {
@@ -19808,7 +19808,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 5.0
+        "baseChaos": 3.8
       }
     },
     {
@@ -19888,7 +19888,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.9
+        "baseChaos": 3.1
       }
     },
     {
@@ -19969,7 +19969,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 8.5
+        "baseChaos": 5.0
       }
     },
     {
@@ -20131,7 +20131,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.5
+        "baseChaos": 2.4
       }
     },
     {
@@ -20212,7 +20212,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.8
+        "baseChaos": 2.6
       }
     },
     {
@@ -20369,7 +20369,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 0.7
+        "baseChaos": 1.5
       }
     },
     {
@@ -20527,7 +20527,7 @@
             }
           ]
         },
-        "baseChaos": 1.3
+        "baseChaos": 1.5
       }
     },
     {
@@ -20683,7 +20683,7 @@
             }
           ]
         },
-        "baseChaos": 5.0
+        "baseChaos": 3.8
       }
     },
     {
@@ -20840,7 +20840,7 @@
             }
           ]
         },
-        "baseChaos": 3.8
+        "baseChaos": 2.6
       }
     },
     {
@@ -20924,7 +20924,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -21007,7 +21007,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -21092,7 +21092,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.8
+        "baseChaos": 2.6
       }
     },
     {
@@ -21174,7 +21174,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.0
+        "baseChaos": 1.5
       }
     },
     {
@@ -21488,7 +21488,7 @@
             }
           ]
         },
-        "baseChaos": 3.8
+        "baseChaos": 2.6
       }
     },
     {
@@ -21722,7 +21722,7 @@
             }
           ]
         },
-        "baseChaos": 2.3
+        "baseChaos": 1.5
       }
     },
     {
@@ -21919,7 +21919,7 @@
       "capabilities": {
         "maxPenetration": "heavy",
         "maxDemolition": 20,
-        "hasExplosive20Demo": true,
+        "hasExplosive20Demo": false,
         "hasAp5Direct": false,
         "ap5ExplosiveDamage": 0,
         "bypassesJammer": false,
@@ -21928,7 +21928,7 @@
         "isVehicle": false,
         "antiTank": false,
         "heavyPen": true,
-        "demolition": true,
+        "demolition": false,
         "crowdControl": true,
         "elements": [
           "arc",
@@ -21938,7 +21938,7 @@
           "terminids": {
             "crowdClear": 0.9,
             "antiTank": 0.0,
-            "demolition": 7.0,
+            "demolition": 1.0,
             "control": 6.5,
             "sustain": 5.8,
             "selfDefense": 5.2
@@ -21946,7 +21946,7 @@
           "automatons": {
             "crowdClear": 0.0,
             "antiTank": 0.0,
-            "demolition": 7.0,
+            "demolition": 1.0,
             "control": 6.5,
             "sustain": 5.8,
             "selfDefense": 5.2
@@ -21954,7 +21954,7 @@
           "illuminate": {
             "crowdClear": 0.0,
             "antiTank": 0.0,
-            "demolition": 7.0,
+            "demolition": 1.0,
             "control": 6.5,
             "sustain": 5.8,
             "selfDefense": 5.2
@@ -22040,7 +22040,7 @@
             }
           ]
         },
-        "baseChaos": 5.5
+        "baseChaos": 7.5
       }
     },
     {
@@ -22199,7 +22199,7 @@
             }
           ]
         },
-        "baseChaos": 2.6
+        "baseChaos": 1.5
       }
     },
     {
@@ -22747,7 +22747,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.8
+        "baseChaos": 2.6
       }
     },
     {
@@ -23168,7 +23168,7 @@
       ],
       "source": {
         "type": "requisition",
-        "label": "Hanger",
+        "label": "Hangar",
         "warbondId": null
       },
       "localIcon": "icons/stratagems/m-103-supply-frv.webp",
@@ -23304,7 +23304,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.8
+        "baseChaos": 2.6
       }
     },
     {
@@ -23538,7 +23538,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 7.5
+        "baseChaos": 3.5
       }
     },
     {
@@ -23618,7 +23618,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 7.5
+        "baseChaos": 7.8
       }
     },
     {
@@ -23699,7 +23699,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 7.5
+        "baseChaos": 2.6
       }
     },
     {
@@ -23780,7 +23780,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 7.5
+        "baseChaos": 7.8
       }
     },
     {
@@ -24558,7 +24558,7 @@
             }
           ]
         },
-        "baseChaos": 5.0
+        "baseChaos": 3.8
       }
     },
     {
@@ -24640,7 +24640,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 8.5
+        "baseChaos": 3.2
       }
     },
     {
@@ -24723,7 +24723,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 9.5
+        "baseChaos": 7.0
       }
     },
     {
@@ -24802,7 +24802,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 8.5
+        "baseChaos": 3.2
       }
     },
     {
@@ -25044,7 +25044,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 2.5
+        "baseChaos": 2.4
       }
     },
     {
@@ -25125,7 +25125,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 0.0
+        "baseChaos": 3.2
       }
     },
     {
@@ -25287,7 +25287,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 8.5
+        "baseChaos": 3.2
       }
     },
     {
@@ -25368,7 +25368,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 5.0
+        "baseChaos": 3.0
       }
     },
     {
@@ -25609,7 +25609,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 7.5
+        "baseChaos": 3.2
       }
     },
     {
@@ -25924,7 +25924,7 @@
             }
           ]
         },
-        "baseChaos": 8.5
+        "baseChaos": 9.2
       }
     },
     {
@@ -26118,7 +26118,7 @@
       "capabilities": {
         "maxPenetration": "anti_tank_i",
         "maxDemolition": 30,
-        "hasExplosive20Demo": false,
+        "hasExplosive20Demo": true,
         "hasAp5Direct": true,
         "ap5ExplosiveDamage": 0,
         "bypassesJammer": false,
@@ -26136,7 +26136,7 @@
           "terminids": {
             "crowdClear": 3.1,
             "antiTank": 1.4,
-            "demolition": 1.0,
+            "demolition": 7.0,
             "control": 6.5,
             "sustain": 5.8,
             "selfDefense": 5.2
@@ -26144,7 +26144,7 @@
           "automatons": {
             "crowdClear": 5.4,
             "antiTank": 4.0,
-            "demolition": 5.2,
+            "demolition": 7.0,
             "control": 6.5,
             "sustain": 5.8,
             "selfDefense": 5.2
@@ -26152,7 +26152,7 @@
           "illuminate": {
             "crowdClear": 2.7,
             "antiTank": 2.8,
-            "demolition": 5.2,
+            "demolition": 7.0,
             "control": 6.5,
             "sustain": 5.8,
             "selfDefense": 5.2
@@ -26238,7 +26238,7 @@
             }
           ]
         },
-        "baseChaos": 2.5
+        "baseChaos": 2.4
       }
     },
     {
@@ -26633,7 +26633,7 @@
             }
           ]
         },
-        "baseChaos": 0.7
+        "baseChaos": 1.5
       }
     },
     {
@@ -26718,7 +26718,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 0.7
+        "baseChaos": 1.5
       }
     },
     {
@@ -26804,7 +26804,7 @@
           "automatons": [],
           "illuminate": []
         },
-        "baseChaos": 3.9
+        "baseChaos": 1.5
       }
     },
     {
@@ -26959,7 +26959,7 @@
             }
           ]
         },
-        "baseChaos": 2.5
+        "baseChaos": 2.4
       }
     }
   ],

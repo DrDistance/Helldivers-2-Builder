@@ -211,12 +211,12 @@
   },
   "boosters": {
     "armed-resupply-pods": {
-      "name": "武装补给舱",
-      "effect": "为所有补给舱加装自动机枪塔，可兼作自动炮台。"
+      "name": "武装重新补给舱",
+      "effect": "Mounts a modified AR-23 Liberator to all resupply pods, allowing them to double as automatic turrets."
     },
     "concealed-insertion": {
-      "name": "隐蔽空降",
-      "effect": "绝地喷射舱落地时释放烟雾掩护绝地潜兵部署。"
+      "name": "隐蔽上阵",
+      "effect": "Equips Hellpods to deploy smokescreens on impact, obscuring Helldiver deployment."
     },
     "dead-sprint": {
       "name": "死亡冲刺",
@@ -231,8 +231,8 @@
       "effect": "缩短撤离运输船抵达撤离信标所需的时间。"
     },
     "firebomb-hellpods": {
-      "name": "燃烧地狱舱",
-      "effect": "所有绝地喷射舱加装易燃炸药，落地时引爆产生火焰。"
+      "name": "火焰炸弹绝地喷射舱",
+      "effect": "Lines all Hellpods with volatile incendiaries that detonate upon impact, igniting any units in vicinity of the drop site."
     },
     "flexible-reinforcement-budget": {
       "name": "灵活增援预算",
@@ -251,32 +251,32 @@
       "effect": "为绝地潜兵制服装备了贴身的自动快速反应灭火系统。显著缩短火焰自然熄灭的时间，无需再通过在地面上打滚来灭火。"
     },
     "localization-confusion": {
-      "name": "定位干扰",
-      "effect": "延长敌方增援呼叫的间隔时间。"
+      "name": "定位混淆",
+      "effect": "Increases the time between enemy encounters."
     },
     "motivational-shocks": {
-      "name": "激励电击",
-      "effect": "绝地潜兵被敌人攻击减速后可更快恢复。"
+      "name": "激励性冲击",
+      "effect": "Allows all Helldivers to recover faster after being slowed by an attack, such as acid. Does not mitigate “area effects,” such as EMS strikes."
     },
     "muscle-enhancement": {
       "name": "肌肉强化",
       "effect": "使绝地潜兵能够轻松穿越艰难地形。"
     },
     "sample-extricator": {
-      "name": "样本提取器",
-      "effect": "击杀大型敌人时有概率掉落样本。"
+      "name": "样本拯救者",
+      "effect": "Large enemies now have a chance of dropping Samples on death. Capped at 10 drops per mission."
     },
     "sample-scanner": {
       "name": "样本扫描仪",
-      "effect": "拾取样本时有 15% 概率获得双倍样本。"
+      "effect": "The Sample scanner gives you a 15% chance to receive twice the Samples on sample pick up."
     },
     "stamina-enhancement": {
       "name": "耐力强化",
       "effect": "所有绝地潜兵的最大耐力和耐力恢复速度都会提高，从而延长冲刺时间"
     },
     "stun-pods": {
-      "name": "震爆地狱舱",
-      "effect": "绝地喷射舱落地时释放电弧震晕周围单位。"
+      "name": "眩晕喷射舱",
+      "effect": "Exposes Hellpod wiring upon surface contact, stunning any units in the vicinity of the drop site."
     },
     "surplus-eat-allocation": {
       "name": "盈余EAT补给",
