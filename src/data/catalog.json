@@ -1,7 +1,7 @@
 {
   "meta": {
-    "dataVersion": "2026-12-07.33811546",
-    "generatedAt": "2026-12-07T11:37:51Z",
+    "dataVersion": "2026-12-14.0c5647dd",
+    "generatedAt": "2026-12-14T09:30:04Z",
     "sourceUrl": "https://helldivers.wiki.gg"
   },
   "warbonds": [
@@ -126,12 +126,22 @@
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Helldivers_Mobilize_Warbond"
     },
     {
+      "id": "helldrivers",
+      "name": "Helldrivers",
+      "type": "essential",
+      "releaseDate": "2026-12-08",
+      "localIcon": "icons/warbonds/helldrivers.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/helldrivers.96699808.webp",
+      "wikiFile": "Helldrivers_Essential_Warbond_Cover.png",
+      "wikiUrl": "https://helldivers.wiki.gg/wiki/Helldrivers_Essential_Warbond"
+    },
+    {
       "id": "ironclad-democracy",
       "name": "Ironclad Democracy",
       "type": "premium",
       "releaseDate": "2026-09-22",
       "localIcon": "icons/warbonds/ironclad-democracy.webp",
-      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/ironclad-democracy.f6ff792b.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/ironclad-democracy.436a2cc3.webp",
       "wikiFile": "Ironclad_Democracy_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Ironclad_Democracy_Premium_Warbond"
     },
@@ -201,7 +211,7 @@
       "type": "premium",
       "releaseDate": "2026-10-20",
       "localIcon": "icons/warbonds/scope-of-authority.webp",
-      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/scope-of-authority.aafba35b.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/warbonds/scope-of-authority.79d65bbe.webp",
       "wikiFile": "Scope_of_Authority_Premium_Warbond_Cover.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Scope_of_Authority_Premium_Warbond"
     },
@@ -329,7 +339,7 @@
         "Provides a higher armor rating."
       ],
       "localIcon": "icons/passives/blunt-force-mitigation.webp",
-      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/blunt-force-mitigation.ad98e519.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/blunt-force-mitigation.52dbb49d.webp",
       "wikiFile": "Blunt-Force_Mitigation_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Blunt-Force_Mitigation"
     },
@@ -554,6 +564,18 @@
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/peak-physique.330c4438.webp",
       "wikiFile": "Peak_Physique_Armor_Passive_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Peak_Physique"
+    },
+    {
+      "id": "personal-shield",
+      "name": "Personal Shield",
+      "description": "Fear is the mind killer. Armored by these, you must not fear because both are protected by the Personal Shield passive. However, take caution: firing the CE-96 Lasgun on a Personal Shield wearer may result in an undesired frequency harmonization that causes a sub-atomic reaction.",
+      "effects": [
+        "Fear is the mind killer. Armored by these, you must not fear because both are protected by the Personal Shield passive. However, take caution: firing the CE-96 Lasgun on a Personal Shield wearer may result in an undesired frequency harmonization that causes a sub-atomic reaction."
+      ],
+      "localIcon": "icons/passives/personal-shield.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/passives/personal-shield.8415b658.webp",
+      "wikiFile": "Personal_Shield_Armor_Passive_Icon.svg",
+      "wikiUrl": "https://helldivers.wiki.gg/wiki/Personal_Shield"
     },
     {
       "id": "reduced-signature",
@@ -794,6 +816,51 @@
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/flexible-reinforcement-budget.dbb6e172.webp",
       "wikiFile": "Flexible_Reinforcement_Budget_Booster_Icon.svg",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/Flexible_Reinforcement_Budget"
+    },
+    {
+      "id": "frv-support-gunner",
+      "name": "FRV Support: Gunner",
+      "description": "FRV Support: Gunner is a Booster in Helldivers 2. When equipped, a Helldiver squad gets unlimited free uses of the M-102 Gunner FRV vehicle per mission, albeit with a shared cooldown among the members of the squad.",
+      "effect": "Grants ?? free uses of the M-102 Gunner FRV Stratagem per mission.",
+      "source": {
+        "type": "warbond",
+        "label": "Helldrivers Essential",
+        "warbondId": "helldrivers"
+      },
+      "localIcon": "icons/boosters/frv-support-gunner.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/frv-support-gunner.7ea9fca1.webp",
+      "wikiFile": "FRV_Support_Gunner_Booster_Icon.svg",
+      "wikiUrl": "https://helldivers.wiki.gg/wiki/FRV_Support:_Gunner"
+    },
+    {
+      "id": "frv-support-incinerator",
+      "name": "FRV Support: Incinerator",
+      "description": "FRV Support: Incinerator is a Booster in Helldivers 2. When equipped, a Helldiver squad gets unlimited free uses of the M-104 Incinerator FRV vehicle per mission, albeit with a shared cooldown among the members of the squad.",
+      "effect": "Grants ?? free uses of the M-104 Incinerator FRV Stratagem per mission.",
+      "source": {
+        "type": "warbond",
+        "label": "Helldrivers Essential",
+        "warbondId": "helldrivers"
+      },
+      "localIcon": "icons/boosters/frv-support-incinerator.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/frv-support-incinerator.46af3fa4.webp",
+      "wikiFile": "FRV_Support_Incinerator_Booster_Icon.svg",
+      "wikiUrl": "https://helldivers.wiki.gg/wiki/FRV_Support:_Incinerator"
+    },
+    {
+      "id": "frv-support-supply",
+      "name": "FRV Support: Supply",
+      "description": "FRV Support: Supply is a Booster in Helldivers 2. When equipped, a Helldiver squad gets unlimited free uses of the M-103 Supply FRV vehicle per mission, albeit with a shared cooldown among the members of the squad.",
+      "effect": "Grants ?? free uses of the M-103 Supply FRV Stratagem per mission.",
+      "source": {
+        "type": "warbond",
+        "label": "Helldrivers Essential",
+        "warbondId": "helldrivers"
+      },
+      "localIcon": "icons/boosters/frv-support-supply.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/boosters/frv-support-supply.e2d343f6.webp",
+      "wikiFile": "FRV_Support_Supply_Booster_Icon.svg",
+      "wikiUrl": "https://helldivers.wiki.gg/wiki/FRV_Support:_Supply"
     },
     {
       "id": "hellpod-space-optimization",
@@ -2359,6 +2426,44 @@
       "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/kdm-500-outrider.4b8e9f89.webp",
       "wikiFile": "KDM-500_Outrider_Armor_Render.png",
       "wikiUrl": "https://helldivers.wiki.gg/wiki/KDM-500_Outrider"
+    },
+    {
+      "id": "kdm-73-dragoon",
+      "name": "KDM-73 Dragoon",
+      "description": "Issued to the rapid-response enforcement wings of the Ministry of Prosperity. This armor provides the structural integrity necessary for aggressive pursuit maneuvers and the forceful redirection of traffic—whether civilian, military, dissident or hostile.",
+      "weight": "medium",
+      "armorRating": 100,
+      "speed": 500,
+      "staminaRegen": 100,
+      "passiveId": "kinetic-displacement-mitigation",
+      "source": {
+        "type": "warbond",
+        "label": "Helldrivers P2",
+        "warbondId": "helldrivers"
+      },
+      "localIcon": "icons/armors/kdm-73-dragoon.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/kdm-73-dragoon.cb149785.webp",
+      "wikiFile": "KDM-73_Dragoon_Armor_Render.png",
+      "wikiUrl": "https://helldivers.wiki.gg/wiki/KDM-73_Dragoon"
+    },
+    {
+      "id": "kdm-763-pacesetter",
+      "name": "KDM-763 Pacesetter",
+      "description": "Streamlined for maximum velocity, this armor was inspired by long-distance couriers who prioritized the delivery of ballots over personal safety, exemplifying our patriotic bonds. Features reinforced joints to withstand the violent transitions between high-speed travel and abrupt, unplanned stops.",
+      "weight": "light",
+      "armorRating": 50,
+      "speed": 550,
+      "staminaRegen": 125,
+      "passiveId": "kinetic-displacement-mitigation",
+      "source": {
+        "type": "warbond",
+        "label": "Helldrivers P1",
+        "warbondId": "helldrivers"
+      },
+      "localIcon": "icons/armors/kdm-763-pacesetter.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/armors/kdm-763-pacesetter.3c369e88.webp",
+      "wikiFile": "KDM-763_Pacesetter_Armor_Render.png",
+      "wikiUrl": "https://helldivers.wiki.gg/wiki/KDM-763_Pacesetter"
     },
     {
       "id": "o-2-heavy-operator",
@@ -4830,6 +4935,71 @@
           ]
         },
         "baseChaos": 7.0
+      }
+    },
+    {
+      "id": "be-3-hive",
+      "name": "BE-3 Hive",
+      "aliases": [],
+      "description": "The BE-3 Hive is a Special Throwable.",
+      "category": "throwable",
+      "subcategory": "special",
+      "traitIds": [],
+      "source": {
+        "type": "warbond",
+        "label": "Helldrivers P2",
+        "warbondId": "helldrivers"
+      },
+      "localIcon": "icons/weapons/be-3-hive.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/be-3-hive.06d18c14.webp",
+      "wikiFile": "BE-3_Hive_Throwable_Icon.png",
+      "wikiUrl": "https://helldivers.wiki.gg/wiki/BE-3_Hive",
+      "capabilities": {
+        "maxPenetration": "heavy",
+        "maxDemolition": 30,
+        "hasExplosive20Demo": true,
+        "hasAp5Direct": false,
+        "ap5ExplosiveDamage": 0,
+        "bypassesJammer": false,
+        "antiTank": false,
+        "heavyPen": true,
+        "demolition": true,
+        "crowdControl": false,
+        "elements": [
+          "explosive"
+        ],
+        "baseRadarByFront": {
+          "terminids": {
+            "crowdClear": 4.8,
+            "antiTank": 1.0,
+            "demolition": 5.8,
+            "control": 3.0,
+            "sustain": 4.8,
+            "selfDefense": 4.5
+          },
+          "automatons": {
+            "crowdClear": 4.8,
+            "antiTank": 1.0,
+            "demolition": 5.8,
+            "control": 3.0,
+            "sustain": 4.8,
+            "selfDefense": 4.5
+          },
+          "illuminate": {
+            "crowdClear": 4.8,
+            "antiTank": 1.0,
+            "demolition": 5.8,
+            "control": 3.0,
+            "sustain": 4.8,
+            "selfDefense": 4.5
+          }
+        },
+        "simBenchmarksByFront": {
+          "terminids": [],
+          "automatons": [],
+          "illuminate": []
+        },
+        "baseChaos": 1.5
       }
     },
     {
@@ -8885,6 +9055,149 @@
       }
     },
     {
+      "id": "las-22-shear",
+      "name": "LAS-22 Shear",
+      "aliases": [],
+      "description": "The LAS-22 Shear is a Primary Energy-Based laser rifle that can be overcharged to fire a strong projectile.",
+      "category": "primary",
+      "subcategory": "energy_based",
+      "traitIds": [
+        "beam",
+        "heat"
+      ],
+      "source": {
+        "type": "warbond",
+        "label": "Helldrivers P1",
+        "warbondId": "helldrivers"
+      },
+      "localIcon": "icons/weapons/las-22-shear.webp",
+      "remoteIcon": "https://helldivers-api.dionatha.com.br/images/v1/weapons/las-22-shear.e301f983.webp",
+      "wikiFile": "LAS-22_Shear_Primary_Render.png",
+      "wikiUrl": "https://helldivers.wiki.gg/wiki/LAS-22_Shear",
+      "capabilities": {
+        "maxPenetration": "anti_tank_i",
+        "maxDemolition": 25,
+        "hasExplosive20Demo": true,
+        "hasAp5Direct": true,
+        "ap5ExplosiveDamage": 0,
+        "bypassesJammer": false,
+        "antiTank": true,
+        "heavyPen": true,
+        "demolition": true,
+        "crowdControl": true,
+        "elements": [
+          "explosive"
+        ],
+        "baseRadarByFront": {
+          "terminids": {
+            "crowdClear": 7.3,
+            "antiTank": 8.2,
+            "demolition": 7.0,
+            "control": 4.0,
+            "sustain": 7.8,
+            "selfDefense": 5.2
+          },
+          "automatons": {
+            "crowdClear": 8.9,
+            "antiTank": 9.5,
+            "demolition": 7.0,
+            "control": 4.0,
+            "sustain": 7.8,
+            "selfDefense": 5.2
+          },
+          "illuminate": {
+            "crowdClear": 6.5,
+            "antiTank": 9.0,
+            "demolition": 7.0,
+            "control": 4.0,
+            "sustain": 7.8,
+            "selfDefense": 5.2
+          }
+        },
+        "simBenchmarksByFront": {
+          "terminids": [
+            {
+              "enemyZh": "武斗虫",
+              "enemyEn": "Warrior",
+              "shots": 1,
+              "ttkS": 0.19,
+              "noteZh": "躯干",
+              "noteEn": "Body"
+            },
+            {
+              "enemyZh": "虫巢卫士",
+              "enemyEn": "Hive Guard",
+              "shots": 1,
+              "ttkS": 0.23,
+              "noteZh": "正面中甲",
+              "noteEn": "Front"
+            },
+            {
+              "enemyZh": "冲锋虫",
+              "enemyEn": "Charger",
+              "shots": 3,
+              "ttkS": 2.21,
+              "noteZh": "额头",
+              "noteEn": "Head"
+            }
+          ],
+          "automatons": [
+            {
+              "enemyZh": "毁灭者",
+              "enemyEn": "Devastator",
+              "shots": 1,
+              "ttkS": 0.23,
+              "noteZh": "胸甲",
+              "noteEn": "Chest"
+            },
+            {
+              "enemyZh": "装甲步行机",
+              "enemyEn": "Reinforced Strider",
+              "shots": 1,
+              "ttkS": 0.26,
+              "noteZh": "裆部中甲",
+              "noteEn": "Pelvis"
+            },
+            {
+              "enemyZh": "无畏机甲",
+              "enemyEn": "Hulk",
+              "shots": 1,
+              "ttkS": 0.55,
+              "noteZh": "红眼弱点",
+              "noteEn": "Eye"
+            }
+          ],
+          "illuminate": [
+            {
+              "enemyZh": "无票者",
+              "enemyEn": "Voteless",
+              "shots": 1,
+              "ttkS": 0.23,
+              "noteZh": "尸潮躯干",
+              "noteEn": "Swarm"
+            },
+            {
+              "enemyZh": "监督者",
+              "enemyEn": "Overseer",
+              "shots": 1,
+              "ttkS": 0.22,
+              "noteZh": "躯干剥甲",
+              "noteEn": "Torso"
+            },
+            {
+              "enemyZh": "收割者",
+              "enemyEn": "Harvester",
+              "shots": 1,
+              "ttkS": 0.45,
+              "noteZh": "腿部关节",
+              "noteEn": "Leg Joint"
+            }
+          ]
+        },
+        "baseChaos": 0.0
+      }
+    },
+    {
       "id": "las-5-scythe",
       "name": "LAS-5 Scythe",
       "aliases": [],
@@ -10476,7 +10789,7 @@
         "baseRadarByFront": {
           "terminids": {
             "crowdClear": 2.1,
-            "antiTank": 0.5,
+            "antiTank": 0.6,
             "demolition": 1.0,
             "control": 2.1,
             "sustain": 5.4,
@@ -10520,8 +10833,8 @@
             {
               "enemyZh": "冲锋虫",
               "enemyEn": "Charger",
-              "shots": 80,
-              "ttkS": 39.82,
+              "shots": 63,
+              "ttkS": 32.21,
               "noteZh": "绕后臀部",
               "noteEn": "Butt"
             }
@@ -11057,7 +11370,7 @@
             "antiTank": 2.3,
             "demolition": 1.0,
             "control": 2.8,
-            "sustain": 4.1,
+            "sustain": 4.2,
             "selfDefense": 5.9
           },
           "automatons": {
@@ -11065,7 +11378,7 @@
             "antiTank": 2.9,
             "demolition": 1.0,
             "control": 2.8,
-            "sustain": 4.1,
+            "sustain": 4.2,
             "selfDefense": 5.9
           },
           "illuminate": {
@@ -11073,7 +11386,7 @@
             "antiTank": 2.3,
             "demolition": 1.0,
             "control": 2.8,
-            "sustain": 4.1,
+            "sustain": 4.2,
             "selfDefense": 5.9
           }
         },
@@ -16013,15 +16326,15 @@
         "elements": [],
         "baseRadarByFront": {
           "terminids": {
-            "crowdClear": 6.3,
-            "antiTank": 0.7,
+            "crowdClear": 7.0,
+            "antiTank": 1.0,
             "demolition": 1.0,
             "control": 2.1,
             "sustain": 5.8,
             "selfDefense": 6.8
           },
           "automatons": {
-            "crowdClear": 3.8,
+            "crowdClear": 4.2,
             "antiTank": 0.4,
             "demolition": 1.0,
             "control": 2.1,
@@ -16029,8 +16342,8 @@
             "selfDefense": 6.8
           },
           "illuminate": {
-            "crowdClear": 6.8,
-            "antiTank": 0.1,
+            "crowdClear": 7.6,
+            "antiTank": 0.3,
             "demolition": 1.0,
             "control": 2.1,
             "sustain": 5.8,
@@ -16042,24 +16355,24 @@
             {
               "enemyZh": "武斗虫",
               "enemyEn": "Warrior",
-              "shots": 7,
-              "ttkS": 0.5,
+              "shots": 6,
+              "ttkS": 0.45,
               "noteZh": "躯干",
               "noteEn": "Body"
             },
             {
               "enemyZh": "虫巢卫士",
               "enemyEn": "Hive Guard",
-              "shots": 18,
-              "ttkS": 4.48,
+              "shots": 14,
+              "ttkS": 3.49,
               "noteZh": "绕侧软肋",
               "noteEn": "Flank"
             },
             {
               "enemyZh": "冲锋虫",
               "enemyEn": "Charger",
-              "shots": 71,
-              "ttkS": 25.13,
+              "shots": 55,
+              "ttkS": 20.85,
               "noteZh": "绕后臀部",
               "noteEn": "Butt"
             }
@@ -16094,16 +16407,16 @@
             {
               "enemyZh": "无票者",
               "enemyEn": "Voteless",
-              "shots": 4,
-              "ttkS": 0.36,
+              "shots": 3,
+              "ttkS": 0.3,
               "noteZh": "尸潮躯干",
               "noteEn": "Swarm"
             },
             {
               "enemyZh": "监督者",
               "enemyEn": "Overseer",
-              "shots": 55,
-              "ttkS": 5.87,
+              "shots": 32,
+              "ttkS": 1.95,
               "noteZh": "躯干剥甲",
               "noteEn": "Torso"
             },
@@ -20700,7 +21013,7 @@
         "up",
         "left"
       ],
-      "cooldownS": 140,
+      "cooldownS": 100,
       "uses": "unlimited",
       "traitIds": [
         "support-weapon",
@@ -20736,24 +21049,24 @@
         ],
         "baseRadarByFront": {
           "terminids": {
-            "crowdClear": 0.5,
-            "antiTank": 1.2,
+            "crowdClear": 0.7,
+            "antiTank": 1.3,
             "demolition": 7.0,
             "control": 3.8,
             "sustain": 7.5,
             "selfDefense": 5.2
           },
           "automatons": {
-            "crowdClear": 0.3,
-            "antiTank": 3.1,
+            "crowdClear": 0.4,
+            "antiTank": 3.3,
             "demolition": 7.0,
             "control": 3.8,
             "sustain": 7.5,
             "selfDefense": 5.2
           },
           "illuminate": {
-            "crowdClear": 0.4,
-            "antiTank": 2.2,
+            "crowdClear": 0.5,
+            "antiTank": 2.4,
             "demolition": 7.0,
             "control": 3.8,
             "sustain": 7.5,
@@ -24408,7 +24721,7 @@
       "id": "ms-11-solo-silo",
       "name": "MS-11 Solo Silo",
       "aliases": [],
-      "description": "The MS-11 Solo Silo, shortened to Solo Silo or MS-11, is an expendable Support weapon that embeds itself into the ground, extends a targeting system to be picked up, and launches the embedded missile when used.",
+      "description": "The MS-11 Solo Silo, shortened to Solo Silo or MS-11, is an expendable Utility Item that embeds itself into the ground, extends a targeting system to be picked up, and launches the embedded missile when used.",
       "permitType": "supply",
       "kind": "support_weapon",
       "code": [
@@ -24421,10 +24734,11 @@
       "cooldownS": 180,
       "uses": "unlimited",
       "traitIds": [
-        "support-weapon",
         "explosive",
         "anti-tank",
-        "expendable"
+        "expendable",
+        "utility-item",
+        "laser-guided"
       ],
       "source": {
         "type": "warbond",
@@ -27035,6 +27349,11 @@
       "description": ""
     },
     {
+      "id": "laser-guided",
+      "name": "Laser Guided",
+      "description": ""
+    },
+    {
       "id": "light-armor-penetrating",
       "name": "Light Armor Penetrating",
       "description": ""
@@ -27097,6 +27416,11 @@
     {
       "id": "suppressed",
       "name": "Suppressed",
+      "description": ""
+    },
+    {
+      "id": "utility-item",
+      "name": "Utility Item",
       "description": ""
     },
     {

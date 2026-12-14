@@ -1,82 +1,85 @@
 {
   "warbonds": {
     "borderline-justice": {
-      "name": "临界正义"
+      "name": "Borderline Justice"
     },
     "castellans-creed": {
-      "name": "卡斯特兰信条"
+      "name": "Castellan's Creed"
     },
     "chemical-agents": {
-      "name": "化学专家"
+      "name": "Chemical Agents"
     },
     "control-group": {
-      "name": "变量控制"
+      "name": "Control Group"
     },
     "cutting-edge": {
-      "name": "遥遥领先"
+      "name": "Cutting Edge"
     },
     "democratic-detonation": {
-      "name": "民主爆破"
+      "name": "Democratic Detonation"
     },
     "dust-devils": {
-      "name": "尘卷风"
+      "name": "Dust Devils"
     },
     "entrenched-division": {
-      "name": "堑壕之师"
+      "name": "Entrenched Division"
     },
     "exo-experts": {
-      "name": "外骨骼装甲专家"
+      "name": "Exo Experts"
     },
     "force-of-law": {
-      "name": "法律铁腕"
+      "name": "Force of Law"
     },
     "freedoms-flame": {
-      "name": "自由烈焰"
+      "name": "Freedom's Flame"
     },
     "helldivers-mobilize": {
-      "name": "绝地潜兵总动员！"
+      "name": "Helldivers Mobilize!"
+    },
+    "helldrivers": {
+      "name": "Helldrivers"
     },
     "ironclad-democracy": {
-      "name": "铁甲民主"
+      "name": "Ironclad Democracy"
     },
     "masters-of-ceremony": {
-      "name": "典礼官"
+      "name": "Masters of Ceremony"
     },
     "obedient-democracy-support-troopers": {
-      "name": "民主光环驰援部队"
+      "name": "Obedient Democracy Support Troopers"
     },
     "polar-patriots": {
-      "name": "极地爱国者"
+      "name": "Polar Patriots"
     },
     "python-commandos": {
-      "name": "蟒蛇突击兵"
+      "name": "Python Commandos"
     },
     "redacted-regiment": {
-      "name": "绝密军团"
+      "name": "Redacted Regiment"
     },
     "righteous-revenants": {
-      "name": "正义复仇者"
+      "name": "Righteous Revenants"
     },
     "scope-of-authority": {
-      "name": "权威之镜"
+      "name": "Scope of Authority"
     },
     "servants-of-freedom": {
-      "name": "自由公仆"
+      "name": "Servants of Freedom"
     },
     "siege-breakers": {
-      "name": "破围先锋"
+      "name": "Siege Breakers"
     },
     "steeled-veterans": {
-      "name": "铁血老兵"
+      "name": "Steeled Veterans"
     },
     "truth-enforcers": {
-      "name": "真理执行者"
+      "name": "Truth Enforcers"
     },
     "urban-legends": {
-      "name": "都市传奇"
+      "name": "Urban Legends"
     },
     "viper-commandos": {
-      "name": "毒蛇突击兵"
+      "name": "Viper Commandos"
     }
   },
   "passives": {
@@ -168,6 +171,10 @@
       "name": "健壮体格",
       "effect": "近战伤害提高40%。\n通过提升武器的人体工学性能，降低携带武器移动的阻力。"
     },
+    "personal-shield": {
+      "name": "Personal Shield",
+      "effect": "Fear is the mind killer. Armored by these, you must not fear because both are protected by the Personal Shield passive. However, take caution: firing the CE-96 Lasgun on a Personal Shield wearer may result in an undesired frequency harmonization that causes a sub-atomic reaction."
+    },
     "reduced-signature": {
       "name": "隐迹潜踪",
       "effect": "穿戴者移动时产生的噪音减少50%。\n敌人探测佩戴者的范围缩小40%。"
@@ -237,6 +244,18 @@
     "flexible-reinforcement-budget": {
       "name": "灵活增援预算",
       "effect": "缩短增援耗尽后获得新增援的时间。"
+    },
+    "frv-support-gunner": {
+      "name": "FRV Support: Gunner",
+      "effect": "Grants ?? free uses of the M-102 Gunner FRV Stratagem per mission."
+    },
+    "frv-support-incinerator": {
+      "name": "FRV Support: Incinerator",
+      "effect": "Grants ?? free uses of the M-104 Incinerator FRV Stratagem per mission."
+    },
+    "frv-support-supply": {
+      "name": "FRV Support: Supply",
+      "effect": "Grants ?? free uses of the M-103 Supply FRV Stratagem per mission."
     },
     "hellpod-space-optimization": {
       "name": "绝地喷射仓空间优化",
@@ -334,6 +353,9 @@
     "incendiary": {
       "name": "燃烧弹"
     },
+    "laser-guided": {
+      "name": "Laser Guided"
+    },
     "light-armor-penetrating": {
       "name": "轻甲穿透"
     },
@@ -372,6 +394,9 @@
     },
     "suppressed": {
       "name": "消音"
+    },
+    "utility-item": {
+      "name": "Utility Item"
     },
     "vehicle": {
       "name": "载具"
@@ -438,6 +463,10 @@
         "闪电",
         "电喷"
       ]
+    },
+    "be-3-hive": {
+      "name": "BE-3 Hive",
+      "aliases": []
     },
     "br-14-adjudicator": {
       "name": "BR-14 审判者",
@@ -646,6 +675,10 @@
         "双刃镰刀",
         "自焚镰刀"
       ]
+    },
+    "las-22-shear": {
+      "name": "LAS-22 Shear",
+      "aliases": []
     },
     "las-5-scythe": {
       "name": "LAS-5 长柄镰",
@@ -1688,6 +1721,12 @@
     },
     "kdm-500-outrider": {
       "name": "KDM-500 “先驱骑兵”"
+    },
+    "kdm-73-dragoon": {
+      "name": "KDM-73 Dragoon"
+    },
+    "kdm-763-pacesetter": {
+      "name": "KDM-763 Pacesetter"
     },
     "o-2-heavy-operator": {
       "name": "O-2 “重装操作者”"
